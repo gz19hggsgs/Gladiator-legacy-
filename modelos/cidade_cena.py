@@ -63,7 +63,7 @@ def linha(c, fundo="#6c8050"):
     """Todas as construcoes de uma cidade lado a lado, para conferir encaixes."""
     familias(c.lower() + "_casas", c.lower() + "_urbano"); K = [k for k in M if k.startswith(c)]; n = math.ceil(len(K) / 2); malha("chao", lambda x, y: 0, -400, 400, -200, 500, 50, mat("g", fundo)); NEON["padrao"] = COR_LUZ[c]
     for i, k in enumerate(K): por(k, (i % n - (n - 1) / 2) * 43 + (14 if i >= n else 0), 56 * (i // n), 0, 24)
-    sol((-.55, -.60, .62), 4.0, (1, .91, .76)); sol((.8, -.2, .5), .5, (.7, .82, 1)); ceu("#a9c3dd", .95); camera((-6, -62 - 17 * n, 50), (5, 16, 26 if c == "Eldoria" else 14), 26 if c == "Eldoria" else 30)
+    sol((-.55, -.60, .62), 4.0, (1, .91, .76)); sol((.8, -.2, .5), .5, (.7, .82, 1)); ceu("#a9c3dd", .95); camera((-6, -62 - 17 * n, 50), (5, 16, 26), 26) if c == "Eldoria" else camera((-6, -62 - 17 * n, 50), (2, 16, 20), 27.5)
 COR_LUZ = dict(Valdora="#ffc978", Ironhold="#ff8f3c", Silverbrook="#ffdca0", Stonehaven="#ffb04a", Eldoria="#7fe6e0", Ravenwood="#c9a8ff")
 if qual.startswith("linha_"): linha(qual[6:])
 else: exec(open(f"{A}/cenas_cidades/{qual}.py").read())
