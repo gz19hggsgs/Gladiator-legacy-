@@ -1,0 +1,176 @@
+{
+ "nome": "ComumPraca",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  193.25,
+  10.97,
+  16.75
+ ],
+ "malhas": [
+  {
+   "nome": "ArcoFlorido",
+   "triangulos": 1340,
+   "pivo": [
+    40.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "Bigorna",
+   "triangulos": 314,
+   "pivo": [
+    66.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "Braseiro",
+   "triangulos": 237,
+   "pivo": [
+    28.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "BraseiroLuz",
+   "triangulos": 128,
+   "pivo": [
+    28.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "Canteiro",
+   "triangulos": 492,
+   "pivo": [
+    7.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "Cocho",
+   "triangulos": 164,
+   "pivo": [
+    -7.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EstatuaHeroi",
+   "triangulos": 1600,
+   "pivo": [
+    81.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EstatuaHeroiLuz",
+   "triangulos": 42,
+   "pivo": [
+    81.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "MesaRedonda",
+   "triangulos": 606,
+   "pivo": [
+    -50.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "MesaTaverna",
+   "triangulos": 772,
+   "pivo": [
+    -67.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "MesaTavernaLuz",
+   "triangulos": 28,
+   "pivo": [
+    -67.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "PlacaDirecao",
+   "triangulos": 279,
+   "pivo": [
+    -21.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "PocoAberto",
+   "triangulos": 1284,
+   "pivo": [
+    -86.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "PocoTelhado",
+   "triangulos": 1781,
+   "pivo": [
+    -104.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "QuadroAvisos",
+   "triangulos": 929,
+   "pivo": [
+    -35.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "Varal",
+   "triangulos": 360,
+   "pivo": [
+    54.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "VasoArvore",
+   "triangulos": 778,
+   "pivo": [
+    18.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 11134,
+ "pecas": 218,
+ "tintas": 40,
+ "preenchimento_silhueta": {
+  "frente": 0.29,
+  "lado": 0.5
+ },
+ "erros": [],
+ "avisos": [
+  "peças abertas, o lado de dentro some no jogo: PocoTelhado_b, PocoTelhado_t, PocoTelhado_telha, PocoTelhado_btelha, PocoAberto_b, PocoAberto_t. Dê grossura ou tampe a borda.",
+  "o avesso aparece em QuadroAvisos_m: no jogo vira buraco. Feche a peça ou use finalizar(PASTA, escondidas=False)."
+ ]
+}

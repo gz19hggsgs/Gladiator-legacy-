@@ -1,0 +1,157 @@
+{
+ "nome": "RavenwoodCasas",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  261.72,
+  25.82,
+  54.2
+ ],
+ "malhas": [
+  {
+   "nome": "RavenwoodAmuletos",
+   "triangulos": 495,
+   "pivo": [
+    146.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodAndarA",
+   "triangulos": 2690,
+   "pivo": [
+    -44.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodAndarB",
+   "triangulos": 3260,
+   "pivo": [
+    -16.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodPagode",
+   "triangulos": 9092,
+   "pivo": [
+    82.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodPagodeLuz",
+   "triangulos": 180,
+   "pivo": [
+    82.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodPlaca",
+   "triangulos": 380,
+   "pivo": [
+    132.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodPortico",
+   "triangulos": 1492,
+   "pivo": [
+    109.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodPorticoLuz",
+   "triangulos": 152,
+   "pivo": [
+    109.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodRespiro",
+   "triangulos": 1438,
+   "pivo": [
+    123.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodTelhadoA",
+   "triangulos": 2318,
+   "pivo": [
+    14.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodTelhadoB",
+   "triangulos": 3121,
+   "pivo": [
+    46.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodTerreoA",
+   "triangulos": 2326,
+   "pivo": [
+    -100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodTerreoALuz",
+   "triangulos": 76,
+   "pivo": [
+    -100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodTerreoB",
+   "triangulos": 2787,
+   "pivo": [
+    -72.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodTerreoBLuz",
+   "triangulos": 152,
+   "pivo": [
+    -72.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 29959,
+ "pecas": 501,
+ "tintas": 14,
+ "preenchimento_silhueta": {
+  "frente": 0.2,
+  "lado": 0.44
+ },
+ "erros": [],
+ "avisos": [
+  "peças abertas, o lado de dentro some no jogo: RavenwoodTerreoA_p, RavenwoodTerreoA_jf0lm.001, RavenwoodTerreoA_jf0lb.001, RavenwoodTerreoA_jd0lm, RavenwoodTerreoA_jd0lb, RavenwoodTerreoA_jt0am. Dê grossura ou tampe a borda."
+ ]
+}

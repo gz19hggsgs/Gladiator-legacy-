@@ -1,0 +1,194 @@
+{
+ "nome": "ComumCaminho",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  389.05,
+  20.15,
+  2.06
+ ],
+ "malhas": [
+  {
+   "nome": "EldoriaCaminhoCurva",
+   "triangulos": 268,
+   "pivo": [
+    93.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaCaminhoLargo",
+   "triangulos": 648,
+   "pivo": [
+    115.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaCaminhoLargoLuz",
+   "triangulos": 12,
+   "pivo": [
+    115.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaCaminhoReto",
+   "triangulos": 252,
+   "pivo": [
+    72.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdCaminhoCurva",
+   "triangulos": 308,
+   "pivo": [
+    -105.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdCaminhoLargo",
+   "triangulos": 737,
+   "pivo": [
+    -83.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdCaminhoReto",
+   "triangulos": 322,
+   "pivo": [
+    -126.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodCaminhoCurva",
+   "triangulos": 168,
+   "pivo": [
+    159.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodCaminhoLargo",
+   "triangulos": 666,
+   "pivo": [
+    181.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodCaminhoReto",
+   "triangulos": 132,
+   "pivo": [
+    138.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookCaminhoCurva",
+   "triangulos": 548,
+   "pivo": [
+    -39.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookCaminhoLargo",
+   "triangulos": 754,
+   "pivo": [
+    -17.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookCaminhoReto",
+   "triangulos": 792,
+   "pivo": [
+    -60.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenCaminhoCurva",
+   "triangulos": 248,
+   "pivo": [
+    27.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenCaminhoLargo",
+   "triangulos": 714,
+   "pivo": [
+    49.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenCaminhoReto",
+   "triangulos": 252,
+   "pivo": [
+    6.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraCaminhoCurva",
+   "triangulos": 258,
+   "pivo": [
+    -171.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraCaminhoLargo",
+   "triangulos": 622,
+   "pivo": [
+    -149.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraCaminhoReto",
+   "triangulos": 292,
+   "pivo": [
+    -192.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 7993,
+ "pecas": 71,
+ "tintas": 33,
+ "preenchimento_silhueta": {
+  "frente": 0.58,
+  "lado": 0.68
+ },
+ "erros": [],
+ "avisos": [
+  "peças abertas, o lado de dentro some no jogo: ValdoraCaminhoReto_a, ValdoraCaminhoCurva_a, ValdoraCaminhoLargo_a, ValdoraCaminhoLargo_b, IronholdCaminhoReto_a, IronholdCaminhoReto_b. Dê grossura ou tampe a borda.",
+  "o avesso aparece em ValdoraCaminhoLargo_a: no jogo vira buraco. Feche a peça ou use finalizar(PASTA, escondidas=False)."
+ ]
+}
