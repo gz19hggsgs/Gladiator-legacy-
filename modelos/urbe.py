@@ -330,7 +330,7 @@ def entrega(pasta, luz="#ffd89a", sem_chao=(), soltos=(), textura=1024, clarao=.
         if g.endswith("Luz"): neon(g, (luzes or {}).get(g[:-3], luz))
     no_ar(tuple(sem_chao) + tuple(soltos)); mover(pecas(), esc=K)
     for g in list(FC.pivos): FC.pivos[g] = tuple(K * x for x in FC.pivos[g])
-    d = finalizar(pasta, textura=textura, fbx=False, dist_jogo=90, clarao=clarao, solto_ok=tuple(o.name for o in pecas())); retratos(os.path.abspath(pasta), lado=420 if os.environ.get("FORJA_RASCUNHO") == "1" else 620, sem_chao=sem_chao, **foto); return d
+    d = finalizar(pasta, textura=textura, fbx=True, dist_jogo=90, clarao=clarao, solto_ok=tuple(o.name for o in pecas())); retratos(os.path.abspath(pasta), lado=420 if os.environ.get("FORJA_RASCUNHO") == "1" else 620, sem_chao=sem_chao, **foto); return d
 
 def flores(nome, pts, r=.17, tons=("#9d86c9", "#e9dff5"), n=(0, -.75, .66), esp=.12):
     """Flores de canteiro: losangos grossos de 10 triangulos."""

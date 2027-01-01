@@ -20,7 +20,7 @@ def por(n, x=0, y=0, z=0, g=0, e=1.0, base=None):
     if n in CAT and "escala" in CAT[n] and CAT[n]["escala"] != 1: m = m @ Matrix.Scale(CAT[n]["escala"], 4)
     nova(n, m)
     if n + "Luz" in OBJ:
-        o = nova(n + "Luz", m); k = lin(NEON.get(n, NEON["padrao"])); mt = bpy.data.materials.get(f"luz{k}") or bpy.data.materials.new(f"luz{k}"); mt.use_nodes = True; b = mt.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = b.inputs["Emission Color"].default_value = (*k, 1); b.inputs["Emission Strength"].default_value = 3.2
+        o = nova(n + "Luz", m); k = lin(NEON.get(n, NEON["padrao"])); mt = bpy.data.materials.get(f"luz{k}") or bpy.data.materials.new(f"luz{k}"); mt.use_nodes = True; b = mt.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = b.inputs["Emission Color"].default_value = (*k, 1); b.inputs["Emission Strength"].default_value = 1.15
         if not o.data.get("nz"): o.data = o.data.copy(); o.data.materials.clear(); o.data.materials.append(mt)
         if LUZ: c = sum((Vector(c) for c in o.bound_box), Vector()) / 8; l = bpy.data.lights.new("l", "POINT"); l.color = k; l.energy = LUZ; l.shadow_soft_size = .8; lo = bpy.data.objects.new("l", l); S.collection.objects.link(lo); lo.location = o.matrix_world @ c; lo.visible_camera = False
 def mat(n, cor, rug=.95, cor2=None, esc=.15, **k):
@@ -51,8 +51,22 @@ def calcada(pontos, larg, cor=("#9a9189", "#877f86", "#aaa097"), passo=3.4, z=.0
     for q, m in zip(bm, ms): bmesh.ops.recalc_face_normals(q, faces=q.faces); me = bpy.data.meshes.new("cal"); q.to_mesh(me); q.free(); me.materials.append(m); S.collection.objects.link(bpy.data.objects.new("cal", me))
 def familias(*fs):
     for f in fs: g = glob.glob(f"{A}/saida/{f}/modelo.glb") or glob.glob(f"{A}/biblioteca/*/*/{f}.glb"); [carrega(x) for x in g[:1]]
+def rua(c, xs, y0, y1): [por(c + "CaminhoReto", x, y, 0) for x in xs for y in range(y0, y1, 16)]
+def travessa(c, y, x0, x1): [por(c + "CaminhoReto", x, y, 0, 90) for x in range(x0, x1, 16)]
+def varios(txt, e=1.0):
+    """Linhas 'Peca x y giro [escala]' para espalhar objetos."""
+    for l in txt.strip().splitlines(): p = l.split(); por(p[0], float(p[1]), float(p[2]), 0, float(p[3]), float(p[4]) if len(p) > 4 else e)
+def mata(L): [por(n, x, y, 0, R.uniform(0, 360), e) for n, x, y, e in L]
+def terreno(c1, c2, x0=-300, x1=300, k=.2): return malha("chao", lambda x, y: ru(x, y, .01, 1.2) - .5 + max(0, y - 125) * k + max(0, abs(x) - 95) * k, x0, x1, -120, 420, 6, mat("g" + c1, c1, cor2=c2, esc=.05))
 LUZ = 0; NEV = ("#c3d2df", .8); DIST = (120, 520)
-exec(open(f"{A}/cenas_cidades/{qual}.py").read())
+def linha(c, fundo="#6c8050"):
+    """Todas as construcoes de uma cidade lado a lado, para conferir encaixes."""
+    familias(c.lower() + "_casas", c.lower() + "_urbano"); K = [k for k in M if k.startswith(c)]; n = math.ceil(len(K) / 2); malha("chao", lambda x, y: 0, -400, 400, -200, 500, 50, mat("g", fundo)); NEON["padrao"] = COR_LUZ[c]
+    for i, k in enumerate(K): por(k, (i % n - (n - 1) / 2) * 43 + (14 if i >= n else 0), 56 * (i // n), 0, 24)
+    sol((-.55, -.60, .62), 4.0, (1, .91, .76)); sol((.8, -.2, .5), .5, (.7, .82, 1)); ceu("#a9c3dd", .95); camera((-6, -62 - 17 * n, 50), (5, 16, 13), 30)
+COR_LUZ = dict(Valdora="#ffc978", Ironhold="#ff8f3c", Silverbrook="#ffdca0", Stonehaven="#ffb04a", Eldoria="#7fe6e0", Ravenwood="#c9a8ff")
+if qual.startswith("linha_"): linha(qual[6:])
+else: exec(open(f"{A}/cenas_cidades/{qual}.py").read())
 S.render.engine = "CYCLES"; c = S.cycles; c.device = "CPU"; c.samples = AM; c.use_denoising = True; c.max_bounces = 4; c.use_adaptive_sampling = True; c.adaptive_threshold = .04
 S.render.resolution_x, S.render.resolution_y = LG, LG * 9 // 16; S.view_settings.view_transform = "Standard"; S.render.image_settings.file_format = "PNG"; S.render.filepath = sai[:-4] + "_a.png"; bpy.ops.render.render(write_still=True)
 m = bpy.data.materials.new("dist"); m.use_nodes = True; T = m.node_tree; T.nodes.clear(); cd, mr, em, ou = (T.nodes.new(k) for k in ("ShaderNodeCameraData", "ShaderNodeMapRange", "ShaderNodeEmission", "ShaderNodeOutputMaterial")); mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = DIST; T.links.new(cd.outputs["View Distance"], mr.inputs["Value"]); T.links.new(mr.outputs["Result"], em.inputs["Color"]); T.links.new(em.outputs[0], ou.inputs["Surface"])

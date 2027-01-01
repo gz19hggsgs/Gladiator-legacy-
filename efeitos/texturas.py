@@ -13,6 +13,11 @@ g = np.arctan2(y, x); raio = np.abs(np.sin(g * 9)) ** 26 * S(.05, .12, r) * S(.8
 rng = np.random.default_rng(4); q = np.zeros_like(r)
 for o, f in ((4, .5), (8, .3), (16, .2)): q += np.asarray(Image.fromarray((rng.random((o + 2, o + 2)) * 255).astype(np.uint8)).resize((N * 2, N * 2), Image.BICUBIC)) / 255 * f
 salva("bruma", S(1, .15, r + (q - .5) * .7) * (.45 + .55 * q) * S(1, .8, r))
-F = Image.new("RGB", (6 * 200, 200), (52, 64, 88))
-for i, n in enumerate(("ponto", "folha", "gota", "anel", "semente", "bruma")): im = Image.open(f"{A}/{n}.png").resize((180, 180)); F.paste(im, (i * 200 + 10, 10), im)
+# cidades: fagulha de forja, runa de Eldoria e espirito de Ravenwood
+c = np.hypot(x / .11, np.where(y < -.45, (y + .45) / .16, np.where(y > .1, 0, 0))); cauda = np.clip(1 - (y + .45) / 1.25, 0, 1) * (y > -.45); larg_ = .11 * np.clip(cauda, .02, 1) ** .8; salva("fagulha", np.maximum(np.exp(-(np.hypot(x, y + .45) / .12) ** 2), np.exp(-(x / larg_) ** 2) * cauda ** 1.6) + .22 * np.exp(-(np.hypot(x, (y + .25) * .6) / .3) ** 2))
+def traco(x0, y0, x1, y1, e=.075): px, py = x - x0, y - y0; dx, dy = x1 - x0, y1 - y0; h = np.clip((px * dx + py * dy) / (dx * dx + dy * dy), 0, 1); return np.hypot(px - h * dx, py - h * dy) / e
+v = np.minimum.reduce([traco(-.02, -.66, -.02, .66), traco(-.02, -.12, -.42, -.58), traco(-.02, -.12, .38, -.58), traco(-.30, .30, .26, .12)]); salva("runa", S(1.25, .8, v) + .35 * np.exp(-(v / 2.6) ** 2))
+fio = .22 * np.sin((y + .3) * 4.2) * np.clip(y + .35, 0, 1) * 1.3; rab = np.clip(1 - (y + .32) / 1.15, 0, 1) * (y > -.32); salva("espirito", np.maximum(S(1, .55, np.hypot(x, y + .36) / .36), np.exp(-((x - fio) / (.26 * rab + .01)) ** 4) * rab ** .9 * S(-.34, .02, y)) * .95, 1 - .55 * np.maximum(S(1, .6, np.hypot(x + .12, y + .40) / .075), S(1, .6, np.hypot(x - .12, y + .40) / .075)))
+F = Image.new("RGB", (9 * 200, 200), (52, 64, 88))
+for i, n in enumerate(("ponto", "folha", "gota", "anel", "semente", "bruma", "fagulha", "runa", "espirito")): im = Image.open(f"{A}/{n}.png").resize((180, 180)); F.paste(im, (i * 200 + 10, 10), im)
 F.save(f"{A}/../texturas.jpg", quality=90)

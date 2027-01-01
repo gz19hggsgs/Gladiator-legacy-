@@ -52,7 +52,7 @@ with variante("IronholdCadinho", 19.5) as v:          # a fonte da cidade: metal
 with variante("IronholdPonte", 34) as v:
     B = Blocos(v + "b", PED, bis=.09, irr=.04, tom=1.1)
     for s in (-1, 1): caixa(f"{v}e{s}", (2.0, 5.4, 2.6), pos=(s * 6.0, 0, -2.4), bisel=.08, tinta=BLO); [mover(pilar_blocos(f"{v}p{s}{y}", 4.6, .62, .5, PED, 5), pos=(s * 6.1, y, -2.4)) for y in (-2.4, 2.4)]; [torno(f"{v}t{s}{y}", [(.8, 0), (.8, .25), (0, .6)], 4, bisel=0, rot=(0, 0, 45), pos=(s * 6.1, y, 2.2), tinta=FER) for y in (-2.4, 2.4)]
-    R = rnd(v); [caixa(f"{v}d{i}", (.98, 4.5, .3), pos=(-5.0 + i, R.uniform(-.1, .1), -.18), rot=(0, 0, R.uniform(-1, 1)), bisel=.04, tinta=TAB) for i in range(11)]; [caixa(f"{v}a{x}", (1.6, 4.6, .3), pos=(x, 0, -.14), bisel=.04, tinta=PIS) for x in (-6.2, 6.2)]
+    R = rnd(v); [caixa(f"{v}d{i}", (.98, 4.5, .3), pos=(-5.0 + i, R.uniform(-.1, .1), -.18), rot=(0, 0, R.uniform(-1, 1)), bisel=.04, tinta=TAB) for i in range(11)]; [caixa(f"{v}a{x}", (1.52, 4.6, .3), pos=(x, 0, -.14), bisel=.04, tinta=PIS) for x in (-6.2, 6.2)]
     for y in (-2.3, 2.3):          # trelica de ferro
         caixa(f"{v}v{y}", (12.4, .36, .7), pos=(0, y, -.9), bisel=.05, tinta=FER); P = [(-5.6, .1), (-3.6, 1.75), (0, 2.35), (3.6, 1.75), (5.6, .1)]; loft(f"{v}ar{y}", [[(x, y + a, z + b) for a, b in ((-.2, -.2), (.2, -.2), (.2, .2), (-.2, .2))] for x, z in P], bisel=0, tinta=FER); q = Lado(0 if y < 0 else 180, 2.5, 12)
         for x, z in ((-3.6, 1.75), (-1.8, 2.05), (0, 2.35), (1.8, 2.05), (3.6, 1.75)): caixa(f"{v}m{y}{x}", (.22, .22, z + .4), pos=(x, y, -.3), bisel=0, tinta=FER); torno(f"{v}n{y}{x}", [(.34, 0), (.28, .12), (0, .12)], 6, bisel=0, rot=(90 if y < 0 else -90, 0, 0), pos=(x, y - .2 if y < 0 else y + .2, z), tinta=COB)

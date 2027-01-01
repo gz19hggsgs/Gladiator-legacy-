@@ -50,7 +50,7 @@ with variante("SilverbrookTerreoB", -42) as v:
     L = parede(v, 12, 8, HT, {"d": [(0, 1.9)], "e": [(0, 1.9)], "t": [(-3, 1.9), (3, 1.9)]}, [0]); [vitrine(f"{v}{s}", L["f"], s * 3.75, 3.1) for s in (-1, 1)]; toldo(v + "a", L["f"], -3.75, 5.3, 3.9, 5, LIS); toldo(v + "b", L["f"], 3.75, 5.3, 3.9, 5, LIS); EMB.em(v, L["f"], 0, 5.15, .05, esc=.8)
 with variante("SilverbrookArcada", -27) as v:          # terreo aberto do mercado coberto
     B = Blocos(v + "b", BR, bis=.06, irr=.02, tom=.7); caixa(v + "ps", (12.2, 8.2, .35), pos=(0, 0, 0), bisel=.05, tinta=tinta("pedra", "#b9aeb6", rachaduras=.25)); sobre(caixa(v + "ft", (11.6, 7.6, .3), pos=(0, 0, 5.6), bisel=0, tinta=FOR), .3)
-    for a, off, w, n in ((0, 3.9, 11.8, 3), (180, 3.9, 11.8, 3), (90, 5.9, 7.8, 2), (270, 5.9, 7.8, 2)):
+    for a, off, w, n in ((0, 3.9, 11.7, 3), (180, 3.9, 11.7, 3), (90, 5.9, 7.7, 2), (270, 5.9, 7.7, 2)):
         q = Lado(a, off, w); s = w / n; C = vao(s - 1.0, 4.3, "arco", 6)
         for i in range(n): P = [(s / 2, 0), (s / 2, 5.6), (-s / 2, 5.6), (-s / 2, 0)] + [(x, z) for x, z in C[::-1]]; o = placa(f"{v}a{a}{i}", P, .7, centro=False, bisel=0, pos=(0, 0, .3), tinta=TIJ); mover(o, rot=(0, 0, a), pos=q.p(-w / 2 + s * (i + .5), 0, -.35)); arco_pedras(B, q, -w / 2 + s * (i + .5), .3, C, .36, .12)
         B.em(q, 0, HT - .22, w + .5, .36, .34); B.em(q, 0, HT - .58, w + .2, .24, .18); [B.em(q, -w / 2 + s * i + (0 if 0 < i < n else .28 if i == 0 else -.28), z, .9 if 0 < i < n else .6, hh, p) for i in range(n + 1) for z, hh, p in ((.7, .8, .24), (2.65, .3, .22))]
