@@ -1,0 +1,157 @@
+{
+ "nome": "StonehavenCasas",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  252.9,
+  23.8,
+  53.62
+ ],
+ "malhas": [
+  {
+   "nome": "StonehavenAndarA",
+   "triangulos": 1520,
+   "pivo": [
+    -47.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenAndarB",
+   "triangulos": 1996,
+   "pivo": [
+    -20.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenChamine",
+   "triangulos": 940,
+   "pivo": [
+    110.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenEscudos",
+   "triangulos": 402,
+   "pivo": [
+    136.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenPlaca",
+   "triangulos": 572,
+   "pivo": [
+    124.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenPortico",
+   "triangulos": 2139,
+   "pivo": [
+    72.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenPorticoLuz",
+   "triangulos": 162,
+   "pivo": [
+    72.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenTelhadoA",
+   "triangulos": 3063,
+   "pivo": [
+    10.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenTelhadoB",
+   "triangulos": 3664,
+   "pivo": [
+    44.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenTerreoA",
+   "triangulos": 1809,
+   "pivo": [
+    -104.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenTerreoALuz",
+   "triangulos": 81,
+   "pivo": [
+    -104.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenTerreoB",
+   "triangulos": 2076,
+   "pivo": [
+    -75.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenTerreoBLuz",
+   "triangulos": 162,
+   "pivo": [
+    -75.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenTorre",
+   "triangulos": 3764,
+   "pivo": [
+    93.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenTorreLuz",
+   "triangulos": 112,
+   "pivo": [
+    93.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 22462,
+ "pecas": 446,
+ "tintas": 16,
+ "preenchimento_silhueta": {
+  "frente": 0.27,
+  "lado": 0.47
+ },
+ "erros": [],
+ "avisos": [
+  "peças abertas, o lado de dentro some no jogo: StonehavenTerreoA_b, StonehavenTerreoA_f0jb, StonehavenTerreoA_f0jg, StonehavenTerreoA_d0jb, StonehavenTerreoA_d0jg, StonehavenTerreoA_e0jb. Dê grossura ou tampe a borda."
+ ]
+}

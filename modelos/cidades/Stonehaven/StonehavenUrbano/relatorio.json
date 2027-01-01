@@ -1,0 +1,203 @@
+{
+ "nome": "StonehavenUrbano",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  302.31,
+  24.0,
+  47.22
+ ],
+ "malhas": [
+  {
+   "nome": "StonehavenAlvo",
+   "triangulos": 382,
+   "pivo": [
+    132.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenBanco",
+   "triangulos": 180,
+   "pivo": [
+    22.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenBarraca",
+   "triangulos": 1098,
+   "pivo": [
+    93.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenBoneco",
+   "triangulos": 620,
+   "pivo": [
+    120.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenCerca",
+   "triangulos": 577,
+   "pivo": [
+    9.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenCirculo",
+   "triangulos": 1746,
+   "pivo": [
+    174.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenEstandarte",
+   "triangulos": 852,
+   "pivo": [
+    107.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenFogueira",
+   "triangulos": 1008,
+   "pivo": [
+    148.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenFogueiraLuz",
+   "triangulos": 131,
+   "pivo": [
+    148.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenMarco",
+   "triangulos": 1873,
+   "pivo": [
+    38.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenMarcoLuz",
+   "triangulos": 366,
+   "pivo": [
+    38.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenMuralha",
+   "triangulos": 1793,
+   "pivo": [
+    -104.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenMuralhaTorre",
+   "triangulos": 4148,
+   "pivo": [
+    -76.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenMuralhaTorreLuz",
+   "triangulos": 108,
+   "pivo": [
+    -76.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenPonte",
+   "triangulos": 2961,
+   "pivo": [
+    68.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenPortao",
+   "triangulos": 5170,
+   "pivo": [
+    -42.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenPortaoFolha",
+   "triangulos": 320,
+   "pivo": [
+    -18.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenPortaoLuz",
+   "triangulos": 216,
+   "pivo": [
+    -42.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenPoste",
+   "triangulos": 624,
+   "pivo": [
+    -4.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "StonehavenPosteLuz",
+   "triangulos": 108,
+   "pivo": [
+    -4.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 24281,
+ "pecas": 481,
+ "tintas": 22,
+ "preenchimento_silhueta": {
+  "frente": 0.25,
+  "lado": 0.54
+ },
+ "erros": [],
+ "avisos": [
+  "peças abertas, o lado de dentro some no jogo: StonehavenMuralha_b, StonehavenMuralha_e0ebc, StonehavenMuralha_e1eac, StonehavenMuralha_e2ebc, StonehavenMuralhaTorre_b, StonehavenMuralhaTorre_feac. Dê grossura ou tampe a borda.",
+  "o avesso aparece em StonehavenCirculo_b: no jogo vira buraco. Feche a peça ou use finalizar(PASTA, escondidas=False)."
+ ]
+}

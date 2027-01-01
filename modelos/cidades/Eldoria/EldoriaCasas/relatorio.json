@@ -1,0 +1,221 @@
+{
+ "nome": "EldoriaCasas",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  233.82,
+  23.28,
+  81.27
+ ],
+ "malhas": [
+  {
+   "nome": "EldoriaAndarA",
+   "triangulos": 1266,
+   "pivo": [
+    -53.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaAndarALuz",
+   "triangulos": 180,
+   "pivo": [
+    -53.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaAndarB",
+   "triangulos": 2359,
+   "pivo": [
+    -26.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaAndarBLuz",
+   "triangulos": 30,
+   "pivo": [
+    -26.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaArcobotante",
+   "triangulos": 274,
+   "pivo": [
+    87.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaArcobotanteLuz",
+   "triangulos": 34,
+   "pivo": [
+    87.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaPinaculo",
+   "triangulos": 387,
+   "pivo": [
+    74.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaPinaculoLuz",
+   "triangulos": 34,
+   "pivo": [
+    74.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaPlaca",
+   "triangulos": 350,
+   "pivo": [
+    115.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaPlacaLuz",
+   "triangulos": 34,
+   "pivo": [
+    115.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaSacada",
+   "triangulos": 1090,
+   "pivo": [
+    103.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaSacadaLuz",
+   "triangulos": 68,
+   "pivo": [
+    103.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaTelhadoA",
+   "triangulos": 2688,
+   "pivo": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaTelhadoALuz",
+   "triangulos": 34,
+   "pivo": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaTelhadoB",
+   "triangulos": 4168,
+   "pivo": [
+    28.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaTelhadoBLuz",
+   "triangulos": 68,
+   "pivo": [
+    28.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaTerreoA",
+   "triangulos": 2344,
+   "pivo": [
+    -108.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaTerreoALuz",
+   "triangulos": 98,
+   "pivo": [
+    -108.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaTerreoB",
+   "triangulos": 3306,
+   "pivo": [
+    -80.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaTerreoBLuz",
+   "triangulos": 98,
+   "pivo": [
+    -80.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaTorre",
+   "triangulos": 4599,
+   "pivo": [
+    54.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaTorreLuz",
+   "triangulos": 464,
+   "pivo": [
+    54.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 23973,
+ "pecas": 464,
+ "tintas": 10,
+ "preenchimento_silhueta": {
+  "frente": 0.17,
+  "lado": 0.45
+ },
+ "erros": [],
+ "avisos": [
+  "peças abertas, o lado de dentro some no jogo: EldoriaTerreoA_b, EldoriaTerreoA_j0om, EldoriaTerreoA_j0jb, EldoriaTerreoA_j1om, EldoriaTerreoA_j1jb, EldoriaTerreoA_j2om. Dê grossura ou tampe a borda.",
+  "o avesso aparece em EldoriaTelhadoB_ttelhaf: no jogo vira buraco. Feche a peça ou use finalizar(PASTA, escondidas=False)."
+ ]
+}
