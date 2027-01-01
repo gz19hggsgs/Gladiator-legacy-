@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Refaz a versao final das familias indicadas, tres por vez: bash refazer.sh fam1 fam2 fam3 fam4 ...
+cd "$(dirname "$0")"; while [ $# -gt 0 ]; do bash gerar.sh --final "${@:1:3}" 2>&1 | grep -o "== [a-z_]*\|FALHOU.*\|Error.*\|[A-Za-z]*: [0-9.]* x.*malha(s)" | cut -c1-200; shift $(( $# < 3 ? $# : 3 )); done

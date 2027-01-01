@@ -87,7 +87,7 @@ with variante("ValdoraPonte", 33) as v:
     for x, y in ((-6.5, -2.2), (6.5, 2.2)): tubo(f"{v}lp{x}", [(x, y, 2.1), (x, y, 3.7), (x, y * .88, 3.9), (x, y * .8, 3.65)], .07, n=6, lados=5, tinta=FER); LAN.poe(f"{v}{x}", pos=(x, y * .8, 3.7), esc=.9)
 with variante("ValdoraBarraca", 46) as v:
     for x in (-2.2, 2.2):
-        for y in (-1.5, 1.5): caixa(f"{v}p{x}{y}", (.26, .26, 4.6 if y < 0 else 5.2), pos=(x, y, 0), bisel=.03, tinta=VIG)
+        for y in (-1.5, 1.5): caixa(f"{v}p{x}{y}", (.26, .26, 4.26 if y < 0 else 5.2), pos=(x, y, 0), bisel=.03, tinta=VIG)
     f = lambda u, t: ((u - .5) * 1.0, -2.1 + 4.2 * t, 4.35 + 1.15 * math.sin(t * 2.2) * .95 + .05 * math.cos((u - .5) * math.pi) - (.35 if t < .01 else 0)); A, Bm = (Molde(lambda t=t: chapa("to", f, nu=2, nv=5, esp=.07, tinta=t)) for t in (SAL, CRE)); [(A if i % 2 == 0 else Bm).poe(f"{v}{i}", pos=((i - 2.5) * .98, 0, 0)) for i in range(6)]
     caixote(v + "b", 4.7, 1.5, 1.7, tabuas=3, fundo=False, tinta=TAB, pos=(0, -1.2, 0)); caixa(v + "tp", (5.1, 1.9, .16), pos=(0, -1.25, 1.7), bisel=.03, tinta=VIG); R = rnd(v)
     for k, (x, c, r) in enumerate(((-1.7, "#b5493a", .17), (-.55, "#d39a45", .16), (.6, "#7f9a4f", .18), (1.75, "#8a6aa8", .14))): caixa(f"{v}cx{k}", (1.0, 1.2, .34), pos=(x, -1.35, 1.84), rot=(14, 0, R.uniform(-4, 4)), bisel=.03, tinta=TAB); F = Blocos(f"{v}f{k}", tinta("pele", c), bis=.09, irr=.02, tom=1); [F.poe((x - .3 + .3 * (i % 3), -1.75 + .33 * (i // 3), 2.10 + .08 * (i // 3)), (1, 0, 0), (0, 1, .2), (0, -.2, 1), r * 2, r * 2, r * 1.2) for i in range(9)]; F.fim()

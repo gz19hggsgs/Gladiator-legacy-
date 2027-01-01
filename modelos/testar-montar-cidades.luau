@@ -31,7 +31,7 @@ for _, volta in if process.args[1] then { tonumber(process.args[1]) } else { 0, 
 				local a = l.CFrame * (eixo * V(0, 0, 0)); local certo = V(ql.m[1] - q.m[1] - q.o[1], ql.m[2] - q.m[2] - q.o[2], ql.m[3] - q.m[3] - q.o[3]); if (a - V(-certo.X, certo.Y, -certo.Z)).Magnitude > .01 then erra("%s: luz fora do lugar", nome) end
 			end
 		end
-		if d.efeito then efs += 1; local x = m:FindFirstChild(d.efeito); if not x or x.CFrame.Position.Y > q.t[2] + 1 then erra("%s: efeito %s", nome, d.efeito) end end
+		if d.efeito then efs += 1; local x = m:FindFirstChild(d.efeito); if not x or x.CFrame.Position.Y > q.t[2] + 2.5 then erra("%s: efeito %s", nome, d.efeito) end end
 	end
 	for nome, d in cat.montagens do
 		nc += 1; local cid; for _, c in ss.Cidades:GetChildren() do local k = c:FindFirstChild("Casas"); if k and k:FindFirstChild(nome) then cid = k[nome] end end

@@ -1,6 +1,6 @@
 familias("silverbrook_casas", "silverbrook_urbano", "comum_carga", "comum_praca", "comum_caminho"); NEON["padrao"] = COR_LUZ["Silverbrook"]
-terreno("#74865a", "#8f9c68", -300, 13, .12); terreno("#74865a", "#8f9c68", 39, 303, .12); malha("agua", lambda x, y: -4.6 + ru(x, y, .25, .12), 12, 42, -120, 420, 1.5, mat("agua", "#3f8790", .12, cor2="#2f6f7c", esc=.12)); rua("Silverbrook", (-10, 2), -88, 120); travessa("Silverbrook", 30, -66, -22)
-[por("SilverbrookCanal", 13.5, y, 0, 90) for y in range(-88, 190, 24)]; [por("SilverbrookCanal", 38.5, y, 0, -90) for y in range(-88, 190, 24)]
+F = lambda x, y: ru(x, y, .01, 1.2) - .5 + max(0, y - 125) * .12 + max(0, abs(x) - 95) * .12; G = mat("g", "#74865a", cor2="#8f9c68", esc=.05); malha("c1", F, -300, 12, -120, 420, 6, G); malha("c2", F, 40, 304, -120, 420, 6, G); malha("c3", F, 12, 42, 124, 420, 6, G); malha("agua", lambda x, y: -4.6 + ru(x, y, .25, .12), 12, 42, -120, 126, 1.5, mat("agua", "#3f8790", .12, cor2="#2f6f7c", esc=.12)); rua("Silverbrook", (-7.5, 4.5), -88, 120); travessa("Silverbrook", 30, -66, -22)
+[por("SilverbrookCanal", 13.5, y, 0, 90) for y in range(-88, 130, 24)]; [por("SilverbrookCanal", 38.5, y, 0, -90) for y in range(-88, 130, 24)]
 varios("""
 SilverbrookCasaDeLeiloes -33 58 78
 SilverbrookLoja -30 6 86
@@ -16,8 +16,8 @@ SilverbrookCasaAlta 40 142 -10
 SilverbrookPonte 26 34 0
 SilverbrookPonte 26 96 0
 SilverbrookFonte -7 34 0
-SilverbrookBarracaA -11 -34 65
-SilverbrookBarracaB -15 -46 80
+SilverbrookBarracaA -14 -30 65
+SilverbrookBarracaB -16 -50 80
 SilverbrookPoste 8 -30 90
 SilverbrookPoste 8 12 90
 SilverbrookPoste 8 56 90
@@ -25,7 +25,7 @@ SilverbrookBanco 7.5 -8 90
 SilverbrookBanco 7.5 -18 90
 SilverbrookEstandarte -18 24 0
 SilverbrookPulpito -20 44 70
-Cestos -12 -24 0
+Cestos -9 -25 0
 CaixotesPilha 7 -42 15
 BarrisPilha 7.5 0 20
 Potes -17 -3 40

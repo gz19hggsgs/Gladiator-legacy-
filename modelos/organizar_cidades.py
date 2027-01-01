@@ -64,7 +64,9 @@ def familia(m):
         P[n] = p
     if "--mover" in sys.argv and d:
         os.makedirs(D, exist_ok=True); shutil.rmtree(f"{D}/texturas", ignore_errors=True); shutil.copytree(f"{d}/texturas", f"{D}/texturas")
-        for x in ("glb", "fbx", "blend"): shutil.copy(f"{d}/modelo.{x}", f"{D}/{nome}.{x}")
+        for x in ("glb", "fbx", "blend"):
+            if os.path.exists(f"{d}/modelo.{x}"): shutil.copy(f"{d}/modelo.{x}", f"{D}/{nome}.{x}")
+            else: ruim.append(f"{m}: falta modelo.{x}")
         for x in ("relatorio.json", "variacoes.jpg"): shutil.copy(f"{d}/{x}", D)
     return m, P, ruim, pis
 if __name__ == "__main__":

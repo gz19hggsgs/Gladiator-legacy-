@@ -27,8 +27,8 @@ for f, nomes in porFamilia do
 	local a, b, longe = nil, nil, 0
 	for _, n in nomes do local d = (v3(PECAS[n].m) - v3(PECAS[nomes[1]].m)).Magnitude; if d > longe then a, b, longe = nomes[1], n, d end end
 	quartos[f] = 2
-	if a and (achadas[b].Position - achadas[a].Position).Magnitude > .01 then
-		local l = achadas[a].CFrame:VectorToObjectSpace(achadas[b].Position - achadas[a].Position); local g = v3(PECAS[b].m) - v3(PECAS[a].m)
+	if a and (achadas[b].CFrame.Position - achadas[a].CFrame.Position).Magnitude > .01 then
+		local l = achadas[a].CFrame:VectorToObjectSpace(achadas[b].CFrame.Position - achadas[a].CFrame.Position); local g = v3(PECAS[b].m) - v3(PECAS[a].m)
 		quartos[f] = math.round((math.atan2(l.X, l.Z) - math.atan2(g.X, g.Z)) / (math.pi / 2)) % 4
 	else table.insert(avisos, f .. ": importe o arquivo inteiro para eu conferir a frente") end
 end

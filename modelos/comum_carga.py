@@ -23,8 +23,8 @@ def f_roda(r=1.15, n=12):
 ROD = Molde(f_roda)
 def f_lenha(): torno("le", [(.27, -1.0), (.27, 1.0), (0, 1.0)], 7, bisel=0, rot=(90, 0, 0), tinta=ESC); [torno(f"lt{s}", [(.22, 1.0), (0, 1.015)], 7, bisel=0, rot=(90 * s, 0, 0), tinta=TAB) for s in (1, -1)]
 LEN = Molde(f_lenha)
-def f_fruta(c, r=.21): return lambda: (torno("fr", [(0, .05 * r), (.62 * r, -.0), (1.0 * r, .7 * r), (.86 * r, 1.45 * r), (.35 * r, 1.72 * r), (0, 1.5 * r)], 7, bisel=0, tinta=tinta("pele", c)), tubo("fc", [(0, 0, 1.5 * r), (.05, 0, 2.1 * r)], .025, n=2, lados=4, ponta="reta", tinta=ESC))
-MAC, LAR, PER = Molde(f_fruta("#bf4a3a")), Molde(f_fruta("#d98e3c", .2)), Molde(f_fruta("#8fa84e", .2))
+def f_fruta(c, r=.21, cabo=True): return lambda: (torno("fr", [(.55 * r, 0), (1.0 * r, .7 * r), (.84 * r, 1.45 * r), (0, 1.62 * r)], 6, bisel=0, tinta=tinta("pele", c)), cabo and tubo("fc", [(0, 0, 1.5 * r), (.05, 0, 2.2 * r)], .025, n=2, lados=3, ponta="reta", tinta=ESC))
+MAC, LAR, PER = Molde(f_fruta("#bf4a3a")), Molde(f_fruta("#d98e3c", .2, False)), Molde(f_fruta("#8fa84e", .2, False))
 with variante("Barril", -40) as v: BAL.poe(v)
 with variante("BarrilTorneira", -35.5) as v: BAL.poe(v, rot=(90, 0, 0), pos=(0, 1.05, 1.15)); [placa(f"{v}s{y}", [(-.9, 0), (.9, 0), (.8, .62), (.5, .50), (0, .36), (-.5, .50), (-.8, .62)], .3, centro=False, bisel=.03, pos=(0, y, 0), tinta=ESC) for y in (-.55, .55)]; tubo(v + "t", [(0, -1.0, .8), (0, -1.35, .8), (0, -1.42, .62)], .07, n=4, lados=6, tinta=COB); caixa(v + "h", (.26, .08, .1), pos=(0, -1.25, .9), bisel=0, tinta=COB); torno(v + "c", [(.26, 0), (.22, .42), (.17, .42), (.16, .1), (0, .1)], 8, bisel=0, pos=(0, -1.42, 0), tinta=MAD)
 with variante("BarrisPilha", -30) as v: [BAL.poe(f"{v}{i}", pos=p, rot=(0, 0, 50 * i)) for i, p in enumerate(((-.85, .1, 0), (.8, .35, 0), (.05, -1.1, 0)))]; BAL.poe(v + "d", rot=(90, 0, 12), pos=(-.15, 1.0, 2.1 + .74))

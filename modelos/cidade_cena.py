@@ -20,7 +20,7 @@ def por(n, x=0, y=0, z=0, g=0, e=1.0, base=None):
     if n in CAT and "escala" in CAT[n] and CAT[n]["escala"] != 1: m = m @ Matrix.Scale(CAT[n]["escala"], 4)
     nova(n, m)
     if n + "Luz" in OBJ:
-        o = nova(n + "Luz", m); k = lin(NEON.get(n, NEON["padrao"])); mt = bpy.data.materials.get(f"luz{k}") or bpy.data.materials.new(f"luz{k}"); mt.use_nodes = True; b = mt.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = b.inputs["Emission Color"].default_value = (*k, 1); b.inputs["Emission Strength"].default_value = 1.15
+        o = nova(n + "Luz", m); k = lin(NEON.get(n, NEON["padrao"])); mt = bpy.data.materials.get(f"luz{k}") or bpy.data.materials.new(f"luz{k}"); mt.use_nodes = True; b = mt.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (0, 0, 0, 1); b.inputs["Emission Color"].default_value = (*k, 1); b.inputs["Emission Strength"].default_value = .9
         if not o.data.get("nz"): o.data = o.data.copy(); o.data.materials.clear(); o.data.materials.append(mt)
         if LUZ: c = sum((Vector(c) for c in o.bound_box), Vector()) / 8; l = bpy.data.lights.new("l", "POINT"); l.color = k; l.energy = LUZ; l.shadow_soft_size = .8; lo = bpy.data.objects.new("l", l); S.collection.objects.link(lo); lo.location = o.matrix_world @ c; lo.visible_camera = False
 def mat(n, cor, rug=.95, cor2=None, esc=.15, **k):
@@ -63,7 +63,7 @@ def linha(c, fundo="#6c8050"):
     """Todas as construcoes de uma cidade lado a lado, para conferir encaixes."""
     familias(c.lower() + "_casas", c.lower() + "_urbano"); K = [k for k in M if k.startswith(c)]; n = math.ceil(len(K) / 2); malha("chao", lambda x, y: 0, -400, 400, -200, 500, 50, mat("g", fundo)); NEON["padrao"] = COR_LUZ[c]
     for i, k in enumerate(K): por(k, (i % n - (n - 1) / 2) * 43 + (14 if i >= n else 0), 56 * (i // n), 0, 24)
-    sol((-.55, -.60, .62), 4.0, (1, .91, .76)); sol((.8, -.2, .5), .5, (.7, .82, 1)); ceu("#a9c3dd", .95); camera((-6, -62 - 17 * n, 50), (5, 16, 13), 30)
+    sol((-.55, -.60, .62), 4.0, (1, .91, .76)); sol((.8, -.2, .5), .5, (.7, .82, 1)); ceu("#a9c3dd", .95); camera((-6, -62 - 17 * n, 50), (5, 16, 26 if c == "Eldoria" else 14), 26 if c == "Eldoria" else 30)
 COR_LUZ = dict(Valdora="#ffc978", Ironhold="#ff8f3c", Silverbrook="#ffdca0", Stonehaven="#ffb04a", Eldoria="#7fe6e0", Ravenwood="#c9a8ff")
 if qual.startswith("linha_"): linha(qual[6:])
 else: exec(open(f"{A}/cenas_cidades/{qual}.py").read())
