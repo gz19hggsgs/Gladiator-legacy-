@@ -1,0 +1,38 @@
+{
+ "nome": "SinoLume",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  3.64,
+  3.52,
+  4.16
+ ],
+ "malhas": [
+  {
+   "nome": "Luz",
+   "triangulos": 30,
+   "pivo": [
+    -0.241,
+    -0.045,
+    -0.124
+   ]
+  },
+  {
+   "nome": "SinoLume",
+   "triangulos": 387,
+   "pivo": [
+    -0.241,
+    -0.045,
+    -0.124
+   ]
+  }
+ ],
+ "triangulos": 417,
+ "pecas": 14,
+ "tintas": 4,
+ "preenchimento_silhueta": {
+  "frente": 0.27,
+  "lado": 0.25
+ },
+ "erros": [],
+ "avisos": []
+}

@@ -1,0 +1,32 @@
+{
+ "nome": "RochaLavanda",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  9.42,
+  6.1,
+  5.86
+ ],
+ "malhas": [
+  {
+   "nome": "RochaLavanda",
+   "triangulos": 580,
+   "pivo": [
+    -0.425,
+    -0.004,
+    -0.766
+   ]
+  }
+ ],
+ "triangulos": 580,
+ "pecas": 5,
+ "tintas": 2,
+ "preenchimento_silhueta": {
+  "frente": 0.56,
+  "lado": 0.67
+ },
+ "erros": [],
+ "avisos": [
+  "só 5 peças. Falta detalhe médio e pequeno (moldura, rebite, emenda, desgaste, marca).",
+  "só 2 cores/materiais. Modelo rico usa 5 ou mais: dominante, apoio, destaque e detalhes."
+ ]
+}

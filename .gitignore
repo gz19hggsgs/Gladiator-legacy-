@@ -1,7 +1,4 @@
 __pycache__/
-*.pyc
-# 12 MB, refeito por mundo/gerador/relevo.py
-mundo/dados/mundo.npz
-# renderizacoes, refeitas pelos .py
-modelos/saida/
-texturas/saida/
+*.nbc
+*.nbi
+*.blend1
