@@ -1,0 +1,202 @@
+{
+ "nome": "IronholdUrbano",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  275.14,
+  16.22,
+  45.4
+ ],
+ "malhas": [
+  {
+   "nome": "IronholdBanco",
+   "triangulos": 192,
+   "pivo": [
+    22.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdBarraca",
+   "triangulos": 1154,
+   "pivo": [
+    94.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdBarracaLuz",
+   "triangulos": 12,
+   "pivo": [
+    94.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdCadinho",
+   "triangulos": 1186,
+   "pivo": [
+    39.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdCadinhoLuz",
+   "triangulos": 114,
+   "pivo": [
+    39.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdCerca",
+   "triangulos": 304,
+   "pivo": [
+    10.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdEstandarte",
+   "triangulos": 472,
+   "pivo": [
+    106.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdGuindaste",
+   "triangulos": 711,
+   "pivo": [
+    150.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdLingotes",
+   "triangulos": 608,
+   "pivo": [
+    134.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdMuralha",
+   "triangulos": 1108,
+   "pivo": [
+    -100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdMuralhaTorre",
+   "triangulos": 1788,
+   "pivo": [
+    -72.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdMuralhaTorreLuz",
+   "triangulos": 52,
+   "pivo": [
+    -72.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdPonte",
+   "triangulos": 1796,
+   "pivo": [
+    68.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdPonteLuz",
+   "triangulos": 24,
+   "pivo": [
+    68.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdPortao",
+   "triangulos": 4843,
+   "pivo": [
+    -38.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdPortaoGrade",
+   "triangulos": 464,
+   "pivo": [
+    -14.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdPortaoLuz",
+   "triangulos": 104,
+   "pivo": [
+    -38.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdPoste",
+   "triangulos": 450,
+   "pivo": [
+    -2.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdPosteLuz",
+   "triangulos": 24,
+   "pivo": [
+    -2.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdVagonete",
+   "triangulos": 757,
+   "pivo": [
+    120.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 16163,
+ "pecas": 384,
+ "tintas": 22,
+ "preenchimento_silhueta": {
+  "frente": 0.31,
+  "lado": 0.74
+ },
+ "erros": [],
+ "avisos": [
+  "peças abertas, o lado de dentro some no jogo: IronholdMuralha_b, IronholdMuralha_f, IronholdMuralhaTorre_b, IronholdMuralhaTorre_sm0, IronholdMuralhaTorre_sm90, IronholdMuralhaTorre_sm180. Dê grossura ou tampe a borda."
+ ]
+}

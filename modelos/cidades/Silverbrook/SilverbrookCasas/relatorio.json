@@ -1,0 +1,140 @@
+{
+ "nome": "SilverbrookCasas",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  235.05,
+  21.72,
+  23.7
+ ],
+ "malhas": [
+  {
+   "nome": "SilverbrookAndarA",
+   "triangulos": 2250,
+   "pivo": [
+    -25.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookAndarB",
+   "triangulos": 2308,
+   "pivo": [
+    2.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookArcada",
+   "triangulos": 1830,
+   "pivo": [
+    -54.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookArcadaLuz",
+   "triangulos": 24,
+   "pivo": [
+    -54.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookChamine",
+   "triangulos": 300,
+   "pivo": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookCupula",
+   "triangulos": 1920,
+   "pivo": [
+    76.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookPlaca",
+   "triangulos": 544,
+   "pivo": [
+    114.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookSacada",
+   "triangulos": 916,
+   "pivo": [
+    103.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookTelhadoA",
+   "triangulos": 3112,
+   "pivo": [
+    28.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookTelhadoB",
+   "triangulos": 3292,
+   "pivo": [
+    54.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookTerreoA",
+   "triangulos": 2443,
+   "pivo": [
+    -112.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookTerreoALuz",
+   "triangulos": 12,
+   "pivo": [
+    -112.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookTerreoB",
+   "triangulos": 3192,
+   "pivo": [
+    -84.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 22143,
+ "pecas": 435,
+ "tintas": 24,
+ "preenchimento_silhueta": {
+  "frente": 0.42,
+  "lado": 0.59
+ },
+ "erros": [],
+ "avisos": [
+  "peças abertas, o lado de dentro some no jogo: SilverbrookTerreoA_jd0jm, SilverbrookTerreoA_jd0jb, SilverbrookTerreoA_jd0jl, SilverbrookTerreoA_jd1jm, SilverbrookTerreoA_jd1jb, SilverbrookTerreoA_jd1jl. Dê grossura ou tampe a borda.",
+  "o avesso aparece em SilverbrookTelhadoB_cssm, SilverbrookTelhadoB_1lsm: no jogo vira buraco. Feche a peça ou use finalizar(PASTA, escondidas=False)."
+ ]
+}

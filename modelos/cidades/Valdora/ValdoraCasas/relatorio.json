@@ -1,0 +1,175 @@
+{
+ "nome": "ValdoraCasas",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  253.61,
+  22.84,
+  60.8
+ ],
+ "malhas": [
+  {
+   "nome": "ValdoraAndarA",
+   "triangulos": 1518,
+   "pivo": [
+    -25.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraAndarB",
+   "triangulos": 2142,
+   "pivo": [
+    2.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraChamine",
+   "triangulos": 1580,
+   "pivo": [
+    133.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraPlaca",
+   "triangulos": 305,
+   "pivo": [
+    140.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraSacada",
+   "triangulos": 628,
+   "pivo": [
+    123.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraTelhadoA",
+   "triangulos": 1397,
+   "pivo": [
+    29.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraTelhadoB",
+   "triangulos": 2528,
+   "pivo": [
+    57.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraTerreoA",
+   "triangulos": 2581,
+   "pivo": [
+    -104.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraTerreoALuz",
+   "triangulos": 20,
+   "pivo": [
+    -104.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraTerreoB",
+   "triangulos": 2975,
+   "pivo": [
+    -78.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraTerreoBLuz",
+   "triangulos": 40,
+   "pivo": [
+    -78.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraTerreoLoja",
+   "triangulos": 2836,
+   "pivo": [
+    -51.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraTerreoLojaLuz",
+   "triangulos": 20,
+   "pivo": [
+    -51.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraTorre",
+   "triangulos": 4682,
+   "pivo": [
+    84.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraTorreLuz",
+   "triangulos": 20,
+   "pivo": [
+    84.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraVaranda",
+   "triangulos": 986,
+   "pivo": [
+    106.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraVarandaLuz",
+   "triangulos": 20,
+   "pivo": [
+    106.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 24278,
+ "pecas": 454,
+ "tintas": 27,
+ "preenchimento_silhueta": {
+  "frente": 0.24,
+  "lado": 0.48
+ },
+ "erros": [],
+ "avisos": [
+  "peças abertas, o lado de dentro some no jogo: ValdoraTerreoA_pb, ValdoraTerreoA_jf0jm, ValdoraTerreoA_jf0jt, ValdoraTerreoA_jf0jf, ValdoraTerreoA_jd0jm, ValdoraTerreoA_jd0jt. Dê grossura ou tampe a borda."
+ ]
+}

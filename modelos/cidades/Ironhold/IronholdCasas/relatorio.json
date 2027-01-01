@@ -1,0 +1,184 @@
+{
+ "nome": "IronholdCasas",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  253.5,
+  25.18,
+  30.0
+ ],
+ "malhas": [
+  {
+   "nome": "IronholdAndarA",
+   "triangulos": 1571,
+   "pivo": [
+    -33.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdAndarB",
+   "triangulos": 2106,
+   "pivo": [
+    -8.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdChamine",
+   "triangulos": 506,
+   "pivo": [
+    66.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdChamineLuz",
+   "triangulos": 14,
+   "pivo": [
+    66.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdFornalha",
+   "triangulos": 2048,
+   "pivo": [
+    84.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdFornalhaLuz",
+   "triangulos": 100,
+   "pivo": [
+    84.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdOficina",
+   "triangulos": 2957,
+   "pivo": [
+    -60.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdOficinaLuz",
+   "triangulos": 94,
+   "pivo": [
+    -60.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdPlaca",
+   "triangulos": 475,
+   "pivo": [
+    104.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdTelhadoA",
+   "triangulos": 1472,
+   "pivo": [
+    18.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdTelhadoALuz",
+   "triangulos": 56,
+   "pivo": [
+    18.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdTelhadoB",
+   "triangulos": 1852,
+   "pivo": [
+    46.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdTelheiro",
+   "triangulos": 342,
+   "pivo": [
+    120.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdTelheiroLuz",
+   "triangulos": 12,
+   "pivo": [
+    120.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdTerreoA",
+   "triangulos": 2348,
+   "pivo": [
+    -116.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdTerreoALuz",
+   "triangulos": 12,
+   "pivo": [
+    -116.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdTerreoB",
+   "triangulos": 2941,
+   "pivo": [
+    -88.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IronholdTerreoBLuz",
+   "triangulos": 24,
+   "pivo": [
+    -88.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 18930,
+ "pecas": 381,
+ "tintas": 16,
+ "preenchimento_silhueta": {
+  "frente": 0.37,
+  "lado": 0.57
+ },
+ "erros": [],
+ "avisos": [
+  "peças abertas, o lado de dentro some no jogo: IronholdTerreoA_jf0jm, IronholdTerreoA_jf0jb, IronholdTerreoA_jd0jm, IronholdTerreoA_jd0jb, IronholdTerreoA_jt0jm, IronholdTerreoA_jt0jb. Dê grossura ou tampe a borda."
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "nome": "ValdoraUrbano",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  207.29,
+  16.78,
+  45.1
+ ],
+ "malhas": [
+  {
+   "nome": "ValdoraBanco",
+   "triangulos": 388,
+   "pivo": [
+    22.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraBarraca",
+   "triangulos": 1790,
+   "pivo": [
+    92.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraBarracaLuz",
+   "triangulos": 20,
+   "pivo": [
+    92.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraCerca",
+   "triangulos": 208,
+   "pivo": [
+    10.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraEstandarte",
+   "triangulos": 414,
+   "pivo": [
+    104.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraFonte",
+   "triangulos": 1521,
+   "pivo": [
+    37.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraMuralha",
+   "triangulos": 1204,
+   "pivo": [
+    -88.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraMuralhaTorre",
+   "triangulos": 1939,
+   "pivo": [
+    -64.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraPonte",
+   "triangulos": 1877,
+   "pivo": [
+    66.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraPonteLuz",
+   "triangulos": 40,
+   "pivo": [
+    66.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraPortao",
+   "triangulos": 3960,
+   "pivo": [
+    -35.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraPortaoFolha",
+   "triangulos": 230,
+   "pivo": [
+    -13.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraPortaoLuz",
+   "triangulos": 40,
+   "pivo": [
+    -35.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraPoste",
+   "triangulos": 376,
+   "pivo": [
+    -2.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ValdoraPosteLuz",
+   "triangulos": 20,
+   "pivo": [
+    -2.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 14027,
+ "pecas": 215,
+ "tintas": 27,
+ "preenchimento_silhueta": {
+  "frente": 0.33,
+  "lado": 0.62
+ },
+ "erros": [],
+ "avisos": [
+  "peças abertas, o lado de dentro some no jogo: ValdoraMuralha_b, ValdoraMuralha_x, ValdoraMuralha_m, ValdoraMuralhaTorre_b, ValdoraMuralhaTorre_telha, ValdoraMuralhaTorre_sm0. Dê grossura ou tampe a borda."
+ ]
+}
