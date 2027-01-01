@@ -1,0 +1,74 @@
+{
+ "nome": "Lunarias",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  25.64,
+  7.89,
+  12.93
+ ],
+ "malhas": [
+  {
+   "nome": "LunariaA",
+   "triangulos": 2319,
+   "pivo": [
+    -9.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "LunariaALuz",
+   "triangulos": 168,
+   "pivo": [
+    -9.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "LunariaB",
+   "triangulos": 992,
+   "pivo": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "LunariaBLuz",
+   "triangulos": 72,
+   "pivo": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "LunariaC",
+   "triangulos": 875,
+   "pivo": [
+    7.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "LunariaCLuz",
+   "triangulos": 72,
+   "pivo": [
+    7.5,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 4498,
+ "pecas": 99,
+ "tintas": 5,
+ "preenchimento_silhueta": {
+  "frente": 0.33,
+  "lado": 0.51
+ },
+ "erros": [],
+ "avisos": []
+}

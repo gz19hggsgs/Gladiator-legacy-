@@ -1,0 +1,74 @@
+{
+ "nome": "Rochas",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  49.22,
+  5.4,
+  9.69
+ ],
+ "malhas": [
+  {
+   "nome": "RochaA",
+   "triangulos": 460,
+   "pivo": [
+    -17.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RochaB",
+   "triangulos": 400,
+   "pivo": [
+    -8.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RochaC",
+   "triangulos": 470,
+   "pivo": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RochaD",
+   "triangulos": 477,
+   "pivo": [
+    9.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RochaE",
+   "triangulos": 476,
+   "pivo": [
+    17.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RochaF",
+   "triangulos": 284,
+   "pivo": [
+    24.5,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 2567,
+ "pecas": 33,
+ "tintas": 4,
+ "preenchimento_silhueta": {
+  "frente": 0.33,
+  "lado": 0.64
+ },
+ "erros": [],
+ "avisos": []
+}

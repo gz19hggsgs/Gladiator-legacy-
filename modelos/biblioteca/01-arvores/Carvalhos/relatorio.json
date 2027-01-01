@@ -1,0 +1,56 @@
+{
+ "nome": "Carvalhos",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  49.78,
+  11.41,
+  15.62
+ ],
+ "malhas": [
+  {
+   "nome": "CarvalhoA",
+   "triangulos": 2191,
+   "pivo": [
+    -16.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CarvalhoB",
+   "triangulos": 2079,
+   "pivo": [
+    -3.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CarvalhoC",
+   "triangulos": 964,
+   "pivo": [
+    6.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CarvalhoD",
+   "triangulos": 1719,
+   "pivo": [
+    17.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 6953,
+ "pecas": 107,
+ "tintas": 7,
+ "preenchimento_silhueta": {
+  "frente": 0.36,
+  "lado": 0.47
+ },
+ "erros": [],
+ "avisos": []
+}

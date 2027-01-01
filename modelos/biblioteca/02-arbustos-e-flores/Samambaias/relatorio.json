@@ -1,0 +1,65 @@
+{
+ "nome": "Samambaias",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  28.5,
+  8.67,
+  8.4
+ ],
+ "malhas": [
+  {
+   "nome": "FetoArvore",
+   "triangulos": 1306,
+   "pivo": [
+    3.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "LinguaDeVeado",
+   "triangulos": 242,
+   "pivo": [
+    14.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SamambaiaA",
+   "triangulos": 690,
+   "pivo": [
+    -10.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SamambaiaB",
+   "triangulos": 742,
+   "pivo": [
+    -4.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SamambaiaPendente",
+   "triangulos": 561,
+   "pivo": [
+    9.5,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 3541,
+ "pecas": 23,
+ "tintas": 10,
+ "preenchimento_silhueta": {
+  "frente": 0.2,
+  "lado": 0.32
+ },
+ "erros": [],
+ "avisos": []
+}

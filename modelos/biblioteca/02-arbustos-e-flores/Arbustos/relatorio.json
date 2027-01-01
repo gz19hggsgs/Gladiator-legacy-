@@ -1,0 +1,65 @@
+{
+ "nome": "Arbustos",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  24.69,
+  4.49,
+  3.34
+ ],
+ "malhas": [
+  {
+   "nome": "ArbustoA",
+   "triangulos": 686,
+   "pivo": [
+    -8.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ArbustoB",
+   "triangulos": 886,
+   "pivo": [
+    -4.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ArbustoC",
+   "triangulos": 1074,
+   "pivo": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ArbustoD",
+   "triangulos": 156,
+   "pivo": [
+    4.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ArbustoE",
+   "triangulos": 946,
+   "pivo": [
+    10.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 3748,
+ "pecas": 87,
+ "tintas": 15,
+ "preenchimento_silhueta": {
+  "frente": 0.52,
+  "lado": 0.58
+ },
+ "erros": [],
+ "avisos": []
+}

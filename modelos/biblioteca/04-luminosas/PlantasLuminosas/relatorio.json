@@ -1,0 +1,146 @@
+{
+ "nome": "PlantasLuminosas",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  33.8,
+  4.63,
+  4.82
+ ],
+ "malhas": [
+  {
+   "nome": "CogumeloLume",
+   "triangulos": 565,
+   "pivo": [
+    2.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CogumeloLumeLuz",
+   "triangulos": 512,
+   "pivo": [
+    2.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CoralEstrela",
+   "triangulos": 602,
+   "pivo": [
+    -3.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CoralEstrelaLuz",
+   "triangulos": 200,
+   "pivo": [
+    -3.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CordaoLume",
+   "triangulos": 315,
+   "pivo": [
+    12.0,
+    0.0,
+    4.2
+   ]
+  },
+  {
+   "nome": "CordaoLumeLuz",
+   "triangulos": 124,
+   "pivo": [
+    12.0,
+    0.0,
+    4.2
+   ]
+  },
+  {
+   "nome": "FlorLua",
+   "triangulos": 208,
+   "pivo": [
+    7.3,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "FlorLuaLuz",
+   "triangulos": 28,
+   "pivo": [
+    7.3,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "LanternaDeBrejo",
+   "triangulos": 222,
+   "pivo": [
+    -8.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "LanternaDeBrejoLuz",
+   "triangulos": 84,
+   "pivo": [
+    -8.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SinoLumeB",
+   "triangulos": 267,
+   "pivo": [
+    -13.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SinoLumeBLuz",
+   "triangulos": 72,
+   "pivo": [
+    -13.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "TapeteDeEstrelas",
+   "triangulos": 226,
+   "pivo": [
+    16.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "TapeteDeEstrelasLuz",
+   "triangulos": 140,
+   "pivo": [
+    16.5,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 3565,
+ "pecas": 124,
+ "tintas": 16,
+ "preenchimento_silhueta": {
+  "frente": 0.26,
+  "lado": 0.46
+ },
+ "erros": [],
+ "avisos": []
+}

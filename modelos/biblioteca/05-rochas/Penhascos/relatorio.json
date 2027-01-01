@@ -1,0 +1,59 @@
+{
+ "nome": "Penhascos",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  96.93,
+  11.61,
+  25.52
+ ],
+ "malhas": [
+  {
+   "nome": "ArcoNatural",
+   "triangulos": 1434,
+   "pivo": [
+    14.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "PenhascoA",
+   "triangulos": 1669,
+   "pivo": [
+    -36.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "PenhascoB",
+   "triangulos": 1117,
+   "pivo": [
+    -12.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "PenhascoD",
+   "triangulos": 1038,
+   "pivo": [
+    38.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 5258,
+ "pecas": 37,
+ "tintas": 3,
+ "preenchimento_silhueta": {
+  "frente": 0.5,
+  "lado": 0.72
+ },
+ "erros": [],
+ "avisos": [
+  "superfícies no mesmo plano, vão piscar (z-fighting): PenhascoB_0 + PenhascoB_2. Afaste uma delas 0,02 stud.",
+  "só 3 cores/materiais. Modelo rico usa 5 ou mais: dominante, apoio, destaque e detalhes."
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "nome": "PedrasDeCachoeira",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  77.5,
+  14.1,
+  15.19
+ ],
+ "malhas": [
+  {
+   "nome": "AnelDeRespingo",
+   "triangulos": 1512,
+   "pivo": [
+    26.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EscadariaDagua",
+   "triangulos": 1783,
+   "pivo": [
+    -7.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "LabioDeQueda",
+   "triangulos": 1707,
+   "pivo": [
+    -27.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "ParedeMolhada",
+   "triangulos": 1598,
+   "pivo": [
+    10.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "PedraDaQueda",
+   "triangulos": 885,
+   "pivo": [
+    38.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 7485,
+ "pecas": 79,
+ "tintas": 9,
+ "preenchimento_silhueta": {
+  "frente": 0.5,
+  "lado": 0.58
+ },
+ "erros": [],
+ "avisos": [
+  "o avesso aparece em LabioDeQueda_c1: no jogo vira buraco. Feche a peça ou use finalizar(PASTA, escondidas=False)."
+ ]
+}

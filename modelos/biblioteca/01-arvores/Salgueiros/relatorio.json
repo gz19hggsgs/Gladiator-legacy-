@@ -1,0 +1,47 @@
+{
+ "nome": "Salgueiros",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  31.58,
+  9.41,
+  11.87
+ ],
+ "malhas": [
+  {
+   "nome": "SalgueiroA",
+   "triangulos": 2524,
+   "pivo": [
+    -11.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SalgueiroB",
+   "triangulos": 2299,
+   "pivo": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SalgueiroC",
+   "triangulos": 1067,
+   "pivo": [
+    12.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 5890,
+ "pecas": 65,
+ "tintas": 4,
+ "preenchimento_silhueta": {
+  "frente": 0.56,
+  "lado": 0.74
+ },
+ "erros": [],
+ "avisos": []
+}

@@ -1,0 +1,47 @@
+{
+ "nome": "Betulas",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  27.05,
+  4.71,
+  17.82
+ ],
+ "malhas": [
+  {
+   "nome": "BetulaA",
+   "triangulos": 1909,
+   "pivo": [
+    -8.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "BetulaB",
+   "triangulos": 2224,
+   "pivo": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "BetulaC",
+   "triangulos": 1714,
+   "pivo": [
+    8.5,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 5847,
+ "pecas": 117,
+ "tintas": 6,
+ "preenchimento_silhueta": {
+  "frente": 0.32,
+  "lado": 0.54
+ },
+ "erros": [],
+ "avisos": []
+}

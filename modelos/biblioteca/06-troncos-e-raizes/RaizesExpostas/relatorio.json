@@ -1,0 +1,65 @@
+{
+ "nome": "RaizesExpostas",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  61.69,
+  6.87,
+  9.59
+ ],
+ "malhas": [
+  {
+   "nome": "RaizArco",
+   "triangulos": 1383,
+   "pivo": [
+    -22.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RaizBarranco",
+   "triangulos": 1597,
+   "pivo": [
+    18.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RaizGarra",
+   "triangulos": 1383,
+   "pivo": [
+    -8.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RaizJoelho",
+   "triangulos": 606,
+   "pivo": [
+    30.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RaizRasteira",
+   "triangulos": 874,
+   "pivo": [
+    5.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 5843,
+ "pecas": 70,
+ "tintas": 18,
+ "preenchimento_silhueta": {
+  "frente": 0.33,
+  "lado": 0.62
+ },
+ "erros": [],
+ "avisos": []
+}

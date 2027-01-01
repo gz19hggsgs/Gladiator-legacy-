@@ -1,0 +1,119 @@
+{
+ "nome": "Cavernas",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  70.97,
+  5.39,
+  14.25
+ ],
+ "malhas": [
+  {
+   "nome": "ColunaDeCaverna",
+   "triangulos": 904,
+   "pivo": [
+    10.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CortinaDePedra",
+   "triangulos": 1378,
+   "pivo": [
+    -15.0,
+    0.0,
+    7.0
+   ]
+  },
+  {
+   "nome": "CristalCiano",
+   "triangulos": 819,
+   "pivo": [
+    19.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CristalCianoLuz",
+   "triangulos": 112,
+   "pivo": [
+    19.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CristalLilas",
+   "triangulos": 465,
+   "pivo": [
+    26.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CristalLilasLuz",
+   "triangulos": 112,
+   "pivo": [
+    26.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EstalactiteA",
+   "triangulos": 1027,
+   "pivo": [
+    -32.0,
+    0.0,
+    8.0
+   ]
+  },
+  {
+   "nome": "EstalactiteB",
+   "triangulos": 634,
+   "pivo": [
+    -24.0,
+    0.0,
+    10.0
+   ]
+  },
+  {
+   "nome": "EstalagmiteA",
+   "triangulos": 842,
+   "pivo": [
+    -5.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EstalagmiteB",
+   "triangulos": 648,
+   "pivo": [
+    2.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RaizPendente",
+   "triangulos": 875,
+   "pivo": [
+    34.0,
+    0.0,
+    7.0
+   ]
+  }
+ ],
+ "triangulos": 7816,
+ "pecas": 97,
+ "tintas": 12,
+ "preenchimento_silhueta": {
+  "frente": 0.27,
+  "lado": 0.71
+ },
+ "erros": [],
+ "avisos": []
+}

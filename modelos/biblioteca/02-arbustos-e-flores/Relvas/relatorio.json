@@ -1,0 +1,74 @@
+{
+ "nome": "Relvas",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  28.27,
+  3.76,
+  5.19
+ ],
+ "malhas": [
+  {
+   "nome": "RelvaA",
+   "triangulos": 150,
+   "pivo": [
+    -8.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RelvaB",
+   "triangulos": 272,
+   "pivo": [
+    -5.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RelvaC",
+   "triangulos": 325,
+   "pivo": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RelvaD",
+   "triangulos": 376,
+   "pivo": [
+    5.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RelvaE",
+   "triangulos": 300,
+   "pivo": [
+    11.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "TrevoA",
+   "triangulos": 280,
+   "pivo": [
+    17.5,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 1703,
+ "pecas": 43,
+ "tintas": 13,
+ "preenchimento_silhueta": {
+  "frente": 0.25,
+  "lado": 0.36
+ },
+ "erros": [],
+ "avisos": []
+}

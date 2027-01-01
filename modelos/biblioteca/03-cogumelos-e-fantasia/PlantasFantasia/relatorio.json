@@ -1,0 +1,65 @@
+{
+ "nome": "PlantasFantasia",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  30.51,
+  4.31,
+  6.28
+ ],
+ "malhas": [
+  {
+   "nome": "PlantaEspiral",
+   "triangulos": 919,
+   "pivo": [
+    6.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "PlantaGuardaSol",
+   "triangulos": 232,
+   "pivo": [
+    -5.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "PlantaHarpa",
+   "triangulos": 529,
+   "pivo": [
+    -12.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "PlantaJarra",
+   "triangulos": 942,
+   "pivo": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "PlantaLeque",
+   "triangulos": 350,
+   "pivo": [
+    12.5,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 2972,
+ "pecas": 46,
+ "tintas": 12,
+ "preenchimento_silhueta": {
+  "frente": 0.34,
+  "lado": 0.43
+ },
+ "erros": [],
+ "avisos": []
+}

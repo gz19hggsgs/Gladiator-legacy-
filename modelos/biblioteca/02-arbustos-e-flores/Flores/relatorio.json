@@ -1,0 +1,74 @@
+{
+ "nome": "Flores",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  23.33,
+  3.81,
+  4.43
+ ],
+ "malhas": [
+  {
+   "nome": "FlorA",
+   "triangulos": 287,
+   "pivo": [
+    -9.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "FlorB",
+   "triangulos": 498,
+   "pivo": [
+    -5.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "FlorC",
+   "triangulos": 474,
+   "pivo": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "FlorD",
+   "triangulos": 192,
+   "pivo": [
+    3.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "FlorE",
+   "triangulos": 156,
+   "pivo": [
+    7.3,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "FlorF",
+   "triangulos": 391,
+   "pivo": [
+    11.5,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 1998,
+ "pecas": 92,
+ "tintas": 25,
+ "preenchimento_silhueta": {
+  "frente": 0.24,
+  "lado": 0.42
+ },
+ "erros": [],
+ "avisos": []
+}

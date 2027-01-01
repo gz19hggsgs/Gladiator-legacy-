@@ -1,0 +1,83 @@
+{
+ "nome": "Troncos",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  62.71,
+  6.68,
+  5.24
+ ],
+ "malhas": [
+  {
+   "nome": "GalhosA",
+   "triangulos": 266,
+   "pivo": [
+    29.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "GalhosB",
+   "triangulos": 333,
+   "pivo": [
+    35.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "TocoA",
+   "triangulos": 508,
+   "pivo": [
+    15.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "TocoB",
+   "triangulos": 563,
+   "pivo": [
+    22.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "TroncoA",
+   "triangulos": 991,
+   "pivo": [
+    -19.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "TroncoB",
+   "triangulos": 619,
+   "pivo": [
+    -6.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "TroncoC",
+   "triangulos": 608,
+   "pivo": [
+    6.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 3888,
+ "pecas": 105,
+ "tintas": 19,
+ "preenchimento_silhueta": {
+  "frente": 0.39,
+  "lado": 0.44
+ },
+ "erros": [],
+ "avisos": []
+}

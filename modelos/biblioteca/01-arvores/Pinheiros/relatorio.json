@@ -1,0 +1,56 @@
+{
+ "nome": "Pinheiros",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  30.48,
+  8.63,
+  19.75
+ ],
+ "malhas": [
+  {
+   "nome": "PinheiroA",
+   "triangulos": 1402,
+   "pivo": [
+    -11.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "PinheiroB",
+   "triangulos": 1235,
+   "pivo": [
+    -2.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "PinheiroC",
+   "triangulos": 998,
+   "pivo": [
+    7.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "PinheiroD",
+   "triangulos": 742,
+   "pivo": [
+    15.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 4377,
+ "pecas": 64,
+ "tintas": 5,
+ "preenchimento_silhueta": {
+  "frente": 0.27,
+  "lado": 0.36
+ },
+ "erros": [],
+ "avisos": []
+}

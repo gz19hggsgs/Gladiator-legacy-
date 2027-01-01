@@ -1,0 +1,92 @@
+{
+ "nome": "PlantasAquaticas",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  44.82,
+  5.89,
+  7.02
+ ],
+ "malhas": [
+  {
+   "nome": "AlgaFita",
+   "triangulos": 344,
+   "pivo": [
+    1.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "AlgaPluma",
+   "triangulos": 489,
+   "pivo": [
+    6.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "IrisDeMargem",
+   "triangulos": 296,
+   "pivo": [
+    10.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "Junco",
+   "triangulos": 256,
+   "pivo": [
+    -3.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "Ninfeia",
+   "triangulos": 288,
+   "pivo": [
+    -13.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "PedrasDeMargem",
+   "triangulos": 654,
+   "pivo": [
+    17.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "Taboa",
+   "triangulos": 563,
+   "pivo": [
+    -7.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "VitoriaRegia",
+   "triangulos": 478,
+   "pivo": [
+    -20.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 3368,
+ "pecas": 75,
+ "tintas": 29,
+ "preenchimento_silhueta": {
+  "frente": 0.23,
+  "lado": 0.33
+ },
+ "erros": [],
+ "avisos": []
+}

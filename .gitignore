@@ -2,3 +2,8 @@ __pycache__/
 *.nbc
 *.nbi
 *.blend1
+# trabalho das familias: a versao organizada fica em modelos/biblioteca
+modelos/saida/*
+!modelos/saida/arvore_ancia/
+!modelos/saida/rocha_lavanda/
+!modelos/saida/sino_lume/

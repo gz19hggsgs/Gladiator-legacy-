@@ -1,0 +1,83 @@
+{
+ "nome": "Cogumelos",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  33.29,
+  6.88,
+  7.92
+ ],
+ "malhas": [
+  {
+   "nome": "CogumeloA",
+   "triangulos": 607,
+   "pivo": [
+    -13.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CogumeloB",
+   "triangulos": 372,
+   "pivo": [
+    -8.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CogumeloBola",
+   "triangulos": 490,
+   "pivo": [
+    17.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CogumeloC",
+   "triangulos": 868,
+   "pivo": [
+    -4.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CogumeloD",
+   "triangulos": 580,
+   "pivo": [
+    0.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CogumeloGigante",
+   "triangulos": 1012,
+   "pivo": [
+    6.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CogumeloParede",
+   "triangulos": 528,
+   "pivo": [
+    13.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 4457,
+ "pecas": 110,
+ "tintas": 13,
+ "preenchimento_silhueta": {
+  "frente": 0.26,
+  "lado": 0.53
+ },
+ "erros": [],
+ "avisos": []
+}

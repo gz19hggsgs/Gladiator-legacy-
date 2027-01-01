@@ -1,0 +1,47 @@
+{
+ "nome": "Bordos",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  29.5,
+  6.23,
+  14.48
+ ],
+ "malhas": [
+  {
+   "nome": "BordoA",
+   "triangulos": 2017,
+   "pivo": [
+    -9.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "BordoB",
+   "triangulos": 1436,
+   "pivo": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "BordoC",
+   "triangulos": 1028,
+   "pivo": [
+    9.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 4481,
+ "pecas": 82,
+ "tintas": 7,
+ "preenchimento_silhueta": {
+  "frente": 0.31,
+  "lado": 0.5
+ },
+ "erros": [],
+ "avisos": []
+}
