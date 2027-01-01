@@ -1,0 +1,193 @@
+{
+ "nome": "ComumCarga",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  197.04,
+  9.25,
+  12.32
+ ],
+ "malhas": [
+  {
+   "nome": "Barril",
+   "triangulos": 348,
+   "pivo": [
+    -80.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "BarrilAberto",
+   "triangulos": 722,
+   "pivo": [
+    -51.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "BarrilTorneira",
+   "triangulos": 568,
+   "pivo": [
+    -71.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "BarrisPilha",
+   "triangulos": 1392,
+   "pivo": [
+    -60.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "Caixote",
+   "triangulos": 412,
+   "pivo": [
+    -43.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CaixoteFruta",
+   "triangulos": 950,
+   "pivo": [
+    -23.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CaixotesPilha",
+   "triangulos": 1648,
+   "pivo": [
+    -33.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CarrinhoMao",
+   "triangulos": 570,
+   "pivo": [
+    75.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CarrocaAberta",
+   "triangulos": 1971,
+   "pivo": [
+    34.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CarrocaCoberta",
+   "triangulos": 1856,
+   "pivo": [
+    57.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "CarrocaCobertaLuz",
+   "triangulos": 20,
+   "pivo": [
+    57.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "Cestos",
+   "triangulos": 720,
+   "pivo": [
+    97.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "Escada",
+   "triangulos": 248,
+   "pivo": [
+    114.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "FenoFardo",
+   "triangulos": 422,
+   "pivo": [
+    -4.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "FenoMonte",
+   "triangulos": 406,
+   "pivo": [
+    7.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "Lenha",
+   "triangulos": 964,
+   "pivo": [
+    18.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "Potes",
+   "triangulos": 712,
+   "pivo": [
+    87.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "Sacos",
+   "triangulos": 722,
+   "pivo": [
+    -14.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "TocoLenha",
+   "triangulos": 272,
+   "pivo": [
+    106.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 14923,
+ "pecas": 325,
+ "tintas": 28,
+ "preenchimento_silhueta": {
+  "frente": 0.31,
+  "lado": 0.55
+ },
+ "erros": [],
+ "avisos": [
+  "peças abertas, o lado de dentro some no jogo: Caixote_cb, Caixote_ce, CaixotesPilha_0cb, CaixotesPilha_0ce, CaixotesPilha_1cb, CaixotesPilha_1ce. Dê grossura ou tampe a borda."
+ ]
+}

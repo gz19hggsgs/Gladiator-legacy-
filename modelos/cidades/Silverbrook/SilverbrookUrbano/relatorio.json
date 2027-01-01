@@ -1,0 +1,204 @@
+{
+ "nome": "SilverbrookUrbano",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  330.64,
+  18.0,
+  51.6
+ ],
+ "malhas": [
+  {
+   "nome": "SilverbrookBanco",
+   "triangulos": 464,
+   "pivo": [
+    22.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookBarco",
+   "triangulos": 797,
+   "pivo": [
+    182.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookBarcoLuz",
+   "triangulos": 12,
+   "pivo": [
+    182.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookBarracaA",
+   "triangulos": 1191,
+   "pivo": [
+    96.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookBarracaALuz",
+   "triangulos": 12,
+   "pivo": [
+    96.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookBarracaB",
+   "triangulos": 1217,
+   "pivo": [
+    113.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookCanal",
+   "triangulos": 698,
+   "pivo": [
+    151.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookCerca",
+   "triangulos": 778,
+   "pivo": [
+    9.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookEstandarte",
+   "triangulos": 423,
+   "pivo": [
+    126.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookFonte",
+   "triangulos": 1197,
+   "pivo": [
+    38.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookMuralha",
+   "triangulos": 2340,
+   "pivo": [
+    -104.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookMuralhaTorre",
+   "triangulos": 3923,
+   "pivo": [
+    -74.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookPonte",
+   "triangulos": 3566,
+   "pivo": [
+    70.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookPonteLuz",
+   "triangulos": 24,
+   "pivo": [
+    70.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookPortao",
+   "triangulos": 3734,
+   "pivo": [
+    -40.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookPortaoFolha",
+   "triangulos": 832,
+   "pivo": [
+    -16.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookPortaoLuz",
+   "triangulos": 24,
+   "pivo": [
+    -40.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookPoste",
+   "triangulos": 726,
+   "pivo": [
+    -4.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookPosteLuz",
+   "triangulos": 24,
+   "pivo": [
+    -4.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "SilverbrookPulpito",
+   "triangulos": 817,
+   "pivo": [
+    206.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 22799,
+ "pecas": 405,
+ "tintas": 40,
+ "preenchimento_silhueta": {
+  "frente": 0.24,
+  "lado": 0.55
+ },
+ "erros": [],
+ "avisos": [
+  "peças abertas, o lado de dentro some no jogo: SilverbrookMuralha_nm0-2.7, SilverbrookMuralha_nm02.7, SilverbrookMuralha_nm180-2.7, SilverbrookMuralha_nm1802.7, SilverbrookMuralha_b, SilverbrookMuralha_p. Dê grossura ou tampe a borda.",
+  "o avesso aparece em SilverbrookPortao_fm: no jogo vira buraco. Feche a peça ou use finalizar(PASTA, escondidas=False).",
+  "superfícies no mesmo plano, vão piscar (z-fighting): SilverbrookMuralhaTorre_b0 + SilverbrookMuralhaTorre_c. Afaste uma delas 0,02 stud."
+ ]
+}

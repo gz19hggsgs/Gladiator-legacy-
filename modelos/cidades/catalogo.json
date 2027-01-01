@@ -1,0 +1,3964 @@
+{
+ "pecas": {
+  "ArcoFlorido": {
+   "cidade": "Comum",
+   "familia": "ComumPraca",
+   "triangulos": 1340,
+   "studs": [
+    10.0,
+    13.5,
+    4.4
+   ],
+   "colisao": "precisa",
+   "brilho": false
+  },
+  "Barril": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 348,
+   "studs": [
+    3.1,
+    4.2,
+    2.9
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "BarrilAberto": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 722,
+   "studs": [
+    3.2,
+    5.2,
+    3.0
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "BarrilTorneira": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 568,
+   "studs": [
+    3.6,
+    3.8,
+    5.5
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "BarrisPilha": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 1392,
+   "studs": [
+    6.3,
+    7.1,
+    6.0
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "Bigorna": {
+   "cidade": "Comum",
+   "familia": "ComumPraca",
+   "triangulos": 314,
+   "studs": [
+    4.0,
+    4.9,
+    3.3
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "Braseiro": {
+   "cidade": "Comum",
+   "familia": "ComumPraca",
+   "triangulos": 365,
+   "studs": [
+    3.7,
+    4.8,
+    3.6
+   ],
+   "colisao": "poste",
+   "brilho": true,
+   "efeito": "FogoVivo"
+  },
+  "Caixote": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 412,
+   "studs": [
+    3.2,
+    3.0,
+    3.2
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "CaixoteFruta": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 950,
+   "studs": [
+    4.4,
+    1.7,
+    3.0
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "CaixotesPilha": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 1648,
+   "studs": [
+    7.1,
+    5.8,
+    6.2
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "Canteiro": {
+   "cidade": "Comum",
+   "familia": "ComumPraca",
+   "triangulos": 492,
+   "studs": [
+    7.9,
+    3.5,
+    3.8
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "CarrinhoMao": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 570,
+   "studs": [
+    8.6,
+    4.9,
+    3.8
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "CarrocaAberta": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 1971,
+   "studs": [
+    16.7,
+    6.3,
+    7.3
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "CarrocaCoberta": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 1876,
+   "studs": [
+    18.0,
+    9.5,
+    7.5
+   ],
+   "colisao": "casco",
+   "brilho": true
+  },
+  "Cestos": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 720,
+   "studs": [
+    5.6,
+    2.6,
+    4.9
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "Cocho": {
+   "cidade": "Comum",
+   "familia": "ComumPraca",
+   "triangulos": 164,
+   "studs": [
+    8.5,
+    2.9,
+    3.8
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "EldoriaAltar": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaUrbano",
+   "triangulos": 1232,
+   "studs": [
+    13.3,
+    8.8,
+    13.3
+   ],
+   "colisao": "casco",
+   "brilho": true,
+   "efeito": "PoArcano"
+  },
+  "EldoriaAndarA": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaCasas",
+   "triangulos": 1446,
+   "studs": [
+    16.0,
+    10.0,
+    16.0
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "EldoriaAndarB": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaCasas",
+   "triangulos": 2389,
+   "studs": [
+    28.2,
+    10.0,
+    20.4
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "EldoriaArcobotante": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaCasas",
+   "triangulos": 308,
+   "studs": [
+    12.6,
+    21.3,
+    2.6
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "EldoriaBanco": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaUrbano",
+   "triangulos": 176,
+   "studs": [
+    7.7,
+    2.0,
+    2.7
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "EldoriaBarraca": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaUrbano",
+   "triangulos": 1426,
+   "studs": [
+    11.7,
+    15.4,
+    11.7
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "EldoriaCaminhoCurva": {
+   "cidade": "Eldoria",
+   "familia": "ComumCaminho",
+   "triangulos": 268,
+   "studs": [
+    14.3,
+    1.2,
+    14.2
+   ],
+   "colisao": "precisa",
+   "brilho": false
+  },
+  "EldoriaCaminhoLargo": {
+   "cidade": "Eldoria",
+   "familia": "ComumCaminho",
+   "triangulos": 660,
+   "studs": [
+    20.1,
+    1.3,
+    20.1
+   ],
+   "colisao": "casco",
+   "brilho": true
+  },
+  "EldoriaCaminhoReto": {
+   "cidade": "Eldoria",
+   "familia": "ComumCaminho",
+   "triangulos": 252,
+   "studs": [
+    12.0,
+    1.2,
+    16.0
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "EldoriaCerca": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaUrbano",
+   "triangulos": 448,
+   "studs": [
+    9.5,
+    4.5,
+    1.7
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "EldoriaEstandarte": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaUrbano",
+   "triangulos": 456,
+   "studs": [
+    6.6,
+    18.7,
+    3.6
+   ],
+   "colisao": "poste",
+   "brilho": true
+  },
+  "EldoriaFonte": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaUrbano",
+   "triangulos": 1778,
+   "studs": [
+    17.0,
+    15.3,
+    17.0
+   ],
+   "colisao": "casco",
+   "brilho": true,
+   "efeito": "PoArcano"
+  },
+  "EldoriaMuralha": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaUrbano",
+   "triangulos": 1490,
+   "studs": [
+    24.6,
+    22.1,
+    6.3
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "EldoriaMuralhaTorre": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaUrbano",
+   "triangulos": 1914,
+   "studs": [
+    14.5,
+    37.4,
+    14.5
+   ],
+   "colisao": "casco",
+   "brilho": true
+  },
+  "EldoriaObelisco": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaUrbano",
+   "triangulos": 726,
+   "studs": [
+    5.4,
+    18.8,
+    5.4
+   ],
+   "colisao": "casco",
+   "brilho": true,
+   "efeito": "PoArcano"
+  },
+  "EldoriaPinaculo": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaCasas",
+   "triangulos": 421,
+   "studs": [
+    4.2,
+    16.3,
+    4.2
+   ],
+   "colisao": "nenhuma",
+   "brilho": true
+  },
+  "EldoriaPlaca": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaCasas",
+   "triangulos": 384,
+   "studs": [
+    0.4,
+    6.4,
+    5.2
+   ],
+   "colisao": "nenhuma",
+   "brilho": true
+  },
+  "EldoriaPonte": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaUrbano",
+   "triangulos": 2858,
+   "studs": [
+    28.0,
+    12.9,
+    10.8
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "EldoriaPortao": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaUrbano",
+   "triangulos": 3654,
+   "studs": [
+    33.9,
+    46.2,
+    11.5
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "EldoriaPortaoFolha": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaUrbano",
+   "triangulos": 424,
+   "studs": [
+    5.2,
+    17.2,
+    0.8
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "EldoriaPoste": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaUrbano",
+   "triangulos": 558,
+   "studs": [
+    3.6,
+    17.1,
+    2.9
+   ],
+   "colisao": "poste",
+   "brilho": true,
+   "efeito": "PoArcano"
+  },
+  "EldoriaSacada": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaCasas",
+   "triangulos": 1158,
+   "studs": [
+    11.1,
+    7.4,
+    8.8
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "EldoriaTelhadoA": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaCasas",
+   "triangulos": 2722,
+   "studs": [
+    19.7,
+    27.1,
+    19.5
+   ],
+   "colisao": "casco",
+   "brilho": true
+  },
+  "EldoriaTelhadoB": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaCasas",
+   "triangulos": 4236,
+   "studs": [
+    28.4,
+    18.2,
+    20.6
+   ],
+   "colisao": "casco",
+   "brilho": true
+  },
+  "EldoriaTerreoA": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaCasas",
+   "triangulos": 2442,
+   "studs": [
+    20.8,
+    12.0,
+    20.6
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "EldoriaTerreoB": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaCasas",
+   "triangulos": 3404,
+   "studs": [
+    28.2,
+    12.1,
+    21.2
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "EldoriaTorre": {
+   "cidade": "Eldoria",
+   "familia": "EldoriaCasas",
+   "triangulos": 5063,
+   "studs": [
+    17.0,
+    74.0,
+    21.3
+   ],
+   "colisao": "casco",
+   "brilho": true,
+   "efeito": "PoArcano"
+  },
+  "Escada": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 248,
+   "studs": [
+    3.0,
+    12.1,
+    3.4
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "EstatuaHeroi": {
+   "cidade": "Comum",
+   "familia": "ComumPraca",
+   "triangulos": 1642,
+   "studs": [
+    6.2,
+    14.5,
+    6.4
+   ],
+   "colisao": "casco",
+   "brilho": true
+  },
+  "FenoFardo": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 422,
+   "studs": [
+    5.0,
+    2.9,
+    3.3
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "FenoMonte": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 406,
+   "studs": [
+    8.9,
+    7.5,
+    9.2
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "IronholdAndarA": {
+   "cidade": "Ironhold",
+   "familia": "IronholdCasas",
+   "triangulos": 1571,
+   "studs": [
+    17.5,
+    10.0,
+    17.5
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "IronholdAndarB": {
+   "cidade": "Ironhold",
+   "familia": "IronholdCasas",
+   "triangulos": 2106,
+   "studs": [
+    25.5,
+    10.1,
+    17.5
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "IronholdBanco": {
+   "cidade": "Ironhold",
+   "familia": "IronholdUrbano",
+   "triangulos": 192,
+   "studs": [
+    6.6,
+    2.1,
+    2.2
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "IronholdBarraca": {
+   "cidade": "Ironhold",
+   "familia": "IronholdUrbano",
+   "triangulos": 1166,
+   "studs": [
+    10.8,
+    11.3,
+    8.6
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "IronholdCadinho": {
+   "cidade": "Ironhold",
+   "familia": "IronholdUrbano",
+   "triangulos": 1300,
+   "studs": [
+    15.9,
+    16.7,
+    15.9
+   ],
+   "colisao": "casco",
+   "brilho": true,
+   "efeito": "FagulhasDeForja"
+  },
+  "IronholdCaminhoCurva": {
+   "cidade": "Ironhold",
+   "familia": "ComumCaminho",
+   "triangulos": 308,
+   "studs": [
+    14.3,
+    1.3,
+    14.4
+   ],
+   "colisao": "precisa",
+   "brilho": false
+  },
+  "IronholdCaminhoLargo": {
+   "cidade": "Ironhold",
+   "familia": "ComumCaminho",
+   "triangulos": 737,
+   "studs": [
+    20.2,
+    1.4,
+    20.2
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "IronholdCaminhoReto": {
+   "cidade": "Ironhold",
+   "familia": "ComumCaminho",
+   "triangulos": 322,
+   "studs": [
+    12.0,
+    1.3,
+    16.1
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "IronholdCerca": {
+   "cidade": "Ironhold",
+   "familia": "IronholdUrbano",
+   "triangulos": 304,
+   "studs": [
+    9.7,
+    5.6,
+    1.7
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "IronholdChamine": {
+   "cidade": "Ironhold",
+   "familia": "IronholdCasas",
+   "triangulos": 520,
+   "studs": [
+    5.5,
+    23.4,
+    5.5
+   ],
+   "colisao": "casco",
+   "brilho": true,
+   "efeito": "FumacaDeForja"
+  },
+  "IronholdEstandarte": {
+   "cidade": "Ironhold",
+   "familia": "IronholdUrbano",
+   "triangulos": 472,
+   "studs": [
+    8.2,
+    22.0,
+    3.2
+   ],
+   "colisao": "poste",
+   "brilho": false
+  },
+  "IronholdFornalha": {
+   "cidade": "Ironhold",
+   "familia": "IronholdCasas",
+   "triangulos": 2148,
+   "studs": [
+    20.9,
+    25.9,
+    24.7
+   ],
+   "colisao": "precisa",
+   "brilho": true,
+   "efeito": "FagulhasDeForja"
+  },
+  "IronholdGuindaste": {
+   "cidade": "Ironhold",
+   "familia": "IronholdUrbano",
+   "triangulos": 711,
+   "studs": [
+    15.3,
+    20.0,
+    5.2
+   ],
+   "colisao": "precisa",
+   "brilho": false
+  },
+  "IronholdLingotes": {
+   "cidade": "Ironhold",
+   "familia": "IronholdUrbano",
+   "triangulos": 608,
+   "studs": [
+    6.8,
+    3.1,
+    4.4
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "IronholdMuralha": {
+   "cidade": "Ironhold",
+   "familia": "IronholdUrbano",
+   "triangulos": 1108,
+   "studs": [
+    24.9,
+    19.4,
+    8.0
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "IronholdMuralhaTorre": {
+   "cidade": "Ironhold",
+   "familia": "IronholdUrbano",
+   "triangulos": 1840,
+   "studs": [
+    15.8,
+    28.0,
+    15.8
+   ],
+   "colisao": "casco",
+   "brilho": true
+  },
+  "IronholdOficina": {
+   "cidade": "Ironhold",
+   "familia": "IronholdCasas",
+   "triangulos": 3051,
+   "studs": [
+    25.8,
+    12.9,
+    18.1
+   ],
+   "colisao": "precisa",
+   "brilho": true,
+   "efeito": "FagulhasDeForja"
+  },
+  "IronholdPlaca": {
+   "cidade": "Ironhold",
+   "familia": "IronholdCasas",
+   "triangulos": 475,
+   "studs": [
+    1.7,
+    4.4,
+    4.7
+   ],
+   "colisao": "nenhuma",
+   "brilho": false
+  },
+  "IronholdPonte": {
+   "cidade": "Ironhold",
+   "familia": "IronholdUrbano",
+   "triangulos": 1820,
+   "studs": [
+    28.0,
+    13.9,
+    12.1
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "IronholdPortao": {
+   "cidade": "Ironhold",
+   "familia": "IronholdUrbano",
+   "triangulos": 4947,
+   "studs": [
+    37.5,
+    40.6,
+    15.0
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "IronholdPortaoGrade": {
+   "cidade": "Ironhold",
+   "familia": "IronholdUrbano",
+   "triangulos": 464,
+   "studs": [
+    10.2,
+    13.6,
+    1.2
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "IronholdPoste": {
+   "cidade": "Ironhold",
+   "familia": "IronholdUrbano",
+   "triangulos": 474,
+   "studs": [
+    7.2,
+    15.0,
+    2.5
+   ],
+   "colisao": "poste",
+   "brilho": true
+  },
+  "IronholdTelhadoA": {
+   "cidade": "Ironhold",
+   "familia": "IronholdCasas",
+   "triangulos": 1528,
+   "studs": [
+    18.0,
+    14.9,
+    18.0
+   ],
+   "colisao": "casco",
+   "brilho": true
+  },
+  "IronholdTelhadoB": {
+   "cidade": "Ironhold",
+   "familia": "IronholdCasas",
+   "triangulos": 1852,
+   "studs": [
+    26.0,
+    12.8,
+    18.0
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "IronholdTelheiro": {
+   "cidade": "Ironhold",
+   "familia": "IronholdCasas",
+   "triangulos": 354,
+   "studs": [
+    17.2,
+    11.5,
+    8.5
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "IronholdTerreoA": {
+   "cidade": "Ironhold",
+   "familia": "IronholdCasas",
+   "triangulos": 2360,
+   "studs": [
+    17.8,
+    12.0,
+    19.8
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "IronholdTerreoB": {
+   "cidade": "Ironhold",
+   "familia": "IronholdCasas",
+   "triangulos": 2965,
+   "studs": [
+    25.8,
+    12.1,
+    19.8
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "IronholdVagonete": {
+   "cidade": "Ironhold",
+   "familia": "IronholdUrbano",
+   "triangulos": 757,
+   "studs": [
+    12.8,
+    6.5,
+    5.2
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "Lenha": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 964,
+   "studs": [
+    7.9,
+    4.4,
+    4.8
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "MesaRedonda": {
+   "cidade": "Comum",
+   "familia": "ComumPraca",
+   "triangulos": 606,
+   "studs": [
+    9.4,
+    4.5,
+    8.7
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "MesaTaverna": {
+   "cidade": "Comum",
+   "familia": "ComumPraca",
+   "triangulos": 800,
+   "studs": [
+    8.8,
+    4.1,
+    8.4
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "PlacaDirecao": {
+   "cidade": "Comum",
+   "familia": "ComumPraca",
+   "triangulos": 279,
+   "studs": [
+    7.6,
+    11.4,
+    3.2
+   ],
+   "colisao": "poste",
+   "brilho": false
+  },
+  "PocoAberto": {
+   "cidade": "Comum",
+   "familia": "ComumPraca",
+   "triangulos": 1284,
+   "studs": [
+    11.1,
+    10.6,
+    11.0
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "PocoTelhado": {
+   "cidade": "Comum",
+   "familia": "ComumPraca",
+   "triangulos": 1781,
+   "studs": [
+    9.9,
+    14.3,
+    10.4
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "Potes": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 712,
+   "studs": [
+    7.9,
+    4.4,
+    4.5
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "QuadroAvisos": {
+   "cidade": "Comum",
+   "familia": "ComumPraca",
+   "triangulos": 929,
+   "studs": [
+    9.9,
+    11.0,
+    4.8
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "RavenwoodAmuletos": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodCasas",
+   "triangulos": 495,
+   "studs": [
+    14.8,
+    4.1,
+    1.1
+   ],
+   "colisao": "nenhuma",
+   "brilho": false
+  },
+  "RavenwoodAndarA": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodCasas",
+   "triangulos": 2690,
+   "studs": [
+    21.4,
+    12.1,
+    21.4
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "RavenwoodAndarB": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodCasas",
+   "triangulos": 3260,
+   "studs": [
+    29.4,
+    12.1,
+    21.4
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "RavenwoodBanco": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodUrbano",
+   "triangulos": 127,
+   "studs": [
+    7.6,
+    2.4,
+    2.5
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "RavenwoodBarraca": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodUrbano",
+   "triangulos": 2371,
+   "studs": [
+    14.1,
+    14.6,
+    11.3
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "RavenwoodCaminhoCurva": {
+   "cidade": "Ravenwood",
+   "familia": "ComumCaminho",
+   "triangulos": 168,
+   "studs": [
+    14.6,
+    1.3,
+    14.5
+   ],
+   "colisao": "precisa",
+   "brilho": false
+  },
+  "RavenwoodCaminhoLargo": {
+   "cidade": "Ravenwood",
+   "familia": "ComumCaminho",
+   "triangulos": 666,
+   "studs": [
+    20.1,
+    1.4,
+    20.1
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "RavenwoodCaminhoReto": {
+   "cidade": "Ravenwood",
+   "familia": "ComumCaminho",
+   "triangulos": 132,
+   "studs": [
+    12.0,
+    1.3,
+    16.0
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "RavenwoodCerca": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodUrbano",
+   "triangulos": 462,
+   "studs": [
+    8.9,
+    5.7,
+    1.1
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "RavenwoodEstandarte": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodUrbano",
+   "triangulos": 358,
+   "studs": [
+    5.6,
+    21.0,
+    2.9
+   ],
+   "colisao": "poste",
+   "brilho": false
+  },
+  "RavenwoodFonte": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodUrbano",
+   "triangulos": 1848,
+   "studs": [
+    17.4,
+    11.8,
+    17.3
+   ],
+   "colisao": "casco",
+   "brilho": true,
+   "efeito": "LuzDeEspirito"
+  },
+  "RavenwoodGuardiao": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodUrbano",
+   "triangulos": 1496,
+   "studs": [
+    5.1,
+    10.9,
+    6.7
+   ],
+   "colisao": "casco",
+   "brilho": true
+  },
+  "RavenwoodLanternaPedra": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodUrbano",
+   "triangulos": 273,
+   "studs": [
+    4.2,
+    10.3,
+    4.8
+   ],
+   "colisao": "poste",
+   "brilho": true,
+   "efeito": "LuzDeEspirito"
+  },
+  "RavenwoodMuralha": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodUrbano",
+   "triangulos": 1762,
+   "studs": [
+    24.1,
+    16.1,
+    7.9
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "RavenwoodMuralhaTorre": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodUrbano",
+   "triangulos": 5264,
+   "studs": [
+    18.4,
+    38.0,
+    18.4
+   ],
+   "colisao": "casco",
+   "brilho": true
+  },
+  "RavenwoodPagode": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodCasas",
+   "triangulos": 9272,
+   "studs": [
+    22.1,
+    46.2,
+    24.7
+   ],
+   "colisao": "casco",
+   "brilho": true
+  },
+  "RavenwoodPlaca": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodCasas",
+   "triangulos": 380,
+   "studs": [
+    0.9,
+    6.6,
+    5.0
+   ],
+   "colisao": "nenhuma",
+   "brilho": false
+  },
+  "RavenwoodPonte": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodUrbano",
+   "triangulos": 1814,
+   "studs": [
+    27.7,
+    12.7,
+    10.7
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "RavenwoodPortao": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodUrbano",
+   "triangulos": 4144,
+   "studs": [
+    27.2,
+    29.7,
+    12.4
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "RavenwoodPortaoFolha": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodUrbano",
+   "triangulos": 750,
+   "studs": [
+    5.5,
+    13.6,
+    1.5
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "RavenwoodPortico": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodCasas",
+   "triangulos": 1644,
+   "studs": [
+    16.0,
+    16.2,
+    12.9
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "RavenwoodPoste": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodUrbano",
+   "triangulos": 676,
+   "studs": [
+    6.3,
+    15.4,
+    2.7
+   ],
+   "colisao": "poste",
+   "brilho": true,
+   "efeito": "LuzDeEspirito"
+  },
+  "RavenwoodRespiro": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodCasas",
+   "triangulos": 1438,
+   "studs": [
+    7.4,
+    9.1,
+    7.4
+   ],
+   "colisao": "casco",
+   "brilho": false,
+   "efeito": "FumacaLilas"
+  },
+  "RavenwoodSantuario": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodUrbano",
+   "triangulos": 2608,
+   "studs": [
+    13.6,
+    20.0,
+    13.6
+   ],
+   "colisao": "precisa",
+   "brilho": true,
+   "efeito": "LuzDeEspirito"
+  },
+  "RavenwoodTelhadoA": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodCasas",
+   "triangulos": 2318,
+   "studs": [
+    24.3,
+    15.1,
+    24.4
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "RavenwoodTelhadoB": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodCasas",
+   "triangulos": 3121,
+   "studs": [
+    32.3,
+    15.1,
+    24.4
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "RavenwoodTerreoA": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodCasas",
+   "triangulos": 2402,
+   "studs": [
+    16.6,
+    12.1,
+    19.9
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "RavenwoodTerreoB": {
+   "cidade": "Ravenwood",
+   "familia": "RavenwoodCasas",
+   "triangulos": 2939,
+   "studs": [
+    24.6,
+    12.1,
+    19.9
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "Sacos": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 722,
+   "studs": [
+    6.4,
+    3.6,
+    6.1
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "SilverbrookAndarA": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookCasas",
+   "triangulos": 2250,
+   "studs": [
+    17.0,
+    10.0,
+    17.6
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "SilverbrookAndarB": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookCasas",
+   "triangulos": 2308,
+   "studs": [
+    25.0,
+    10.0,
+    17.6
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "SilverbrookArcada": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookCasas",
+   "triangulos": 1854,
+   "studs": [
+    25.0,
+    12.1,
+    17.0
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "SilverbrookBanco": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookUrbano",
+   "triangulos": 464,
+   "studs": [
+    6.2,
+    3.8,
+    2.8
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "SilverbrookBarco": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookUrbano",
+   "triangulos": 809,
+   "studs": [
+    26.1,
+    7.4,
+    6.4
+   ],
+   "colisao": "casco",
+   "brilho": true
+  },
+  "SilverbrookBarracaA": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookUrbano",
+   "triangulos": 1203,
+   "studs": [
+    12.1,
+    14.6,
+    12.2
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "SilverbrookBarracaB": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookUrbano",
+   "triangulos": 1217,
+   "studs": [
+    9.8,
+    11.0,
+    8.4
+   ],
+   "colisao": "precisa",
+   "brilho": false
+  },
+  "SilverbrookCaminhoCurva": {
+   "cidade": "Silverbrook",
+   "familia": "ComumCaminho",
+   "triangulos": 548,
+   "studs": [
+    14.2,
+    1.3,
+    14.3
+   ],
+   "colisao": "precisa",
+   "brilho": false
+  },
+  "SilverbrookCaminhoLargo": {
+   "cidade": "Silverbrook",
+   "familia": "ComumCaminho",
+   "triangulos": 754,
+   "studs": [
+    20.1,
+    1.4,
+    20.0
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "SilverbrookCaminhoReto": {
+   "cidade": "Silverbrook",
+   "familia": "ComumCaminho",
+   "triangulos": 792,
+   "studs": [
+    12.0,
+    1.3,
+    16.7
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "SilverbrookCanal": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookUrbano",
+   "triangulos": 698,
+   "studs": [
+    24.0,
+    12.7,
+    9.6
+   ],
+   "colisao": "precisa",
+   "brilho": false
+  },
+  "SilverbrookCerca": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookUrbano",
+   "triangulos": 778,
+   "studs": [
+    9.7,
+    4.9,
+    1.7
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "SilverbrookChamine": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookCasas",
+   "triangulos": 300,
+   "studs": [
+    3.6,
+    13.1,
+    3.2
+   ],
+   "colisao": "casco",
+   "brilho": false,
+   "efeito": "FumacaChamine"
+  },
+  "SilverbrookCupula": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookCasas",
+   "triangulos": 1920,
+   "studs": [
+    8.4,
+    22.2,
+    8.4
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "SilverbrookEstandarte": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookUrbano",
+   "triangulos": 423,
+   "studs": [
+    6.3,
+    22.4,
+    2.3
+   ],
+   "colisao": "poste",
+   "brilho": false
+  },
+  "SilverbrookFonte": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookUrbano",
+   "triangulos": 1197,
+   "studs": [
+    18.0,
+    15.9,
+    18.0
+   ],
+   "colisao": "casco",
+   "brilho": false,
+   "efeito": "RespingoDeFonte"
+  },
+  "SilverbrookMuralha": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookUrbano",
+   "triangulos": 2340,
+   "studs": [
+    24.1,
+    19.4,
+    6.5
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "SilverbrookMuralhaTorre": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookUrbano",
+   "triangulos": 3923,
+   "studs": [
+    15.9,
+    42.4,
+    15.9
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "SilverbrookPlaca": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookCasas",
+   "triangulos": 544,
+   "studs": [
+    1.1,
+    5.0,
+    4.8
+   ],
+   "colisao": "nenhuma",
+   "brilho": false
+  },
+  "SilverbrookPonte": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookUrbano",
+   "triangulos": 3590,
+   "studs": [
+    28.1,
+    13.7,
+    11.1
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "SilverbrookPortao": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookUrbano",
+   "triangulos": 3758,
+   "studs": [
+    35.7,
+    40.4,
+    13.0
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "SilverbrookPortaoFolha": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookUrbano",
+   "triangulos": 832,
+   "studs": [
+    5.0,
+    14.8,
+    1.0
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "SilverbrookPoste": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookUrbano",
+   "triangulos": 750,
+   "studs": [
+    6.7,
+    15.8,
+    3.5
+   ],
+   "colisao": "poste",
+   "brilho": true
+  },
+  "SilverbrookPulpito": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookUrbano",
+   "triangulos": 817,
+   "studs": [
+    14.5,
+    13.8,
+    8.6
+   ],
+   "colisao": "precisa",
+   "brilho": false
+  },
+  "SilverbrookSacada": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookCasas",
+   "triangulos": 916,
+   "studs": [
+    9.2,
+    5.0,
+    4.0
+   ],
+   "colisao": "precisa",
+   "brilho": false
+  },
+  "SilverbrookTelhadoA": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookCasas",
+   "triangulos": 3112,
+   "studs": [
+    18.6,
+    18.4,
+    20.1
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "SilverbrookTelhadoB": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookCasas",
+   "triangulos": 3292,
+   "studs": [
+    24.6,
+    16.1,
+    20.0
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "SilverbrookTerreoA": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookCasas",
+   "triangulos": 2455,
+   "studs": [
+    17.0,
+    12.0,
+    19.3
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "SilverbrookTerreoB": {
+   "cidade": "Silverbrook",
+   "familia": "SilverbrookCasas",
+   "triangulos": 3192,
+   "studs": [
+    25.0,
+    12.0,
+    20.2
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "StonehavenAlvo": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenUrbano",
+   "triangulos": 382,
+   "studs": [
+    5.9,
+    10.1,
+    6.4
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "StonehavenAndarA": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenCasas",
+   "triangulos": 1520,
+   "studs": [
+    18.2,
+    10.2,
+    18.3
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "StonehavenAndarB": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenCasas",
+   "triangulos": 1996,
+   "studs": [
+    26.2,
+    10.2,
+    18.3
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "StonehavenBanco": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenUrbano",
+   "triangulos": 180,
+   "studs": [
+    7.6,
+    2.2,
+    2.8
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "StonehavenBarraca": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenUrbano",
+   "triangulos": 1098,
+   "studs": [
+    11.2,
+    11.8,
+    9.1
+   ],
+   "colisao": "precisa",
+   "brilho": false
+  },
+  "StonehavenBoneco": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenUrbano",
+   "triangulos": 620,
+   "studs": [
+    7.3,
+    11.0,
+    3.8
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "StonehavenCaminhoCurva": {
+   "cidade": "Stonehaven",
+   "familia": "ComumCaminho",
+   "triangulos": 248,
+   "studs": [
+    14.7,
+    1.4,
+    14.8
+   ],
+   "colisao": "precisa",
+   "brilho": false
+  },
+  "StonehavenCaminhoLargo": {
+   "cidade": "Stonehaven",
+   "familia": "ComumCaminho",
+   "triangulos": 714,
+   "studs": [
+    20.0,
+    2.1,
+    20.1
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "StonehavenCaminhoReto": {
+   "cidade": "Stonehaven",
+   "familia": "ComumCaminho",
+   "triangulos": 252,
+   "studs": [
+    12.6,
+    1.4,
+    16.0
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "StonehavenCerca": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenUrbano",
+   "triangulos": 577,
+   "studs": [
+    9.4,
+    5.4,
+    1.4
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "StonehavenChamine": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenCasas",
+   "triangulos": 940,
+   "studs": [
+    5.4,
+    16.8,
+    5.4
+   ],
+   "colisao": "casco",
+   "brilho": false,
+   "efeito": "FumacaChamine"
+  },
+  "StonehavenCirculo": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenUrbano",
+   "triangulos": 1746,
+   "studs": [
+    24.5,
+    5.8,
+    23.9
+   ],
+   "colisao": "precisa",
+   "brilho": false
+  },
+  "StonehavenEscudos": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenCasas",
+   "triangulos": 402,
+   "studs": [
+    6.9,
+    4.1,
+    1.2
+   ],
+   "colisao": "nenhuma",
+   "brilho": false
+  },
+  "StonehavenEstandarte": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenUrbano",
+   "triangulos": 852,
+   "studs": [
+    8.5,
+    19.1,
+    3.4
+   ],
+   "colisao": "poste",
+   "brilho": false
+  },
+  "StonehavenFogueira": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenUrbano",
+   "triangulos": 1139,
+   "studs": [
+    16.3,
+    2.6,
+    14.1
+   ],
+   "colisao": "casco",
+   "brilho": true,
+   "efeito": "FogoVivo"
+  },
+  "StonehavenMarco": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenUrbano",
+   "triangulos": 2239,
+   "studs": [
+    17.5,
+    18.3,
+    17.5
+   ],
+   "colisao": "casco",
+   "brilho": true
+  },
+  "StonehavenMuralha": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenUrbano",
+   "triangulos": 1793,
+   "studs": [
+    24.1,
+    19.6,
+    6.8
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "StonehavenMuralhaTorre": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenUrbano",
+   "triangulos": 4256,
+   "studs": [
+    17.3,
+    43.7,
+    17.2
+   ],
+   "colisao": "casco",
+   "brilho": true
+  },
+  "StonehavenPlaca": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenCasas",
+   "triangulos": 572,
+   "studs": [
+    2.2,
+    6.9,
+    6.8
+   ],
+   "colisao": "nenhuma",
+   "brilho": false
+  },
+  "StonehavenPonte": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenUrbano",
+   "triangulos": 2961,
+   "studs": [
+    28.4,
+    11.2,
+    11.2
+   ],
+   "colisao": "precisa",
+   "brilho": false
+  },
+  "StonehavenPortao": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenUrbano",
+   "triangulos": 5386,
+   "studs": [
+    27.6,
+    37.8,
+    23.5
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "StonehavenPortaoFolha": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenUrbano",
+   "triangulos": 320,
+   "studs": [
+    5.2,
+    16.6,
+    2.2
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "StonehavenPortico": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenCasas",
+   "triangulos": 2301,
+   "studs": [
+    16.6,
+    22.5,
+    15.0
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "StonehavenPoste": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenUrbano",
+   "triangulos": 732,
+   "studs": [
+    4.4,
+    14.6,
+    2.7
+   ],
+   "colisao": "poste",
+   "brilho": true
+  },
+  "StonehavenTelhadoA": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenCasas",
+   "triangulos": 3063,
+   "studs": [
+    27.0,
+    25.7,
+    22.3
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "StonehavenTelhadoB": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenCasas",
+   "triangulos": 3664,
+   "studs": [
+    35.0,
+    25.7,
+    22.3
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "StonehavenTerreoA": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenCasas",
+   "triangulos": 1890,
+   "studs": [
+    18.9,
+    12.2,
+    21.5
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "StonehavenTerreoB": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenCasas",
+   "triangulos": 2238,
+   "studs": [
+    26.6,
+    12.2,
+    21.4
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "StonehavenTorre": {
+   "cidade": "Stonehaven",
+   "familia": "StonehavenCasas",
+   "triangulos": 3876,
+   "studs": [
+    18.8,
+    48.4,
+    16.3
+   ],
+   "colisao": "casco",
+   "brilho": true
+  },
+  "TocoLenha": {
+   "cidade": "Comum",
+   "familia": "ComumCarga",
+   "triangulos": 272,
+   "studs": [
+    8.2,
+    3.5,
+    4.8
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "ValdoraAndarA": {
+   "cidade": "Valdora",
+   "familia": "ValdoraCasas",
+   "triangulos": 1518,
+   "studs": [
+    18.8,
+    10.7,
+    19.5
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "ValdoraAndarB": {
+   "cidade": "Valdora",
+   "familia": "ValdoraCasas",
+   "triangulos": 2142,
+   "studs": [
+    26.8,
+    11.0,
+    19.5
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "ValdoraBanco": {
+   "cidade": "Valdora",
+   "familia": "ValdoraUrbano",
+   "triangulos": 388,
+   "studs": [
+    6.2,
+    3.9,
+    2.5
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "ValdoraBarraca": {
+   "cidade": "Valdora",
+   "familia": "ValdoraUrbano",
+   "triangulos": 1810,
+   "studs": [
+    11.8,
+    11.0,
+    8.6
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "ValdoraCaminhoCurva": {
+   "cidade": "Valdora",
+   "familia": "ComumCaminho",
+   "triangulos": 258,
+   "studs": [
+    14.3,
+    1.3,
+    14.4
+   ],
+   "colisao": "precisa",
+   "brilho": false
+  },
+  "ValdoraCaminhoLargo": {
+   "cidade": "Valdora",
+   "familia": "ComumCaminho",
+   "triangulos": 622,
+   "studs": [
+    20.1,
+    1.3,
+    20.1
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "ValdoraCaminhoReto": {
+   "cidade": "Valdora",
+   "familia": "ComumCaminho",
+   "triangulos": 292,
+   "studs": [
+    12.0,
+    1.3,
+    16.0
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "ValdoraCerca": {
+   "cidade": "Valdora",
+   "familia": "ValdoraUrbano",
+   "triangulos": 208,
+   "studs": [
+    8.8,
+    4.8,
+    0.8
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "ValdoraChamine": {
+   "cidade": "Valdora",
+   "familia": "ValdoraCasas",
+   "triangulos": 1580,
+   "studs": [
+    3.9,
+    13.2,
+    3.6
+   ],
+   "colisao": "casco",
+   "brilho": false,
+   "efeito": "FumacaChamine"
+  },
+  "ValdoraEstandarte": {
+   "cidade": "Valdora",
+   "familia": "ValdoraUrbano",
+   "triangulos": 414,
+   "studs": [
+    6.6,
+    20.8,
+    3.2
+   ],
+   "colisao": "poste",
+   "brilho": false
+  },
+  "ValdoraFonte": {
+   "cidade": "Valdora",
+   "familia": "ValdoraUrbano",
+   "triangulos": 1521,
+   "studs": [
+    15.5,
+    16.5,
+    15.5
+   ],
+   "colisao": "casco",
+   "brilho": false,
+   "efeito": "RespingoDeFonte"
+  },
+  "ValdoraMuralha": {
+   "cidade": "Valdora",
+   "familia": "ValdoraUrbano",
+   "triangulos": 1204,
+   "studs": [
+    24.0,
+    18.5,
+    8.5
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "ValdoraMuralhaTorre": {
+   "cidade": "Valdora",
+   "familia": "ValdoraUrbano",
+   "triangulos": 1939,
+   "studs": [
+    16.9,
+    40.5,
+    16.8
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "ValdoraPlaca": {
+   "cidade": "Valdora",
+   "familia": "ValdoraCasas",
+   "triangulos": 305,
+   "studs": [
+    1.3,
+    4.2,
+    4.3
+   ],
+   "colisao": "nenhuma",
+   "brilho": false
+  },
+  "ValdoraPonte": {
+   "cidade": "Valdora",
+   "familia": "ValdoraUrbano",
+   "triangulos": 1917,
+   "studs": [
+    28.0,
+    12.6,
+    10.8
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "ValdoraPortao": {
+   "cidade": "Valdora",
+   "familia": "ValdoraUrbano",
+   "triangulos": 4000,
+   "studs": [
+    37.7,
+    37.9,
+    14.5
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "ValdoraPortaoFolha": {
+   "cidade": "Valdora",
+   "familia": "ValdoraUrbano",
+   "triangulos": 230,
+   "studs": [
+    5.1,
+    14.0,
+    1.5
+   ],
+   "colisao": "caixa",
+   "brilho": false
+  },
+  "ValdoraPoste": {
+   "cidade": "Valdora",
+   "familia": "ValdoraUrbano",
+   "triangulos": 396,
+   "studs": [
+    6.6,
+    15.0,
+    2.5
+   ],
+   "colisao": "poste",
+   "brilho": true
+  },
+  "ValdoraSacada": {
+   "cidade": "Valdora",
+   "familia": "ValdoraCasas",
+   "triangulos": 628,
+   "studs": [
+    8.6,
+    7.0,
+    4.9
+   ],
+   "colisao": "precisa",
+   "brilho": false
+  },
+  "ValdoraTelhadoA": {
+   "cidade": "Valdora",
+   "familia": "ValdoraCasas",
+   "triangulos": 1397,
+   "studs": [
+    20.8,
+    16.8,
+    21.8
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "ValdoraTelhadoB": {
+   "cidade": "Valdora",
+   "familia": "ValdoraCasas",
+   "triangulos": 2528,
+   "studs": [
+    28.8,
+    17.2,
+    21.8
+   ],
+   "colisao": "casco",
+   "brilho": false
+  },
+  "ValdoraTerreoA": {
+   "cidade": "Valdora",
+   "familia": "ValdoraCasas",
+   "triangulos": 2601,
+   "studs": [
+    17.5,
+    12.1,
+    20.1
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "ValdoraTerreoB": {
+   "cidade": "Valdora",
+   "familia": "ValdoraCasas",
+   "triangulos": 3015,
+   "studs": [
+    25.5,
+    12.1,
+    20.0
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "ValdoraTerreoLoja": {
+   "cidade": "Valdora",
+   "familia": "ValdoraCasas",
+   "triangulos": 2856,
+   "studs": [
+    25.5,
+    12.1,
+    20.7
+   ],
+   "colisao": "caixa",
+   "brilho": true
+  },
+  "ValdoraTorre": {
+   "cidade": "Valdora",
+   "familia": "ValdoraCasas",
+   "triangulos": 4702,
+   "studs": [
+    17.6,
+    56.9,
+    17.6
+   ],
+   "colisao": "casco",
+   "brilho": true
+  },
+  "ValdoraVaranda": {
+   "cidade": "Valdora",
+   "familia": "ValdoraCasas",
+   "triangulos": 1006,
+   "studs": [
+    17.9,
+    12.1,
+    7.8
+   ],
+   "colisao": "precisa",
+   "brilho": true
+  },
+  "Varal": {
+   "cidade": "Comum",
+   "familia": "ComumPraca",
+   "triangulos": 360,
+   "studs": [
+    12.1,
+    8.0,
+    2.4
+   ],
+   "colisao": "nenhuma",
+   "brilho": false
+  },
+  "VasoArvore": {
+   "cidade": "Comum",
+   "familia": "ComumPraca",
+   "triangulos": 778,
+   "studs": [
+    6.4,
+    11.5,
+    6.4
+   ],
+   "colisao": "poste",
+   "brilho": false
+  }
+ },
+ "montagens": {
+  "ValdoraCasaPequena": {
+   "pecas": [
+    [
+     "ValdoraTerreoA",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "ValdoraTelhadoA",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "ValdoraChamine",
+     4.5,
+     3.5,
+     20,
+     0
+    ]
+   ],
+   "triangulos": 5578
+  },
+  "ValdoraCasaAlta": {
+   "pecas": [
+    [
+     "ValdoraTerreoA",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "ValdoraAndarA",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "ValdoraTelhadoA",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "ValdoraChamine",
+     -4.5,
+     3.5,
+     30,
+     0
+    ]
+   ],
+   "triangulos": 7096
+  },
+  "ValdoraCasaLonga": {
+   "pecas": [
+    [
+     "ValdoraTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "ValdoraTelhadoB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "ValdoraChamine",
+     7,
+     3,
+     20.5,
+     0
+    ],
+    [
+     "ValdoraVaranda",
+     12,
+     0,
+     0,
+     90
+    ]
+   ],
+   "triangulos": 8129
+  },
+  "ValdoraSobrado": {
+   "pecas": [
+    [
+     "ValdoraTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "ValdoraAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "ValdoraTelhadoB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "ValdoraChamine",
+     -7,
+     3.5,
+     30,
+     0
+    ],
+    [
+     "ValdoraSacada",
+     0,
+     -8.7,
+     12.6,
+     0
+    ]
+   ],
+   "triangulos": 9893
+  },
+  "ValdoraLoja": {
+   "pecas": [
+    [
+     "ValdoraTerreoLoja",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "ValdoraAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "ValdoraTelhadoB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "ValdoraChamine",
+     8,
+     3.5,
+     30,
+     0
+    ]
+   ],
+   "triangulos": 9106
+  },
+  "ValdoraTaverna": {
+   "pecas": [
+    [
+     "ValdoraTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "ValdoraAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "ValdoraTelhadoB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "ValdoraVaranda",
+     0,
+     -8,
+     0,
+     0
+    ],
+    [
+     "ValdoraPlaca",
+     -11,
+     -8.6,
+     20,
+     0
+    ],
+    [
+     "ValdoraChamine",
+     7,
+     3.5,
+     30,
+     0
+    ],
+    [
+     "ValdoraChamine",
+     -8,
+     3.5,
+     30,
+     0
+    ]
+   ],
+   "triangulos": 12156
+  },
+  "ValdoraGuilda": {
+   "pecas": [
+    [
+     "ValdoraTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "ValdoraAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "ValdoraAndarB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "ValdoraTelhadoB",
+     0,
+     0,
+     32,
+     0
+    ],
+    [
+     "ValdoraTorre",
+     17.5,
+     2,
+     0,
+     0
+    ],
+    [
+     "ValdoraSacada",
+     0,
+     -8.7,
+     12.6,
+     0
+    ],
+    [
+     "ValdoraChamine",
+     -8,
+     3.5,
+     40,
+     0
+    ]
+   ],
+   "triangulos": 16737
+  },
+  "IronholdCasaPequena": {
+   "pecas": [
+    [
+     "IronholdTerreoA",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "IronholdTelhadoA",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "IronholdChamine",
+     5.2,
+     4,
+     15.5,
+     0
+    ]
+   ],
+   "triangulos": 4408
+  },
+  "IronholdCasaAlta": {
+   "pecas": [
+    [
+     "IronholdTerreoA",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "IronholdAndarA",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "IronholdTelhadoA",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "IronholdChamine",
+     -5.2,
+     4,
+     25.5,
+     0
+    ],
+    [
+     "IronholdPlaca",
+     -5,
+     -8.2,
+     20,
+     0
+    ]
+   ],
+   "triangulos": 6454
+  },
+  "IronholdCasaLonga": {
+   "pecas": [
+    [
+     "IronholdTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "IronholdTelhadoB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "IronholdChamine",
+     8,
+     3.5,
+     15.5,
+     0
+    ],
+    [
+     "IronholdTelheiro",
+     12.4,
+     0,
+     0,
+     90
+    ]
+   ],
+   "triangulos": 5691
+  },
+  "IronholdSobrado": {
+   "pecas": [
+    [
+     "IronholdTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "IronholdAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "IronholdTelhadoB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "IronholdChamine",
+     -8,
+     3.5,
+     25.5,
+     0
+    ]
+   ],
+   "triangulos": 7443
+  },
+  "IronholdForja": {
+   "pecas": [
+    [
+     "IronholdOficina",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "IronholdTelhadoB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "IronholdChamine",
+     7.5,
+     3,
+     15,
+     0
+    ],
+    [
+     "IronholdPlaca",
+     -12,
+     -8.2,
+     11,
+     0
+    ]
+   ],
+   "triangulos": 5898
+  },
+  "IronholdTaverna": {
+   "pecas": [
+    [
+     "IronholdTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "IronholdAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "IronholdTelhadoB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "IronholdTelheiro",
+     0,
+     -8.2,
+     0,
+     0
+    ],
+    [
+     "IronholdPlaca",
+     -11,
+     -8.4,
+     20,
+     0
+    ],
+    [
+     "IronholdChamine",
+     8,
+     3.5,
+     25.5,
+     0
+    ],
+    [
+     "IronholdChamine",
+     -8,
+     3.5,
+     24,
+     0
+    ]
+   ],
+   "triangulos": 8792
+  },
+  "IronholdFundicao": {
+   "pecas": [
+    [
+     "IronholdOficina",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "IronholdAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "IronholdTelhadoB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "IronholdFornalha",
+     24,
+     2,
+     0,
+     0
+    ],
+    [
+     "IronholdChamine",
+     -8,
+     3.5,
+     25.5,
+     0
+    ],
+    [
+     "IronholdChamine",
+     -2,
+     4.5,
+     24,
+     0
+    ],
+    [
+     "IronholdTelheiro",
+     -12.4,
+     0,
+     0,
+     -90
+    ]
+   ],
+   "triangulos": 10551
+  },
+  "SilverbrookCasaPequena": {
+   "pecas": [
+    [
+     "SilverbrookTerreoA",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "SilverbrookTelhadoA",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "SilverbrookChamine",
+     5,
+     4,
+     19,
+     0
+    ]
+   ],
+   "triangulos": 5867
+  },
+  "SilverbrookCasaAlta": {
+   "pecas": [
+    [
+     "SilverbrookTerreoA",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "SilverbrookAndarA",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "SilverbrookAndarA",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "SilverbrookTelhadoA",
+     0,
+     0,
+     32,
+     0
+    ],
+    [
+     "SilverbrookChamine",
+     -5,
+     4,
+     39,
+     0
+    ],
+    [
+     "SilverbrookSacada",
+     0,
+     -8,
+     12.6,
+     0
+    ]
+   ],
+   "triangulos": 11283
+  },
+  "SilverbrookCasaLonga": {
+   "pecas": [
+    [
+     "SilverbrookTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "SilverbrookTelhadoB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "SilverbrookChamine",
+     8,
+     4,
+     19,
+     0
+    ]
+   ],
+   "triangulos": 6784
+  },
+  "SilverbrookSobrado": {
+   "pecas": [
+    [
+     "SilverbrookTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "SilverbrookAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "SilverbrookTelhadoB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "SilverbrookChamine",
+     -8,
+     4,
+     29,
+     0
+    ],
+    [
+     "SilverbrookSacada",
+     0,
+     -8,
+     12.6,
+     0
+    ]
+   ],
+   "triangulos": 10008
+  },
+  "SilverbrookLoja": {
+   "pecas": [
+    [
+     "SilverbrookArcada",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "SilverbrookAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "SilverbrookTelhadoB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "SilverbrookChamine",
+     8,
+     4,
+     29,
+     0
+    ],
+    [
+     "SilverbrookPlaca",
+     -11.5,
+     -8.2,
+     11,
+     0
+    ]
+   ],
+   "triangulos": 8298
+  },
+  "SilverbrookTaverna": {
+   "pecas": [
+    [
+     "SilverbrookTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "SilverbrookAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "SilverbrookTelhadoB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "SilverbrookChamine",
+     8,
+     4,
+     29,
+     0
+    ],
+    [
+     "SilverbrookChamine",
+     -8,
+     4,
+     29,
+     0
+    ],
+    [
+     "SilverbrookPlaca",
+     -11,
+     -8.2,
+     20,
+     0
+    ]
+   ],
+   "triangulos": 9936
+  },
+  "SilverbrookCasaDeLeiloes": {
+   "pecas": [
+    [
+     "SilverbrookArcada",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "SilverbrookAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "SilverbrookAndarB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "SilverbrookTelhadoB",
+     0,
+     0,
+     32,
+     0
+    ],
+    [
+     "SilverbrookCupula",
+     0,
+     0,
+     44,
+     0
+    ],
+    [
+     "SilverbrookSacada",
+     0,
+     -8,
+     12.6,
+     0
+    ],
+    [
+     "SilverbrookChamine",
+     9,
+     4,
+     39,
+     0
+    ],
+    [
+     "SilverbrookChamine",
+     -9,
+     4,
+     39,
+     0
+    ]
+   ],
+   "triangulos": 13198
+  },
+  "StonehavenCasaPequena": {
+   "pecas": [
+    [
+     "StonehavenTerreoA",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "StonehavenTelhadoA",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "StonehavenChamine",
+     5,
+     4,
+     18,
+     0
+    ]
+   ],
+   "triangulos": 5893
+  },
+  "StonehavenCasaAlta": {
+   "pecas": [
+    [
+     "StonehavenTerreoA",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "StonehavenAndarA",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "StonehavenTelhadoA",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "StonehavenChamine",
+     -5,
+     4,
+     28,
+     0
+    ],
+    [
+     "StonehavenEscudos",
+     0,
+     -8.4,
+     19,
+     0
+    ]
+   ],
+   "triangulos": 7815
+  },
+  "StonehavenCasaLonga": {
+   "pecas": [
+    [
+     "StonehavenTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "StonehavenTelhadoB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "StonehavenChamine",
+     8,
+     3.5,
+     18,
+     0
+    ],
+    [
+     "StonehavenEscudos",
+     -6,
+     -8.4,
+     9,
+     0
+    ]
+   ],
+   "triangulos": 7244
+  },
+  "StonehavenTaverna": {
+   "pecas": [
+    [
+     "StonehavenTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "StonehavenAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "StonehavenTelhadoB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "StonehavenPortico",
+     0,
+     -8,
+     0,
+     0
+    ],
+    [
+     "StonehavenPlaca",
+     -11,
+     -8.4,
+     20,
+     0
+    ],
+    [
+     "StonehavenChamine",
+     8,
+     3.5,
+     28,
+     0
+    ]
+   ],
+   "triangulos": 11711
+  },
+  "StonehavenQuartel": {
+   "pecas": [
+    [
+     "StonehavenTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "StonehavenAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "StonehavenTelhadoB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "StonehavenTorre",
+     21,
+     0,
+     0,
+     0
+    ],
+    [
+     "StonehavenEscudos",
+     0,
+     -8.4,
+     18,
+     0
+    ],
+    [
+     "StonehavenChamine",
+     -8,
+     3.5,
+     28,
+     0
+    ]
+   ],
+   "triangulos": 13116
+  },
+  "StonehavenSalaoDosGuerreiros": {
+   "pecas": [
+    [
+     "StonehavenTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "StonehavenTerreoB",
+     0,
+     16,
+     0,
+     180
+    ],
+    [
+     "StonehavenAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "StonehavenAndarB",
+     0,
+     16,
+     12,
+     180
+    ],
+    [
+     "StonehavenTelhadoB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "StonehavenTelhadoB",
+     0,
+     16,
+     22,
+     180
+    ],
+    [
+     "StonehavenPortico",
+     0,
+     -8,
+     0,
+     0
+    ],
+    [
+     "StonehavenEscudos",
+     0,
+     -8.4,
+     19,
+     0
+    ],
+    [
+     "StonehavenChamine",
+     8,
+     8,
+     27,
+     0
+    ]
+   ],
+   "triangulos": 19439
+  },
+  "EldoriaCasaRedonda": {
+   "pecas": [
+    [
+     "EldoriaTerreoA",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "EldoriaTelhadoA",
+     0,
+     0,
+     12,
+     0
+    ]
+   ],
+   "triangulos": 5164
+  },
+  "EldoriaTorreDeEstudo": {
+   "pecas": [
+    [
+     "EldoriaTerreoA",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "EldoriaAndarA",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "EldoriaAndarA",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "EldoriaTelhadoA",
+     0,
+     0,
+     32,
+     0
+    ],
+    [
+     "EldoriaSacada",
+     0,
+     -7.3,
+     22.5,
+     0
+    ]
+   ],
+   "triangulos": 9214
+  },
+  "EldoriaCasaLonga": {
+   "pecas": [
+    [
+     "EldoriaTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "EldoriaTelhadoB",
+     0,
+     0,
+     12,
+     0
+    ]
+   ],
+   "triangulos": 7640
+  },
+  "EldoriaBiblioteca": {
+   "pecas": [
+    [
+     "EldoriaTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "EldoriaAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "EldoriaTelhadoB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "EldoriaArcobotante",
+     -19.6,
+     4,
+     0,
+     180
+    ],
+    [
+     "EldoriaArcobotante",
+     19.6,
+     4,
+     0,
+     0
+    ]
+   ],
+   "triangulos": 10645
+  },
+  "EldoriaTaverna": {
+   "pecas": [
+    [
+     "EldoriaTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "EldoriaAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "EldoriaTelhadoB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "EldoriaPlaca",
+     -11,
+     -8.4,
+     20,
+     0
+    ],
+    [
+     "EldoriaSacada",
+     0,
+     -8,
+     12.6,
+     0
+    ]
+   ],
+   "triangulos": 11571
+  },
+  "EldoriaCasaDeEncantamentos": {
+   "pecas": [
+    [
+     "EldoriaTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "EldoriaAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "EldoriaTelhadoB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "EldoriaTerreoA",
+     18,
+     0,
+     0,
+     0
+    ],
+    [
+     "EldoriaAndarA",
+     18,
+     0,
+     12,
+     0
+    ],
+    [
+     "EldoriaAndarA",
+     18,
+     0,
+     22,
+     0
+    ],
+    [
+     "EldoriaTelhadoA",
+     18,
+     0,
+     32,
+     0
+    ],
+    [
+     "EldoriaPlaca",
+     -11,
+     -8.4,
+     20,
+     0
+    ]
+   ],
+   "triangulos": 18469
+  },
+  "EldoriaTorreArcana": {
+   "pecas": [
+    [
+     "EldoriaTorre",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "EldoriaPinaculo",
+     -14,
+     -6,
+     0,
+     0
+    ],
+    [
+     "EldoriaPinaculo",
+     14,
+     -6,
+     0,
+     0
+    ]
+   ],
+   "triangulos": 5905
+  },
+  "RavenwoodCasaPequena": {
+   "pecas": [
+    [
+     "RavenwoodTerreoA",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "RavenwoodTelhadoA",
+     0,
+     0,
+     12,
+     0
+    ]
+   ],
+   "triangulos": 4720
+  },
+  "RavenwoodCasaAlta": {
+   "pecas": [
+    [
+     "RavenwoodTerreoA",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "RavenwoodAndarA",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "RavenwoodTelhadoA",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "RavenwoodPlaca",
+     -7.4,
+     -8,
+     10.4,
+     0
+    ]
+   ],
+   "triangulos": 7790
+  },
+  "RavenwoodCasaLonga": {
+   "pecas": [
+    [
+     "RavenwoodTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "RavenwoodTelhadoB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "RavenwoodRespiro",
+     -5,
+     0,
+     20.5,
+     0
+    ]
+   ],
+   "triangulos": 7498
+  },
+  "RavenwoodSobrado": {
+   "pecas": [
+    [
+     "RavenwoodTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "RavenwoodAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "RavenwoodTelhadoB",
+     0,
+     0,
+     22,
+     0
+    ]
+   ],
+   "triangulos": 9320
+  },
+  "RavenwoodTaverna": {
+   "pecas": [
+    [
+     "RavenwoodTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "RavenwoodAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "RavenwoodTelhadoB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "RavenwoodPortico",
+     0,
+     -8,
+     0,
+     0
+    ],
+    [
+     "RavenwoodPlaca",
+     -11.4,
+     -8,
+     10.4,
+     0
+    ],
+    [
+     "RavenwoodRespiro",
+     5,
+     0,
+     30.5,
+     0
+    ]
+   ],
+   "triangulos": 12782
+  },
+  "RavenwoodCasaDosCompanheiros": {
+   "pecas": [
+    [
+     "RavenwoodTerreoB",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "RavenwoodAndarB",
+     0,
+     0,
+     12,
+     0
+    ],
+    [
+     "RavenwoodAndarB",
+     0,
+     0,
+     22,
+     0
+    ],
+    [
+     "RavenwoodTelhadoB",
+     0,
+     0,
+     32,
+     0
+    ],
+    [
+     "RavenwoodPortico",
+     0,
+     -8,
+     0,
+     0
+    ]
+   ],
+   "triangulos": 14224
+  },
+  "RavenwoodSantuarioDosEspiritos": {
+   "pecas": [
+    [
+     "RavenwoodPagode",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "RavenwoodAmuletos",
+     0,
+     -14,
+     9,
+     0
+    ]
+   ],
+   "triangulos": 9767
+  }
+ }
+}
