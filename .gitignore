@@ -4,3 +4,4 @@ __pycache__/
 mundo/dados/mundo.npz
 # renderizacoes, refeitas pelos .py
 modelos/saida/
+texturas/saida/
