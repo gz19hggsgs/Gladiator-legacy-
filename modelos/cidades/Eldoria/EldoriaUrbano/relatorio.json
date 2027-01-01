@@ -1,0 +1,248 @@
+{
+ "nome": "EldoriaUrbano",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  260.94,
+  17.0,
+  54.8
+ ],
+ "malhas": [
+  {
+   "nome": "EldoriaAltar",
+   "triangulos": 758,
+   "pivo": [
+    142.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaAltarLuz",
+   "triangulos": 474,
+   "pivo": [
+    142.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaBanco",
+   "triangulos": 176,
+   "pivo": [
+    28.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaBarraca",
+   "triangulos": 1358,
+   "pivo": [
+    98.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaBarracaLuz",
+   "triangulos": 68,
+   "pivo": [
+    98.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaCerca",
+   "triangulos": 380,
+   "pivo": [
+    15.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaCercaLuz",
+   "triangulos": 68,
+   "pivo": [
+    15.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaEstandarte",
+   "triangulos": 388,
+   "pivo": [
+    111.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaEstandarteLuz",
+   "triangulos": 68,
+   "pivo": [
+    111.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaFonte",
+   "triangulos": 1158,
+   "pivo": [
+    45.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaFonteLuz",
+   "triangulos": 620,
+   "pivo": [
+    45.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaMuralha",
+   "triangulos": 1400,
+   "pivo": [
+    -100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaMuralhaLuz",
+   "triangulos": 90,
+   "pivo": [
+    -100.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaMuralhaTorre",
+   "triangulos": 1770,
+   "pivo": [
+    -70.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaMuralhaTorreLuz",
+   "triangulos": 144,
+   "pivo": [
+    -70.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaObelisco",
+   "triangulos": 222,
+   "pivo": [
+    125.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaObeliscoLuz",
+   "triangulos": 504,
+   "pivo": [
+    125.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaPonte",
+   "triangulos": 2790,
+   "pivo": [
+    74.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaPonteLuz",
+   "triangulos": 68,
+   "pivo": [
+    74.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaPortao",
+   "triangulos": 3458,
+   "pivo": [
+    -34.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaPortaoFolha",
+   "triangulos": 204,
+   "pivo": [
+    -10.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaPortaoFolhaLuz",
+   "triangulos": 220,
+   "pivo": [
+    -10.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaPortaoLuz",
+   "triangulos": 196,
+   "pivo": [
+    -34.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaPoste",
+   "triangulos": 524,
+   "pivo": [
+    3.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "EldoriaPosteLuz",
+   "triangulos": 34,
+   "pivo": [
+    3.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 17140,
+ "pecas": 266,
+ "tintas": 21,
+ "preenchimento_silhueta": {
+  "frente": 0.26,
+  "lado": 0.54
+ },
+ "erros": [],
+ "avisos": [
+  "peças abertas, o lado de dentro some no jogo: EldoriaMuralha_m0-3.6, EldoriaMuralha_m00, EldoriaMuralha_m03.6, EldoriaMuralha_m180-3.6, EldoriaMuralha_m1800, EldoriaMuralha_m1803.6. Dê grossura ou tampe a borda.",
+  "superfícies no mesmo plano, vão piscar (z-fighting): EldoriaMuralhaTorre_b + EldoriaMuralhaTorre_c. Afaste uma delas 0,02 stud."
+ ]
+}

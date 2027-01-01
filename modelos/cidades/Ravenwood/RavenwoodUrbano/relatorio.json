@@ -1,0 +1,229 @@
+{
+ "nome": "RavenwoodUrbano",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  272.84,
+  18.38,
+  41.2
+ ],
+ "malhas": [
+  {
+   "nome": "RavenwoodBanco",
+   "triangulos": 127,
+   "pivo": [
+    22.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodBarraca",
+   "triangulos": 2295,
+   "pivo": [
+    104.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodBarracaLuz",
+   "triangulos": 76,
+   "pivo": [
+    104.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodCerca",
+   "triangulos": 462,
+   "pivo": [
+    10.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodEstandarte",
+   "triangulos": 358,
+   "pivo": [
+    118.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodFonte",
+   "triangulos": 1756,
+   "pivo": [
+    52.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodFonteLuz",
+   "triangulos": 92,
+   "pivo": [
+    52.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodGuardiao",
+   "triangulos": 1476,
+   "pivo": [
+    132.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodGuardiaoLuz",
+   "triangulos": 20,
+   "pivo": [
+    132.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodLanternaPedra",
+   "triangulos": 253,
+   "pivo": [
+    34.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodLanternaPedraLuz",
+   "triangulos": 20,
+   "pivo": [
+    34.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodMuralha",
+   "triangulos": 1762,
+   "pivo": [
+    -104.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodMuralhaTorre",
+   "triangulos": 5112,
+   "pivo": [
+    -76.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodMuralhaTorreLuz",
+   "triangulos": 152,
+   "pivo": [
+    -76.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodPonte",
+   "triangulos": 1662,
+   "pivo": [
+    80.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodPonteLuz",
+   "triangulos": 152,
+   "pivo": [
+    80.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodPortao",
+   "triangulos": 3992,
+   "pivo": [
+    -40.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodPortaoFolha",
+   "triangulos": 750,
+   "pivo": [
+    -16.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodPortaoLuz",
+   "triangulos": 152,
+   "pivo": [
+    -40.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodPoste",
+   "triangulos": 600,
+   "pivo": [
+    -4.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodPosteLuz",
+   "triangulos": 76,
+   "pivo": [
+    -4.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodSantuario",
+   "triangulos": 2424,
+   "pivo": [
+    150.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "RavenwoodSantuarioLuz",
+   "triangulos": 184,
+   "pivo": [
+    150.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 23953,
+ "pecas": 404,
+ "tintas": 28,
+ "preenchimento_silhueta": {
+  "frente": 0.28,
+  "lado": 0.57
+ },
+ "erros": [],
+ "avisos": [
+  "peças abertas, o lado de dentro some no jogo: RavenwoodMuralha_b, RavenwoodMuralha_m0-4.4, RavenwoodMuralha_m04.4, RavenwoodMuralha_m180-4.4, RavenwoodMuralha_m1804.4, RavenwoodMuralha_e. Dê grossura ou tampe a borda."
+ ]
+}
