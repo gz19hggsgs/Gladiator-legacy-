@@ -29,6 +29,10 @@ class Arma:
             if s.cat == 20: u.R = np.eye(3); u.B = T(GR) @ T(RH["escudo"])
             if s.cat == 16: u.R = np.eye(3); u.B = T(GR) @ T(RH["livro"])
             s.un[m] = u
+        for u in s.un.values():      # apoios que o modelo nao marca: no da corda, guarda-mao da besta, cabo do cajado
+            if s.cat == 13: u.apoio = R0T(u, next(np.array(e[0], float) for a_, b_, *e in d["e"] if b_ == "Flecha")) * np.array([0, 1, 1])
+            if s.cat == 14: u.apoio = np.array([0, 1.05, .1])
+            if s.cat == 15: u.apoio = np.array([0, -1.2, 0])
         for u in s.un.values():
             u.pecas = [u.peca]
             for _ in range(8): u.pecas += [n for n in s.malha if PECAS[n].get("pai") in u.pecas and n not in u.pecas]

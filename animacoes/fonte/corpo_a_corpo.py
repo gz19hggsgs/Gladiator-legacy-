@@ -35,6 +35,7 @@ def equipar(arma, F, fim, guarda=False):
                 if a[0] != "_" and a not in x and a not in ("mD", "mE", "aD", "aE"): x[a] = ZERO.get(a) or SOLTA.get(a) or next(y[a] for _, y in passos if a in y)
         c.k(t, **x)
     via = E.get("via") or ({x: y for m in un if arma.coldre[m][0] == "UpperTorso" and arma.coldre[m][2][1, 1] < -.3 for l in [1 if m == "D" else -1] for x, y in (("m" + m, (l * 1.32, 1.3, .25)), ("a" + m, (l * 4, 172, 0)))})
+    if not via and arma.cat in (8, 9, 10, 11, 15): via = dict(mD=(1.5, .75, .3), aD=(30, 98, 0))      # haste sobe por cima do ombro e desce pelo lado
     if via:
         v0 = (t2 * .45 + t3 * .55) if not guarda else (tt[1] * .45 + tt[2] * .55); c.k(v0, **via)
     for f, m in E.get("floreio", []): c.k((t3 if not guarda else tt[1]) * f, **m)
@@ -46,7 +47,7 @@ def bloqueio(arma, F, D):
     for k, v in D.items():
         if k in ("mD", "mE"): b[k] = (v[0], v[1] - .06, v[2] - .26)
         elif k in ("hD", "hE"): b[k] = (v[0], v[1] - .05, v[2] - .2) + tuple(v[3:])
-        elif k in ("aD", "aE") and not isinstance(v, np.ndarray): v = tuple(v) + (0,) * (3 - len(v)); b[k] = (v[0] + 5, v[1] + 9, v[2])
+        elif k in ("aD", "aE") and not isinstance(v, np.ndarray): v = tuple(v) + (0,) * (3 - len(v)); b[k] = (v[0] + 5, v[1] + 9, v[2]) + tuple(v[3:])
     c.k(.05, q=(q[0], q[1] - .16, q[2] - .3, q[3] + 3, q[4] - 5, q[5]), p=(p[0] + 7, p[1] - 9, p[2] + 3), c=(4, -4, 2), **b); c.k(0, c=(0, 2, 0)); c.k(.16, q=(q[0], q[1] - .2, q[2] - .33, q[3] + 3, q[4] - 2, q[5]), p=(p[0] + 5, p[1] - 3, p[2] + 2), c=(2, 2, 0), **b); c.k(c.dur, **D); c.k(c.dur, c=(0, 2, 0))
     for n in ("pe", "pd"): v = D[n]; c.k(.07, **{n: (v[0], v[1] - .14, 0, v[3], 0)}); c.k(.24, **{n: (v[0], v[1] - .14, 0, v[3], 0)})
     c.marca("Choque", .03); return c

@@ -11,7 +11,7 @@ def espelha(d):
         if k == "q": v = v + (0,) * (6 - len(v)); v = (-v[0], v[1], v[2], -v[3], v[4], -v[5])
         elif k in ("p", "c"): v = v + (0,) * (3 - len(v)); v = (-v[0], v[1], -v[2])
         elif k in ("pe", "pd", "mD", "mE"): v = (-v[0],) + v[1:]
-        elif k in ("aD", "aE"): v = v + (0,) * (3 - len(v)); v = (-v[0], v[1], -v[2])
+        elif k in ("aD", "aE"): v = v + (0,) * (3 - len(v)); v = (-v[0], v[1], -v[2]) + tuple(-x for x in v[3:])
         elif k in ("hD", "hE", "gD", "gE"): v = v + (0,) * (6 - len(v)); v = (-v[0], v[1], v[2], v[3], -v[4], -v[5])
         r[troca.get(k, k)] = v
     return r
@@ -23,7 +23,7 @@ def girapes(pose, ang):
     import math; a = math.radians(ang); c, s = math.cos(a), math.sin(a); r = {}
     for n, l in (("pe", -1), ("pd", 1)): x, f, u, o, b = (tuple(pose[n]) + (0,) * 5)[:5]; r[n] = (x * c + f * s, -x * s + f * c, u, o + l * ang, b)
     return r
-TEMPO = {1: (.12, .075, .06, .02, .21), 1.5: (.14, .08, .07, .03, .24), 2: (.17, .085, .08, .045, .28), 2.5: (.2, .095, .085, .055, .32), 3: (.23, .1, .095, .07, .36), 3.5: (.27, .105, .1, .09, .4), 4: (.32, .11, .1, .12, .46), 5: (.4, .12, .1, .17, .56)}
+TEMPO = {1: (.12, .075, .06, .02, .21), 1.5: (.14, .08, .07, .03, .24), 2: (.17, .085, .08, .045, .28), 2.5: (.2, .095, .085, .055, .32), 3: (.23, .1, .095, .07, .36), 3.5: (.27, .105, .1, .09, .4), 4: (.32, .11, .1, .12, .46), 4.5: (.36, .115, .1, .145, .51), 5: (.4, .12, .1, .17, .56)}
 def traduz(P, mao="D", solta="E"):      # pose da biblioteca -> canais
     r = {"p": P["p"]}
     if "m" in P: r["m" + mao] = P["m"]
@@ -34,6 +34,8 @@ def traduz(P, mao="D", solta="E"):      # pose da biblioteca -> canais
         if k in P: r[k] = P[k]
     return r
 def quadril(p, cima, frente, forca=1.): return (0, cima, frente, p[0] * .5, p[1] * .38, (p[2] if len(p) > 2 else 0) * .35)
+def volta_inteira(ch, z):      # quem girou 360 na mao termina em 360, sem desfazer o giro
+    v = tuple(ch[-1][1]) + (0,) * (6 - len(ch[-1][1])); return tuple(z[:3]) + tuple(z[i] + 360 * round((v[i] - z[i]) / 360) for i in (3, 4, 5))
 def golpe(arma, nome, G, F, guarda, peso=2, ini=None, ritmo=1., forte=1., pesado=False, op=None, fim=None, pausa=0.):
     """G golpe da biblioteca (com poses ja em canais ou em P), F ficha da arma, guarda = pose final. ini = pose em que a mao ja esta (o golpe anterior do combo)."""
     t = [x * ritmo for x in TEMPO[peso]]
@@ -42,10 +44,14 @@ def golpe(arma, nome, G, F, guarda, peso=2, ini=None, ritmo=1., forte=1., pesado
     if G.get("volta"): t[1] += .22 + .02 * peso
     if G.get("pulo"): t[1] += .2
     tp = t[0]; tg = tp + pausa + (.07 * peso * .4 if pesado else 0); tb = tg + t[1]; ts = tb + t[2]; th = ts + t[3]; tf = th + t[4]; c = Clipe(arma, nome, tf, **(op or {})); ini = ini or guarda; conv = lambda P: P if any(k in P for k in ("mD", "mE", "hD")) else traduz(P); A, B, Z = conv(G["prep"]), conv(G["bate"]), conv(G["passa"]); g0 = -360. if G.get("volta") else 0.
+    if "corre" in G and "alonga" in F: A, B, Z = ({**X, "gD": (0, v * F["alonga"], 0)} for X, v in zip((A, B, Z), G["corre"]))
     lead = ini.get("_pe", "E"); novo = G.get("pe", lead); S0 = {k: ini[k] for k in ("pe", "pd") if k in ini}; fundo = G.get("fundo", 0) + (.15 if pesado else 0); L = base(novo, F.get("larg", .66), min(1.02, .55 + fundo * .7)); tras = "pe" if novo == "D" else "pd"; front = "pd" if novo == "D" else "pe"
     def q(P, cima, fr): return P["q"] if "q" in P else quadril(P["p"], cima, fr)
     at = min(.02 * peso, .07) * (1.3 if pesado else 1); gp = guarda["p"]; gq = guarda["q"]
-    limpo = {k: v for k, v in ini.items() if not k.startswith("_")}; c.k(0, **limpo)
+    limpo = {k: v for k, v in ini.items() if not k.startswith("_")}; c.k(0, **limpo); soltos = ("gD", "gE", "ap", "puxa", "cD", "cE", "wE", "wD"); usados = [n for n in soltos if n in A or n in B or n in Z or n in limpo]; zero = lambda n: ZERO[n]
+    for n in usados:
+        if n not in limpo: c.k(0, **{n: zero(n)})
+        elif n not in A: c.k(tp, **{n: guarda.get(n, zero(n))})
     if "via" in G: V = conv(G["via"]); c.k(tp * G.get("quando", .5), **{k: v for k, v in V.items() if k != "q"})
     # preparo: quadril primeiro, peito, maos e por ultimo a arma
     c.k(tp * .8, q=q(A, -.2 - .03 * peso, -.2 - .04 * peso)); c.k(tp * .9, p=A["p"]); resto = {k: v for k, v in A.items() if k not in ("p", "q", "aD", "aE", "pe", "pd", "gD", "gE")}; c.k(tp, **resto); c.k(tp + at * .5, **{k: A[k] for k in ("aD", "aE", "gD", "gE") if k in A})
@@ -65,9 +71,12 @@ def golpe(arma, nome, G, F, guarda, peso=2, ini=None, ritmo=1., forte=1., pesado
         c.k(th, **{k: v for k, v in solta.items() if k not in ("aD", "aE")}); c.k(th, **{k: v for k, v in solta.items() if k in ("aD", "aE")}); c.k(th, p=roda((pz[0] * 1.02, pz[1] + 1.5, pz[2])), q=tuple(np.array(rq(qz)) + np.array((0, -.04, 0, 0, 0, 0))), **Lz)
     else: c.k(th, **Lz)
     Gd = fim or guarda; fq = tuple(gq) + (0,) * (6 - len(gq)); c.k(tf - (tf - th) * .12, q=rq(fq)); c.k(tf - (tf - th) * .06, p=roda(tuple(gp) + (0,) * (3 - len(gp)))); c.k(tf, **{k: v for k, v in Gd.items() if k not in ("q", "p", "pe", "pd") and not k.startswith("_")}, **({} if not g0 else {})); c.k(tf, q=rq(fq), p=roda(tuple(gp) + (0,) * (3 - len(gp))))
+    for n in usados:
+        if n not in Gd: c.k(tf, **{n: volta_inteira(c.ch[n], zero(n)) if n in ("gD", "gE") else zero(n)})
     c.k(th + (tf - th) * .78, **fim_pes); c.k(tf, **fim_pes); c.marca("Impacto", tb); c.marca("Corrente", ts + t[3] * .5)
     if G.get("racha"): c.marca("Racha", tb + .015)
-    c.passa = une({k: v for k, v in pz2.items()}, p=pz, q=qz, pe=Lz["pe"] if not g0 else girapes({k: Lz[k] for k in ("pe", "pd")}, 360)["pe"], pd=Lz["pd"] if not g0 else girapes({k: Lz[k] for k in ("pe", "pd")}, 360)["pd"], _pe=novo); c.tb, c.ts_ = tb, ts; c.chao = G.get("chao"); return c
+    if G.get("magia"): c.marca("Carrega", tp * .3); c.marca("Magia", tb); c.magia = G["magia"]
+    c.passa = une({k: v for k, v in pz2.items()}, p=pz, q=qz, pe=Lz["pe"] if not g0 else girapes({k: Lz[k] for k in ("pe", "pd")}, 360)["pe"], pd=Lz["pd"] if not g0 else girapes({k: Lz[k] for k in ("pe", "pd")}, 360)["pd"], _pe=novo); c.passa.update({n: tuple(c.passa[n][:3]) + tuple(x - 360 * round(x / 360) for x in (tuple(c.passa[n]) + (0,) * 6)[3:6]) for n in ("gD", "gE") if n in c.passa and len(c.passa[n]) > 3}); c.tb, c.ts_ = tb, ts; c.chao = G.get("chao"); return c
 def no_chao(c, u="D"):
     """Golpe que precisa tocar o chao: abaixa a ponta ate encostar."""
     for _ in range(6):
@@ -82,7 +91,7 @@ def respira(arma, nome, pose, dur=3.2, sobe=.05, extra=None, **o):
     for f, x in ((.3, 1.6), (.55, 0), (.8, 1.9)): c.k(dur * f, p=(p[0] + x * .6, p[1] + x, p[2]))
     for m in "DE":
         if "m" + m in pose: v = pose["m" + m]; c.k(dur * .36, **{"m" + m: (v[0], v[1] + .05, v[2])}); c.k(dur * .86, **{"m" + m: (v[0], v[1] + .06, v[2] + .01)})
-        if "a" + m in pose: v = tuple(pose["a" + m]) + (0,) * (3 - len(pose["a" + m])); c.k(dur * .45, **{"a" + m: (v[0] + 1, v[1] - 2.2, v[2])})
+        if "a" + m in pose: v = tuple(pose["a" + m]) + (0,) * (3 - len(pose["a" + m])); c.k(dur * .45, **{"a" + m: (v[0] + 1, v[1] - 2.2, v[2]) + tuple(v[3:])})
         if "h" + m in pose: v = tuple(pose["h" + m]) + (0,) * (6 - len(pose["h" + m])); c.k(dur * .4, **{"h" + m: (v[0], v[1] + .05, v[2]) + v[3:]})
     for t, x in extra or []: c.k(dur * t, **x)
     return c
@@ -105,7 +114,7 @@ def anda(arma, nome, leva, tipo="andar", balanca=1., peso=2, op=None):
         for m, l in (("D", 1), ("E", -1)):
             amp = leva.get("solta", {}).get(m, 0.); vai = -l * s * amp
             if "m" + m in leva: v = leva["m" + m]; c.k(f * Tc, **{"m" + m: (v[0] - l * .05 * vai, v[1] + .06 * np.cos(2 * fase - .9) * (1.4 if corre else 1) + .16 * max(0, vai), v[2] + .42 * vai)})
-            if "a" + m in leva: v = tuple(leva["a" + m]) + (0,) * (3 - len(leva["a" + m])); k_ = 1.2 if corre else 1; c.k(f * Tc, **{"a" + m: (v[0] + p0[0] * 0 + gira * .5, v[1] + 3.2 * k_ * np.cos(2 * fase - 1.4) - 10 * vai, v[2])})
+            if "a" + m in leva: v = tuple(leva["a" + m]) + (0,) * (3 - len(leva["a" + m])); k_ = 1.2 if corre else 1; c.k(f * Tc, **{"a" + m: (v[0] + p0[0] * 0 + gira * .5, v[1] + 3.2 * k_ * np.cos(2 * fase - 1.4) - 10 * vai, v[2]) + tuple(v[3:])})
             if "h" + m in leva: v = tuple(leva["h" + m]) + (0,) * (6 - len(leva["h" + m])); c.k(f * Tc, **{"h" + m: (v[0] - l * .1 * abs(vai), v[1] + .05 * np.cos(2 * fase) + .22 * vai, v[2] + .62 * vai) + v[3:]})
     for k, v in leva.items():
         if k in ("cD", "cE", "ap", "wE", "wD", "gD", "gE", "fD", "fE", "puxa"): c.k(0, **{k: v})

@@ -5,11 +5,15 @@ def quadro(c, i, rot=None):
     i = int(np.clip(i, 0, c.N - 1)); q = {"corpo": [np.round(np.concatenate([c.CF[n][1][i].ravel(), c.CF[n][0][i]]), 4).tolist() for n in NOMES_JS], "pecas": {}}
     if rot: q["rotulo"] = rot
     M = mundo(c, i); q["pecas"] = {n: np.round(np.concatenate([R.ravel(), p]), 4).tolist() for n, (p, R) in M.items()}; some = []
-    if c.a and c.a.cat == 13 and c.a.un: u = c.a.un["E"]; P, A = c.arma["E"][0][i], c.arma["E"][1][i]; co = c.a.id + "Corda"; v = R0T(u, c.a.malha[co]); a, b = v[v[:, 1].argmax()], v[v[:, 1].argmin()]; nk = (a + b) / 2 + np.array([0, u.apoio[1] - (a + b)[1] / 2, c.puxa[i] * PUXA]); 
-    if c.a and c.a.cat == 13 and c.puxa[i] > .02: q["fio"] = [np.round(P + A @ x, 3).tolist() for x in (a, b, nk)]; some.append(co)
-    if c.a and c.a.cat == 13 and c.some is not None and c.some[i] > .5: some.append(c.a.id + "Flecha")
-    q["some"] = some; return q
-PUXA = 1.0
+    if c.a and c.a.cat in (13, 14) and c.a.un:
+        u = next(iter(c.a.un.values())); m = u.mao; P, A = c.arma[m][0][i], c.arma[m][1][i]; co = c.a.id + "Corda"; a, b, nk = corda3(c.a, c.puxa[i]); solta = c.puxa[i] > .02 if c.a.cat == 13 else c.puxa[i] < .98
+        if solta: q["fio"] = [np.round(P + A @ x, 3).tolist() for x in (a, b, nk)]; some.append(co)
+    t = c.ts[i]; some += [n for n, a, b in c.sumiu if a <= t < b]; q["some"] = some; return q
+def corda3(a, puxa):
+    """Pontas da corda e o meio dela, no eixo da arma. Arco: puxa 0 = reta. Besta: puxa 1 = armada."""
+    u = next(iter(a.un.values())); v = R0T(u, a.malha[a.id + "Corda"])
+    if a.cat == 13: p, q = v[v[:, 1].argmax()], v[v[:, 1].argmin()]; return p, q, np.array([0, u.apoio[1], (p + q)[2] / 2 + puxa * PUXA])
+    p, q = v[v[:, 0].argmax()], v[v[:, 0].argmin()]; c = v[np.abs(v[:, 0]) < .2].mean(0); return p, q, np.array([0, c[1] + ((p + q)[1] / 2 - c[1]) * (1 - puxa), c[2]])
 NOMES_JS = ["LowerTorso", "UpperTorso", "Head", "LeftUpperArm", "LeftLowerArm", "LeftHand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperArm", "RightLowerArm", "RightHand", "RightUpperLeg", "RightLowerLeg", "RightFoot"]
 def mundo(c, i):
     """Lugar de cada peca do equipamento no quadro i: {peca: (origem do modelo, giro)}."""
@@ -18,7 +22,7 @@ def mundo(c, i):
     if c.a.uso == "vestir":
         for peca, nome, *e in c.a.d["e"]:
             if nome != "Corpo": continue
-            p, R = eix(*e[:4]); C, M = c.CF[e[4]]; Q = M[i] @ R.T; r[peca] = (C[i] - Q @ p, Q)
+            p, R = eix(*e[:4]); C, M = c.CF[e[4]]; v = c.pecas.get(peca); G = np.eye(3) if v is None else rx(v[i, 3]) @ ry(v[i, 4]) @ rz(v[i, 5]); Q = M[i] @ G @ R.T; r[peca] = (C[i] + (M[i] @ v[i, :3] if v is not None else 0) - Q @ p, Q)
         for _ in range(4):
             for n in c.a.malha:
                 if n not in r and PECAS[n].get("pai") in r: r[n] = r[PECAS[n]["pai"]]

@@ -32,11 +32,20 @@ def quat(M):
 def giro(turn, lean, tilt): return ry(-np.asarray(turn, float)) @ rx(-np.asarray(lean, float)) @ rz(-np.asarray(tilt, float))      # vira a direita, inclina a frente, tomba a direita
 W0 = np.array([[1., 0, 0], [0, 0, 1], [0, -1, 0]]); GR = W0      # lamina para a frente, fio para baixo (igual ao encaixe da mao do Roblox)
 def lam(turn, up, fio=0): return ry(-np.asarray(turn, float)) @ rx(np.asarray(up, float)) @ rz(-np.asarray(fio, float)) @ W0      # fio: 0 corta para baixo, 90 para a esquerda, -90 para a direita
+PUXA = 1.0      # studs que a corda do arco anda quando puxa = 1
+def mira(turn, up, fio=0, tomba=0): return ry(-np.asarray(turn, float)) @ rz(-np.asarray(tomba, float)) @ rx(np.asarray(up, float)) @ rz(-np.asarray(fio, float)) @ W0      # lam com a arma deitada para o lado
 def suave(x, s):      # alisa no tempo; s em quadros
     if s <= 0: return x
     n = int(np.ceil(s * 3)); k = np.exp(-.5 * (np.arange(-n, n + 1) / s) ** 2); k /= k.sum(); y = np.concatenate([np.repeat(x[:1], n, 0), x, np.repeat(x[-1:], n, 0)]); return np.stack([np.convolve(y[:, i], k, "valid") for i in range(x.shape[1])], 1)
 def suaveciclo(x, s):
     n = int(np.ceil(s * 3)); k = np.exp(-.5 * (np.arange(-n, n + 1) / s) ** 2); k /= k.sum(); y = np.concatenate([x[-n - 1:-1], x, x[1:n + 1]]); return np.stack([np.convolve(y[:, i], k, "valid") for i in range(x.shape[1])], 1)
+def nucleo(n, s, ciclo=False):
+    i = np.arange(n); d = np.abs(i[:, None] - i[None]); d = np.minimum(d, (n - 1) - d) if ciclo else d; return np.exp(-.5 * (d / s) ** 2)
+def espalha(v, W):
+    """A correcao vale inteira no pior quadro e se desmancha suave nos vizinhos. Empurroes contrarios se anulam."""
+    m = np.linalg.norm(v, axis=1)
+    if m.max() < 1e-7: return v * 0
+    return (W * m).max(1)[:, None] * (W @ v) / np.maximum(W @ m, 1e-9)[:, None]
 def macio(s): s = np.clip(s, 0, 1); return s * s * (3 - 2 * s)
 # ---------- canais: chaves no tempo, curva que so passa do ponto quando a proxima chave segue na mesma direcao ----------
 def _tang(t, d, ciclo):      # d = diferenca entre chaves (n-1, k); tangente por chave
@@ -80,4 +89,38 @@ def torce(Rl, Rh, parte=.55):
     q = quat(T(Rl) @ Rh); q = np.where(q[..., :1] < 0, -q, q); a = 2 * np.arctan2(q[..., 2], q[..., 0]); a = (a + np.pi) % (2 * np.pi) - np.pi; R2 = Rl @ ry(np.degrees(a * parte)); r = vr(T(R2) @ Rh); return R2, np.degrees(np.linalg.norm(r, axis=-1))
 def caixa(P, M, c, t, folga=0.):
     """Quanto cada ponto entrou na caixa (N,K,3): vetor que tira ele dali."""
-    l = np.einsum("nji,nkj->nki", M, P - c[:, None]); h = t / 2 + folga; f = h - np.abs(l); dentro = (f > 0).all(-1); k = f.argmin(-1); v = np.zeros_like(l); np.put_along_axis(v, k[..., None], np.take_along_axis(f * np.where(l >= 0, 1, -1), k[..., None], -1), -1); v[~dentro] = 0; return np.einsum("nij,nkj->nki", M, v)
+    l = (P - c[:, None]) @ M; h = t / 2 + folga; v = np.zeros_like(l); n, k = np.nonzero((np.abs(l) < h).all(-1))
+    if len(n):
+        x = l[n, k]; f = h - np.abs(x); e = f.argmin(1); i = np.arange(len(n)); w = np.zeros_like(x); w[i, e] = f[i, e] * np.where(x[i, e] >= 0, 1, -1); v[n, k] = np.einsum("mij,mj->mi", M[n], w)
+    return v
+# ---------- corretor: todos os contatos do clipe resolvidos juntos, com a correcao escrita em poucas curvas suaves ----------
+VIES = {"Head": (1.15, 1.15, 1., 2.5, 1.5, 1.), "UpperTorso": (1.15, 1.15, 1.7, 2.2, 1.7, 1.), "LowerTorso": (1.1, 1.1, 2.2, 2.2, 1.6, 1.)}      # preco de sair por +x, -x, +y, -y, +z (costas), -z (frente)
+def saida(P, M, c, t, folga, W, vies=(1., 1., 2.2, 2.2, 1.25, 1.), fora=None, lembra=None):
+    """Por qual face da caixa a arma inteira sai mais barato; todos os pontos saem por ela. Devolve distancia e normal por ponto."""
+    l = (P - c[:, None]) @ M; h = t / 2 + folga; al = h - np.abs(l); d = (al > 0).all(-1)
+    if fora is not None: d &= ~fora
+    if not d.any(): return None
+    need = np.concatenate([h - l, h + l], -1)[..., [0, 3, 1, 4, 2, 5]]; custo = np.where(d[..., None], need, 0).max(1) * np.array(vies); tem = d.any(1); custo = W[:, tem] @ custo[tem] + 1e-9 * np.arange(6)
+    if lembra is not None:      # guarda a escolha entre as voltas, para nao ficar indo e vindo
+        if "c" in lembra: custo = custo + .8 * lembra["c"]
+        lembra["c"] = custo
+    f = custo.argmin(1); i = np.arange(len(f)); eixo = f // 2; sinal = np.where(f % 2 == 0, 1., -1.); n = M[i, :, eixo] * sinal[:, None]
+    return np.where(d, need[i, :, f], 0), n, np.where(d, al.min(-1), 0).max(1)
+def curvas(N, passo, ciclo):
+    """Base de B-splines cubicas: N quadros x K curvas."""
+    K = max(4, int(round((N - 1) / passo))) if ciclo else max(2, int(round((N - 1) / passo)) + 1); x = np.arange(N) / (N - 1) * (K if ciclo else K - 1); k = np.arange(K) if ciclo else np.arange(-1, K + 1); d = x[:, None] - k[None]
+    if ciclo: d = (d + K / 2) % K - K / 2
+    a = np.abs(d); B = np.where(a < 1, 2 / 3 - a ** 2 + a ** 3 / 2, np.where(a < 2, (2 - a) ** 3 / 6, 0)); B /= B.sum(1, keepdims=True); n = B.shape[1]; D = np.eye(n) * -2 + np.eye(n, k=1) + np.eye(n, k=-1)
+    if ciclo: D[0, -1] = D[-1, 0] = 1
+    else: D = D[1:-1]
+    return B, D.T @ D
+def resolve_contatos(B, L, x, A, b, mu, kappa, freio=.3, firme=1.):
+    """Passo de Gauss-Newton. A (N,6,6), b (N,6) por quadro; x (K,6) atual."""
+    K = B.shape[1]; H = np.einsum("nij,nk->nkij", A, B).reshape(len(B), -1); H = (B.T @ H).reshape(K, K, 6, 6).transpose(0, 2, 1, 3).reshape(K * 6, K * 6); E = np.array([1, 1, 1, .5, .5, .5]); R = np.kron(kappa * L, np.diag(E)) + np.kron(mu * (B.T @ B), np.diag([1, 1, 1, 2 * firme, 2 * firme, 2 * firme])); g = (B.T @ b).reshape(-1) - R @ x.reshape(-1); return np.linalg.solve(H + R + np.kron(freio * (B.T @ B) + np.eye(K) * 1e-6, np.diag([1, 1, 1, 1.6, 1.6, 1.6])), g).reshape(K, 6)
+def desliza(custo, preco):
+    """Melhor caminho da segunda mao no cabo (programacao dinamica). custo (N, estados)."""
+    N, K = custo.shape; i = np.arange(K); tr = preco * (i[:, None] - i[None]) ** 2; F = custo[0].copy(); ant = np.zeros((N, K), int)
+    for n in range(1, N): s = F[None] + tr; ant[n] = s.argmin(1); F = s[i, ant[n]] + custo[n]
+    r = np.empty(N, int); r[-1] = F.argmin()
+    for n in range(N - 1, 0, -1): r[n - 1] = ant[n, r[n]]
+    return r
