@@ -5,8 +5,9 @@
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from forjaria import *
 novo("KatanaOni", "fantasia", 11); N = "KatanaOni"; Z = 1.95
 LACA = tinta("pintura", "#b4302f"); ACO_Q = metal("#453d4d", "#d8c4c0", "#2a2430"); CHI = tinta("osso", "#ecd8b0", cor2="#4a2f2a"); BR = "#ff7a2e"; VELHO = metal("#a97a3a", "#f4d490")
-c = [(.16, 0, 1), (.20, .9), (.30, 1.9), (.52, 2.9), (.92, 3.95, 1), (.48, 3.55), (.22, 3.0, 1), (.28, 2.86), (.08, 2.45, 1), (.16, 2.30), (-.04, 1.85, 1), (.06, 1.70), (-.14, 1.20, 1), (-.02, 1.05), (-.20, .55), (-.18, 0, 1)]
-L = placa("lam", c, .20, centro=False, suave=2, bisel=.03, fio=.20, fio_onde=lambda x, z: 1 if x > .10 + .02 * z * z * 1.6 - .02 else 0, pos=(0, 0, Z), tinta=ACO_Q)
+# fio no lado de fora da curva, dentes nas costas
+c = [(.16, 0, 1), (.15, .9), (.0, 1.9), (-.24, 2.9), (-.44, 3.45), (-.82, 3.97, 1), (-.68, 3.50), (-.64, 3.0, 1), (-.50, 2.86), (-.50, 2.45, 1), (-.34, 2.30), (-.38, 1.85, 1), (-.22, 1.70), (-.29, 1.20, 1), (-.13, 1.05), (-.24, .55), (-.18, 0, 1)]
+L = placa("lam", c, .20, centro=False, suave=2, bisel=.03, fio=.20, fio_onde=lambda x, z: 1 if x > .05 - .047 * z * z else 0, pos=(0, 0, Z), tinta=ACO_Q)
 for i, q in enumerate(([(-.1, Z + .40), (.25, Z + .80), (-.05, Z + 1.15), (.2, Z + 1.50)], [(-.1, Z + 1.95), (.25, Z + 2.2), (0, Z + 2.6)], [(.0, Z + 2.95), (-.1, Z + 3.2)])): trinca(f"vr{i}", L, q, .075, 2, brilho=BR, luz=N + "Luz")
 # a mascara: testa, bochecha, nariz e queixo, nos dois lados da guarda
 def cara():
@@ -29,5 +30,5 @@ torno("fuc", [(.17, 0), (.24, .05), (.22, .14)], 10, pos=(0, 0, 1.46), tinta=VEL
 K = curva([(.14, -.06, .16), (.34, -.16, .06), (.44, -.16, -.16), (.34, -.14, -.40), (.16, -.12, -.44), (.08, -.12, -.24), (.10, -.10, .0), (.10, -.06, .12)], 12)
 tubo("lin", [q[:] for q in K[:-1]], .016, n=12, lados=4, fechado=True, tinta=tinta("corda", "#3a2a24"))
 for i, p in enumerate(K[:-1]): torno(f"ct{i}", [(.01, -.06), (.06, 0), (.01, .06)], 6, pos=p, tinta=tinta("gema", "#7a2b2b", aceso=0) if i % 4 else OURO)
-pegada(N, 1.12); pegada(N, .56, "Esquerda"); rastro(N, (.1, 0, Z + .7), (.9, 0, Z + 3.9)); efeito(N, "Brasa", (.15, 0, Z + 1.6)); efeito(N, "Boca", (0, -.35, Z - .35), (0, -1, .3)); pivo(N, (0, 0, 1.12)); pivo(N + "Luz", (0, 0, 1.12))
-fecha(PASTA, "alto", [(0, 0, Z - .1, 2.1), (.3, 0, Z + 2.4, 2.2)], clarao=.3, neons={N + "Luz": BR})
+pegada(N, 1.12); pegada(N, .56, "Esquerda"); rastro(N, (.05, 0, Z + .7), (-.78, 0, Z + 3.9)); efeito(N, "Brasa", (-.08, 0, Z + 1.6)); efeito(N, "Boca", (0, -.35, Z - .35), (0, -1, .3)); pivo(N, (0, 0, 1.12)); pivo(N + "Luz", (0, 0, 1.12))
+fecha(PASTA, "alto", [(0, 0, Z - .1, 2.1), (-.3, 0, Z + 2.4, 2.2)], clarao=.3, neons={N + "Luz": BR})

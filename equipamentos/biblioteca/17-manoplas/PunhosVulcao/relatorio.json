@@ -1,0 +1,92 @@
+{
+ "nome": "PunhosVulcao",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  5.26,
+  1.71,
+  2.14
+ ],
+ "malhas": [
+  {
+   "nome": "PunhosVulcao_LeftHand",
+   "triangulos": 560,
+   "pivo": [
+    1.472,
+    0.0,
+    2.327
+   ]
+  },
+  {
+   "nome": "PunhosVulcao_LeftHandLuz",
+   "triangulos": 92,
+   "pivo": [
+    1.472,
+    0.0,
+    2.327
+   ]
+  },
+  {
+   "nome": "PunhosVulcao_LeftLowerArm",
+   "triangulos": 918,
+   "pivo": [
+    1.472,
+    0.0,
+    2.991
+   ]
+  },
+  {
+   "nome": "PunhosVulcao_LeftLowerArmLuz",
+   "triangulos": 394,
+   "pivo": [
+    1.472,
+    0.0,
+    2.991
+   ]
+  },
+  {
+   "nome": "PunhosVulcao_RightHand",
+   "triangulos": 560,
+   "pivo": [
+    -1.472,
+    0.0,
+    2.327
+   ]
+  },
+  {
+   "nome": "PunhosVulcao_RightHandLuz",
+   "triangulos": 92,
+   "pivo": [
+    -1.472,
+    0.0,
+    2.327
+   ]
+  },
+  {
+   "nome": "PunhosVulcao_RightLowerArm",
+   "triangulos": 918,
+   "pivo": [
+    -1.472,
+    0.0,
+    2.991
+   ]
+  },
+  {
+   "nome": "PunhosVulcao_RightLowerArmLuz",
+   "triangulos": 394,
+   "pivo": [
+    -1.472,
+    0.0,
+    2.991
+   ]
+  }
+ ],
+ "triangulos": 3928,
+ "pecas": 64,
+ "tintas": 6,
+ "preenchimento_silhueta": {
+  "frente": 0.5,
+  "lado": 0.78
+ },
+ "erros": [],
+ "avisos": []
+}

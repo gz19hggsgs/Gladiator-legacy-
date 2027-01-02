@@ -1,0 +1,38 @@
+{
+ "nome": "LancaTempestade",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  1.86,
+  0.8,
+  7.62
+ ],
+ "malhas": [
+  {
+   "nome": "LancaTempestade",
+   "triangulos": 3657,
+   "pivo": [
+    0.0,
+    0.0,
+    3.45
+   ]
+  },
+  {
+   "nome": "LancaTempestadeLuz",
+   "triangulos": 52,
+   "pivo": [
+    0.0,
+    0.0,
+    3.45
+   ]
+  }
+ ],
+ "triangulos": 3709,
+ "pecas": 27,
+ "tintas": 10,
+ "preenchimento_silhueta": {
+  "frente": 0.29,
+  "lado": 0.43
+ },
+ "erros": [],
+ "avisos": []
+}

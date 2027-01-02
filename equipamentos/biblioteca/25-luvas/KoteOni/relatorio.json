@@ -1,0 +1,56 @@
+{
+ "nome": "KoteOni",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  5.09,
+  1.49,
+  2.18
+ ],
+ "malhas": [
+  {
+   "nome": "KoteOni_LeftHand",
+   "triangulos": 927,
+   "pivo": [
+    1.472,
+    0.0,
+    2.327
+   ]
+  },
+  {
+   "nome": "KoteOni_LeftLowerArm",
+   "triangulos": 1315,
+   "pivo": [
+    1.472,
+    0.0,
+    2.991
+   ]
+  },
+  {
+   "nome": "KoteOni_RightHand",
+   "triangulos": 927,
+   "pivo": [
+    -1.472,
+    0.0,
+    2.327
+   ]
+  },
+  {
+   "nome": "KoteOni_RightLowerArm",
+   "triangulos": 2485,
+   "pivo": [
+    -1.472,
+    0.0,
+    2.991
+   ]
+  }
+ ],
+ "triangulos": 5654,
+ "pecas": 93,
+ "tintas": 10,
+ "preenchimento_silhueta": {
+  "frente": 0.36,
+  "lado": 0.67
+ },
+ "erros": [],
+ "avisos": []
+}

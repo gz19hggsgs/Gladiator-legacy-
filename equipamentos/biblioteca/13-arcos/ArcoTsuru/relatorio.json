@@ -1,0 +1,47 @@
+{
+ "nome": "ArcoTsuru",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  4.04,
+  0.7,
+  6.39
+ ],
+ "malhas": [
+  {
+   "nome": "ArcoTsuru",
+   "triangulos": 4461,
+   "pivo": [
+    0.11,
+    0.0,
+    2.7
+   ]
+  },
+  {
+   "nome": "ArcoTsuruCorda",
+   "triangulos": 26,
+   "pivo": [
+    -1.24,
+    0.0,
+    3.0
+   ]
+  },
+  {
+   "nome": "ArcoTsuruFlecha",
+   "triangulos": 134,
+   "pivo": [
+    -1.24,
+    -0.24,
+    3.0
+   ]
+  }
+ ],
+ "triangulos": 4621,
+ "pecas": 75,
+ "tintas": 12,
+ "preenchimento_silhueta": {
+  "frente": 0.35,
+  "lado": 0.5
+ },
+ "erros": [],
+ "avisos": []
+}

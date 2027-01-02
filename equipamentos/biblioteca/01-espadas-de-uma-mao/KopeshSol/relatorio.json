@@ -1,0 +1,29 @@
+{
+ "nome": "KopeshSol",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.2,
+  0.58,
+  4.26
+ ],
+ "malhas": [
+  {
+   "nome": "KopeshSol",
+   "triangulos": 4537,
+   "pivo": [
+    0.0,
+    0.0,
+    0.76
+   ]
+  }
+ ],
+ "triangulos": 4537,
+ "pecas": 44,
+ "tintas": 9,
+ "preenchimento_silhueta": {
+  "frente": 0.36,
+  "lado": 0.59
+ },
+ "erros": [],
+ "avisos": []
+}

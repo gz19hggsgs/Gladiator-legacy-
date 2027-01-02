@@ -1,0 +1,29 @@
+{
+ "nome": "EspinhoRosa",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  1.69,
+  0.58,
+  3.18
+ ],
+ "malhas": [
+  {
+   "nome": "EspinhoRosa",
+   "triangulos": 3149,
+   "pivo": [
+    0.0,
+    0.0,
+    0.5
+   ]
+  }
+ ],
+ "triangulos": 3149,
+ "pecas": 41,
+ "tintas": 6,
+ "preenchimento_silhueta": {
+  "frente": 0.26,
+  "lado": 0.47
+ },
+ "erros": [],
+ "avisos": []
+}

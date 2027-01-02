@@ -1,0 +1,38 @@
+{
+ "nome": "LivroMundos",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.96,
+  2.32,
+  2.21
+ ],
+ "malhas": [
+  {
+   "nome": "LivroMundos",
+   "triangulos": 3912,
+   "pivo": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "LivroMundosLuz",
+   "triangulos": 248,
+   "pivo": [
+    -0.58,
+    0.3,
+    1.27
+   ]
+  }
+ ],
+ "triangulos": 4160,
+ "pecas": 68,
+ "tintas": 18,
+ "preenchimento_silhueta": {
+  "frente": 0.44,
+  "lado": 0.38
+ },
+ "erros": [],
+ "avisos": []
+}

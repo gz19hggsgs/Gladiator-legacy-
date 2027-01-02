@@ -1,0 +1,56 @@
+{
+ "nome": "DouOni",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  5.09,
+  1.73,
+  2.54
+ ],
+ "malhas": [
+  {
+   "nome": "DouOni_LeftUpperArm",
+   "triangulos": 1037,
+   "pivo": [
+    1.472,
+    0.0,
+    3.621
+   ]
+  },
+  {
+   "nome": "DouOni_LowerTorso",
+   "triangulos": 1706,
+   "pivo": [
+    0.0,
+    0.0,
+    2.393
+   ]
+  },
+  {
+   "nome": "DouOni_RightUpperArm",
+   "triangulos": 1105,
+   "pivo": [
+    -1.472,
+    0.0,
+    3.621
+   ]
+  },
+  {
+   "nome": "DouOni_UpperTorso",
+   "triangulos": 3422,
+   "pivo": [
+    0.0,
+    0.0,
+    3.442
+   ]
+  }
+ ],
+ "triangulos": 7270,
+ "pecas": 130,
+ "tintas": 10,
+ "preenchimento_silhueta": {
+  "frente": 0.58,
+  "lado": 0.71
+ },
+ "erros": [],
+ "avisos": []
+}

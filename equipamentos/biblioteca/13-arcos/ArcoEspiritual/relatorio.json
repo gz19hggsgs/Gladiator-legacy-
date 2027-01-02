@@ -1,0 +1,47 @@
+{
+ "nome": "ArcoEspiritual",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  3.25,
+  0.89,
+  6.02
+ ],
+ "malhas": [
+  {
+   "nome": "ArcoEspiritual",
+   "triangulos": 3740,
+   "pivo": [
+    0.2,
+    0.0,
+    2.75
+   ]
+  },
+  {
+   "nome": "ArcoEspiritualCorda",
+   "triangulos": 26,
+   "pivo": [
+    -1.2,
+    0.0,
+    3.21
+   ]
+  },
+  {
+   "nome": "ArcoEspiritualFlecha",
+   "triangulos": 148,
+   "pivo": [
+    -1.2,
+    -0.25,
+    3.21
+   ]
+  }
+ ],
+ "triangulos": 3914,
+ "pecas": 39,
+ "tintas": 10,
+ "preenchimento_silhueta": {
+  "frente": 0.24,
+  "lado": 0.42
+ },
+ "erros": [],
+ "avisos": []
+}

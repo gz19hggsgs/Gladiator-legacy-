@@ -1,0 +1,29 @@
+{
+ "nome": "KabutoOni",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.46,
+  2.13,
+  2.52
+ ],
+ "malhas": [
+  {
+   "nome": "KabutoOni_Head",
+   "triangulos": 5530,
+   "pivo": [
+    0.0,
+    0.0,
+    4.867
+   ]
+  }
+ ],
+ "triangulos": 5530,
+ "pecas": 63,
+ "tintas": 8,
+ "preenchimento_silhueta": {
+  "frente": 0.55,
+  "lado": 0.53
+ },
+ "erros": [],
+ "avisos": []
+}

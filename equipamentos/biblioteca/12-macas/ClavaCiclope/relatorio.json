@@ -1,0 +1,29 @@
+{
+ "nome": "ClavaCiclope",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  1.68,
+  1.5,
+  4.67
+ ],
+ "malhas": [
+  {
+   "nome": "ClavaCiclope",
+   "triangulos": 4461,
+   "pivo": [
+    0.04,
+    0.0,
+    0.82
+   ]
+  }
+ ],
+ "triangulos": 4461,
+ "pecas": 41,
+ "tintas": 14,
+ "preenchimento_silhueta": {
+  "frente": 0.38,
+  "lado": 0.4
+ },
+ "erros": [],
+ "avisos": []
+}

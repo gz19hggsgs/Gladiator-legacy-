@@ -1,0 +1,38 @@
+{
+ "nome": "CajadoDragonete",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.51,
+  1.66,
+  7.21
+ ],
+ "malhas": [
+  {
+   "nome": "CajadoDragonete",
+   "triangulos": 6294,
+   "pivo": [
+    0.11,
+    0.0,
+    2.68
+   ]
+  },
+  {
+   "nome": "CajadoDragoneteLuz",
+   "triangulos": 260,
+   "pivo": [
+    0.1,
+    -0.08,
+    5.35
+   ]
+  }
+ ],
+ "triangulos": 6554,
+ "pecas": 65,
+ "tintas": 18,
+ "preenchimento_silhueta": {
+  "frente": 0.28,
+  "lado": 0.33
+ },
+ "erros": [],
+ "avisos": []
+}

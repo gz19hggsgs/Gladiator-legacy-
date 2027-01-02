@@ -1,0 +1,1225 @@
+{
+ "GladioRecruta": {
+  "nome": "Gládio do Recruta",
+  "categoria": "Espadas de uma mão",
+  "pasta": "01-espadas-de-uma-mao",
+  "estilo": "Medieval romano",
+  "frase": "Curto, torto e confiável. Todo nome gravado na Arena começou com um destes.",
+  "uso": "segurar",
+  "triangulos": 3206,
+  "studs": [
+   1.37,
+   3.93,
+   0.66
+  ],
+  "pecas": [
+   "GladioRecruta"
+  ],
+  "encaixes": [
+   "PegadaDireita",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "KopeshSol": {
+  "nome": "Kopesh do Sol Alado",
+  "categoria": "Espadas de uma mão",
+  "pasta": "01-espadas-de-uma-mao",
+  "estilo": "Mitologia egípcia",
+  "frase": "O escaravelho empurra o sol lâmina acima, todo dia.",
+  "uso": "segurar",
+  "triangulos": 4537,
+  "studs": [
+   2.2,
+   4.26,
+   0.58
+  ],
+  "pecas": [
+   "KopeshSol"
+  ],
+  "encaixes": [
+   "EfeitoSol",
+   "PegadaDireita",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "LaminaPrimeiro": {
+  "nome": "Lâmina do Primeiro Gladiador",
+  "categoria": "Espadas de duas mãos",
+  "pasta": "02-espadas-de-duas-maos",
+  "estilo": "Divino, mitologia grega",
+  "frase": "Ninguém lembra o nome de quem a empunhou. A lâmina lembra.",
+  "uso": "segurar",
+  "triangulos": 6025,
+  "studs": [
+   2.83,
+   6.57,
+   0.9
+  ],
+  "pecas": [
+   "LaminaPrimeiro",
+   "LaminaPrimeiroLuz"
+  ],
+  "encaixes": [
+   "EfeitoVeia",
+   "PegadaDireita",
+   "PegadaEsquerda",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "MandibulaLeviata": {
+  "nome": "Mandíbula do Leviatã",
+  "categoria": "Espadas de duas mãos",
+  "pasta": "02-espadas-de-duas-maos",
+  "estilo": "Fantasia marinha",
+  "frase": "A isca continua acesa. Ela ainda está com fome.",
+  "uso": "segurar",
+  "triangulos": 5438,
+  "studs": [
+   2.19,
+   6.78,
+   0.76
+  ],
+  "pecas": [
+   "MandibulaLeviata",
+   "MandibulaLeviataLuz"
+  ],
+  "encaixes": [
+   "EfeitoIsca",
+   "PegadaDireita",
+   "PegadaEsquerda",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "KatanaLunar": {
+  "nome": "Katana Lunar",
+  "categoria": "Katanas",
+  "pasta": "03-katanas",
+  "estilo": "Oriental, lunar",
+  "frase": "O fio só aparece inteiro sob luar. De dia, parece cega.",
+  "uso": "segurar",
+  "triangulos": 5751,
+  "studs": [
+   1.6,
+   6.53,
+   0.8
+  ],
+  "pecas": [
+   "KatanaLunar",
+   "KatanaLunarLuz"
+  ],
+  "encaixes": [
+   "EfeitoLuar",
+   "PegadaDireita",
+   "PegadaEsquerda",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "KatanaOni": {
+  "nome": "Katana do Oni Selado",
+  "categoria": "Katanas",
+  "pasta": "03-katanas",
+  "estilo": "Oriental, demoníaco",
+  "frase": "Amarraram a boca dele com corda sagrada. Não amarraram a raiva.",
+  "uso": "segurar",
+  "triangulos": 6136,
+  "studs": [
+   1.94,
+   6.43,
+   0.92
+  ],
+  "pecas": [
+   "KatanaOni",
+   "KatanaOniLuz"
+  ],
+  "encaixes": [
+   "EfeitoBoca",
+   "EfeitoBrasa",
+   "PegadaDireita",
+   "PegadaEsquerda",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "AsasFenix": {
+  "nome": "Asas da Fênix",
+  "categoria": "Espadas duplas",
+  "pasta": "04-espadas-duplas",
+  "estilo": "Mitológico, fogo",
+  "frase": "A fênix morreu na Arena e deixou as duas asas.",
+  "uso": "segurar",
+  "triangulos": 6454,
+  "studs": [
+   3.99,
+   4.61,
+   0.43
+  ],
+  "pecas": [
+   "AsasFenixDireita",
+   "AsasFenixEsquerda"
+  ],
+  "encaixes": [
+   "EfeitoBrasas",
+   "PegadaDireita",
+   "PegadaEsquerda",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "IrmasJade": {
+  "nome": "Irmãs de Jade",
+  "categoria": "Espadas duplas",
+  "pasta": "04-espadas-duplas",
+  "estilo": "Oriental, chinês",
+  "frase": "Duas carpas que nadavam em círculo. Agora cortam em círculo.",
+  "uso": "segurar",
+  "triangulos": 6312,
+  "studs": [
+   3.79,
+   4.84,
+   0.42
+  ],
+  "pecas": [
+   "IrmasJadeDireita",
+   "IrmasJadeEsquerda"
+  ],
+  "encaixes": [
+   "EfeitoJade",
+   "PegadaDireita",
+   "PegadaEsquerda",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "MachadoCrescente": {
+  "nome": "Machado Crescente",
+  "categoria": "Machados",
+  "pasta": "05-machados",
+  "estilo": "Medieval, anão",
+  "frase": "Forjado em Ironhold na noite em que a lua apareceu partida.",
+  "uso": "segurar",
+  "triangulos": 4594,
+  "studs": [
+   2.47,
+   4.44,
+   0.62
+  ],
+  "pecas": [
+   "MachadoCrescente",
+   "MachadoCrescenteLuz"
+  ],
+  "encaixes": [
+   "EfeitoFresta",
+   "PegadaDireita",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "MachadoRaiz": {
+  "nome": "Machado Raiz-Viva",
+  "categoria": "Machados",
+  "pasta": "05-machados",
+  "estilo": "Fantasia, floresta",
+  "frase": "A floresta engoliu um machado e não devolveu. Ele floresce na primavera.",
+  "uso": "segurar",
+  "triangulos": 3727,
+  "studs": [
+   2.13,
+   4.29,
+   0.73
+  ],
+  "pecas": [
+   "MachadoRaiz",
+   "MachadoRaizLuz"
+  ],
+  "encaixes": [
+   "EfeitoBroto",
+   "EfeitoRuna",
+   "PegadaDireita",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "MachadinhasCorvo": {
+  "nome": "Machadinhas dos Corvos Gêmeos",
+  "categoria": "Machados duplos",
+  "pasta": "06-machados-duplos",
+  "estilo": "Mitologia nórdica, gótico",
+  "frase": "Um corvo lembra, o outro esquece.",
+  "uso": "segurar",
+  "triangulos": 5204,
+  "studs": [
+   4.57,
+   3.28,
+   0.42
+  ],
+  "pecas": [
+   "MachadinhasCorvoDireita",
+   "MachadinhasCorvoEsquerda"
+  ],
+  "encaixes": [
+   "EfeitoOlho",
+   "EfeitoPena",
+   "PegadaDireita",
+   "PegadaEsquerda",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "LabrisMinotauro": {
+  "nome": "Lábris do Minotauro",
+  "categoria": "Machados duplos",
+  "pasta": "06-machados-duplos",
+  "estilo": "Mitologia grega",
+  "frase": "O labirinto ficou gravado no bronze. O dono ainda olha do meio.",
+  "uso": "segurar",
+  "triangulos": 7970,
+  "studs": [
+   4.96,
+   3.63,
+   0.92
+  ],
+  "pecas": [
+   "LabrisMinotauroDireita",
+   "LabrisMinotauroEsquerda"
+  ],
+  "encaixes": [
+   "EfeitoTouro",
+   "PegadaDireita",
+   "PegadaEsquerda",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "PresaSerpente": {
+  "nome": "Presa da Serpente",
+  "categoria": "Adagas",
+  "pasta": "07-adagas",
+  "estilo": "Fantasia, veneno",
+  "frase": "A víbora se enrolou no cabo e nunca mais soltou.",
+  "uso": "segurar",
+  "triangulos": 2546,
+  "studs": [
+   0.81,
+   3.14,
+   0.52
+  ],
+  "pecas": [
+   "PresaSerpente",
+   "PresaSerpenteLuz"
+  ],
+  "encaixes": [
+   "EfeitoVeneno",
+   "PegadaDireita",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "EspinhoRosa": {
+  "nome": "Espinho da Rosa",
+  "categoria": "Adagas",
+  "pasta": "07-adagas",
+  "estilo": "Medieval nobre",
+  "frase": "Uma rosa de prata que só floresce quando fura alguém.",
+  "uso": "segurar",
+  "triangulos": 3149,
+  "studs": [
+   1.69,
+   3.18,
+   0.58
+  ],
+  "pecas": [
+   "EspinhoRosa"
+  ],
+  "encaixes": [
+   "EfeitoPetalas",
+   "PegadaDireita",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "FoiceBarqueiro": {
+  "nome": "Foice do Barqueiro",
+  "categoria": "Foices",
+  "pasta": "08-foices",
+  "estilo": "Mitologia grega, espectral",
+  "frase": "Era um remo. A mão do dono ainda não soltou.",
+  "uso": "segurar",
+  "triangulos": 5225,
+  "studs": [
+   3.94,
+   7.0,
+   0.66
+  ],
+  "pecas": [
+   "FoiceBarqueiro",
+   "FoiceBarqueiroLuz"
+  ],
+  "encaixes": [
+   "EfeitoAlma",
+   "PegadaDireita",
+   "PegadaEsquerda",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "FoiceLouva": {
+  "nome": "Foice Louva-a-Deus Orquídea",
+  "categoria": "Foices",
+  "pasta": "08-foices",
+  "estilo": "Fantasia, inseto e flor",
+  "frase": "Fingiu ser flor por cem anos. Ainda fecha quando sente medo.",
+  "uso": "segurar",
+  "triangulos": 4505,
+  "studs": [
+   3.51,
+   7.68,
+   0.74
+  ],
+  "pecas": [
+   "FoiceLouva"
+  ],
+  "encaixes": [
+   "EfeitoPolen",
+   "PegadaDireita",
+   "PegadaEsquerda",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "LancaTempestade": {
+  "nome": "Lança da Tempestade",
+  "categoria": "Lanças",
+  "pasta": "09-lancas",
+  "estilo": "Mitológico, céu",
+  "frase": "Aponta sozinha para a nuvem mais próxima.",
+  "uso": "segurar",
+  "triangulos": 3709,
+  "studs": [
+   1.86,
+   7.62,
+   0.8
+  ],
+  "pecas": [
+   "LancaTempestade",
+   "LancaTempestadeLuz"
+  ],
+  "encaixes": [
+   "EfeitoNuvem",
+   "EfeitoRaio",
+   "PegadaDireita",
+   "PegadaEsquerda",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "LancaBambu": {
+  "nome": "Lança do Dragão de Bambu",
+  "categoria": "Lanças",
+  "pasta": "09-lancas",
+  "estilo": "Oriental, festa do dragão",
+  "frase": "O dragão da festa aprendeu a morder.",
+  "uso": "segurar",
+  "triangulos": 5728,
+  "studs": [
+   1.41,
+   7.62,
+   1.02
+  ],
+  "pecas": [
+   "LancaBambu"
+  ],
+  "encaixes": [
+   "EfeitoPerola",
+   "PegadaDireita",
+   "PegadaEsquerda",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "AlabardaReal": {
+  "nome": "Alabarda da Guarda Real",
+  "categoria": "Alabardas",
+  "pasta": "10-alabardas",
+  "estilo": "Medieval, Valdora",
+  "frase": "Cerimonial na frente, gasta atrás. A flâmula conta os anos de vigia.",
+  "uso": "segurar",
+  "triangulos": 4666,
+  "studs": [
+   2.6,
+   7.62,
+   0.6
+  ],
+  "pecas": [
+   "AlabardaReal"
+  ],
+  "encaixes": [
+   "EfeitoRubi",
+   "PegadaDireita",
+   "PegadaEsquerda",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "AlabardaObsidiana": {
+  "nome": "Alabarda do Sol de Obsidiana",
+  "categoria": "Alabardas",
+  "pasta": "10-alabardas",
+  "estilo": "Mitologia mesoamericana",
+  "frase": "O sol de pedra caiu. Os raios viraram lâminas.",
+  "uso": "segurar",
+  "triangulos": 6695,
+  "studs": [
+   3.35,
+   7.57,
+   0.66
+  ],
+  "pecas": [
+   "AlabardaObsidiana",
+   "AlabardaObsidianaLuz"
+  ],
+  "encaixes": [
+   "EfeitoSol",
+   "PegadaDireita",
+   "PegadaEsquerda",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "MarteloColosso": {
+  "nome": "Martelo do Colosso",
+  "categoria": "Martelos de guerra",
+  "pasta": "11-martelos-de-guerra",
+  "estilo": "Fantasia, golem",
+  "frase": "Um pedaço do punho do Colosso. Ainda está quente por dentro.",
+  "uso": "segurar",
+  "triangulos": 4826,
+  "studs": [
+   2.39,
+   5.15,
+   1.58
+  ],
+  "pecas": [
+   "MarteloColosso",
+   "MarteloColossoLuz"
+  ],
+  "encaixes": [
+   "EfeitoBrasa",
+   "PegadaDireita",
+   "PegadaEsquerda",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "MarteloTaiko": {
+  "nome": "Martelo Taiko do Trovão",
+  "categoria": "Martelos de guerra",
+  "pasta": "11-martelos-de-guerra",
+  "estilo": "Oriental, deus do trovão",
+  "frase": "Cada pancada chama a tempestade. Os tambores menores respondem.",
+  "uso": "segurar",
+  "triangulos": 7684,
+  "studs": [
+   2.83,
+   6.04,
+   1.82
+  ],
+  "pecas": [
+   "MarteloTaiko",
+   "MarteloTaikoLuz"
+  ],
+  "encaixes": [
+   "EfeitoImpacto",
+   "EfeitoRaio",
+   "PegadaDireita",
+   "PegadaEsquerda",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "EstrelaAlva": {
+  "nome": "Estrela-d'Alva",
+  "categoria": "Maças",
+  "pasta": "12-macas",
+  "estilo": "Medieval celestial",
+  "frase": "Prenderam a primeira estrela da manhã. Ela bate nas grades para sair.",
+  "uso": "segurar",
+  "triangulos": 4906,
+  "studs": [
+   1.72,
+   4.35,
+   1.72
+  ],
+  "pecas": [
+   "EstrelaAlva",
+   "EstrelaAlvaLuz"
+  ],
+  "encaixes": [
+   "EfeitoEstrela",
+   "PegadaDireita",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "ClavaCiclope": {
+  "nome": "Clava do Ciclope",
+  "categoria": "Maças",
+  "pasta": "12-macas",
+  "estilo": "Mitologia grega, bruto",
+  "frase": "Ela enxerga quem vai apanhar.",
+  "uso": "segurar",
+  "triangulos": 4461,
+  "studs": [
+   1.68,
+   4.67,
+   1.5
+  ],
+  "pecas": [
+   "ClavaCiclope"
+  ],
+  "encaixes": [
+   "EfeitoOlho",
+   "PegadaDireita",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "ArcoEspiritual": {
+  "nome": "Arco Espiritual",
+  "categoria": "Arcos",
+  "pasta": "13-arcos",
+  "estilo": "Fantasia, Eldoria",
+  "frase": "Galhada de um cervo que escolheu virar arco.",
+  "uso": "segurar",
+  "triangulos": 3914,
+  "studs": [
+   3.25,
+   6.02,
+   0.89
+  ],
+  "pecas": [
+   "ArcoEspiritual",
+   "ArcoEspiritualCorda",
+   "ArcoEspiritualFlecha"
+  ],
+  "encaixes": [
+   "EfeitoCorda",
+   "EfeitoCristal",
+   "Flecha",
+   "PegadaEsquerda"
+  ]
+ },
+ "ArcoTsuru": {
+  "nome": "Arco do Milésimo Tsuru",
+  "categoria": "Arcos",
+  "pasta": "13-arcos",
+  "estilo": "Oriental, origami",
+  "frase": "Alguém dobrou mil para voltar para casa. O último saiu deste tamanho.",
+  "uso": "segurar",
+  "triangulos": 4621,
+  "studs": [
+   4.04,
+   6.39,
+   0.7
+  ],
+  "pecas": [
+   "ArcoTsuru",
+   "ArcoTsuruCorda",
+   "ArcoTsuruFlecha"
+  ],
+  "encaixes": [
+   "EfeitoPapel",
+   "Flecha",
+   "PegadaEsquerda"
+  ]
+ },
+ "BestaAna": {
+  "nome": "Besta do Patriarca de Ironhold",
+  "categoria": "Bestas",
+  "pasta": "14-bestas",
+  "estilo": "Anão, mecânico",
+  "frase": "O velho mandou fundir o próprio rosto para xingar os trolls de perto.",
+  "uso": "segurar",
+  "triangulos": 5917,
+  "studs": [
+   4.4,
+   2.44,
+   3.55
+  ],
+  "pecas": [
+   "BestaAna",
+   "BestaAnaCorda",
+   "BestaAnaManivela",
+   "BestaAnaLuz"
+  ],
+  "encaixes": [
+   "EfeitoBoca",
+   "Flecha",
+   "PegadaDireita",
+   "ProntoDireita"
+  ]
+ },
+ "BestaEscorpiao": {
+  "nome": "Besta de Serket",
+  "categoria": "Bestas",
+  "pasta": "14-bestas",
+  "estilo": "Mitologia egípcia",
+  "frase": "O escorpião da deusa não solta o que pica.",
+  "uso": "segurar",
+  "triangulos": 6068,
+  "studs": [
+   4.17,
+   3.4,
+   3.37
+  ],
+  "pecas": [
+   "BestaEscorpiao",
+   "BestaEscorpiaoCorda",
+   "BestaEscorpiaoLuz"
+  ],
+  "encaixes": [
+   "EfeitoFerrao",
+   "Flecha",
+   "PegadaDireita",
+   "ProntoDireita"
+  ]
+ },
+ "CajadoAstrolabio": {
+  "nome": "Cajado Astrolábio",
+  "categoria": "Cajados",
+  "pasta": "15-cajados",
+  "estilo": "Fantasia, astronomia",
+  "frase": "Quem segura sabe onde o céu está.",
+  "uso": "segurar",
+  "triangulos": 4934,
+  "studs": [
+   2.12,
+   7.37,
+   1.66
+  ],
+  "pecas": [
+   "CajadoAstrolabio",
+   "CajadoAstrolabioAneis",
+   "CajadoAstrolabioLuz"
+  ],
+  "encaixes": [
+   "EfeitoEstrela",
+   "PegadaDireita",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "CajadoDragonete": {
+  "nome": "Cajado do Ninho do Dragonete",
+  "categoria": "Cajados",
+  "pasta": "15-cajados",
+  "estilo": "Druida",
+  "frase": "O druida dormiu demais e ganhou um inquilino.",
+  "uso": "segurar",
+  "triangulos": 6554,
+  "studs": [
+   2.51,
+   7.21,
+   1.66
+  ],
+  "pecas": [
+   "CajadoDragonete",
+   "CajadoDragoneteLuz"
+  ],
+  "encaixes": [
+   "EfeitoOvo",
+   "PegadaDireita",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "GrimorioDevorador": {
+  "nome": "Grimório Devorador",
+  "categoria": "Grimórios",
+  "pasta": "16-grimorios",
+  "estilo": "Fantasia sombria",
+  "frase": "Leu tantos magos que aprendeu a mastigar.",
+  "uso": "segurar",
+  "triangulos": 4639,
+  "studs": [
+   2.65,
+   2.67,
+   1.71
+  ],
+  "pecas": [
+   "GrimorioDevorador",
+   "GrimorioDevoradorCapa",
+   "GrimorioDevoradorLuz"
+  ],
+  "encaixes": [
+   "EfeitoBoca",
+   "PegadaEsquerda"
+  ]
+ },
+ "LivroMundos": {
+  "nome": "Livro dos Mundos",
+  "categoria": "Grimórios",
+  "pasta": "16-grimorios",
+  "estilo": "Encantado, livro vivo",
+  "frase": "A lua da página é a mesma lua lá de fora.",
+  "uso": "segurar",
+  "triangulos": 4160,
+  "studs": [
+   2.96,
+   2.21,
+   2.32
+  ],
+  "pecas": [
+   "LivroMundos",
+   "LivroMundosLuz"
+  ],
+  "encaixes": [
+   "EfeitoLua",
+   "EfeitoPagina",
+   "PegadaEsquerda"
+  ]
+ },
+ "PunhosVulcao": {
+  "nome": "Punhos do Vulcão",
+  "categoria": "Manoplas",
+  "pasta": "17-manoplas",
+  "estilo": "Fantasia, basalto",
+  "frase": "As mãos do golem ainda não esfriaram.",
+  "uso": "vestir",
+  "triangulos": 3928,
+  "studs": [
+   5.26,
+   2.14,
+   1.71
+  ],
+  "pecas": [
+   "PunhosVulcao_LeftHand",
+   "PunhosVulcao_LeftLowerArm",
+   "PunhosVulcao_RightHand",
+   "PunhosVulcao_RightLowerArm",
+   "PunhosVulcao_LeftHandLuz",
+   "PunhosVulcao_LeftLowerArmLuz",
+   "PunhosVulcao_RightHandLuz",
+   "PunhosVulcao_RightLowerArmLuz"
+  ],
+  "encaixes": [
+   "Corpo",
+   "EfeitoCratera",
+   "EfeitoPunho"
+  ]
+ },
+ "PatasNemeia": {
+  "nome": "Patas do Leão de Nemeia",
+  "categoria": "Manoplas",
+  "pasta": "17-manoplas",
+  "estilo": "Mitologia grega",
+  "frase": "A pele que nenhuma arma corta, agora com luva.",
+  "uso": "vestir",
+  "triangulos": 6506,
+  "studs": [
+   5.75,
+   2.34,
+   1.52
+  ],
+  "pecas": [
+   "PatasNemeia_LeftHand",
+   "PatasNemeia_LeftLowerArm",
+   "PatasNemeia_RightHand",
+   "PatasNemeia_RightLowerArm"
+  ],
+  "encaixes": [
+   "Corpo",
+   "EfeitoRugido",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "GarrasTigre": {
+  "nome": "Garras do Tigre Branco",
+  "categoria": "Garras",
+  "pasta": "18-garras",
+  "estilo": "Mitologia chinesa",
+  "frase": "Presente do guardião do oeste a quem o venceu por educação.",
+  "uso": "vestir",
+  "triangulos": 8126,
+  "studs": [
+   4.88,
+   3.44,
+   1.62
+  ],
+  "pecas": [
+   "GarrasTigre_LeftHand",
+   "GarrasTigre_LeftLowerArm",
+   "GarrasTigre_RightHand",
+   "GarrasTigre_RightLowerArm"
+  ],
+  "encaixes": [
+   "Corpo",
+   "EfeitoGarra",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "GarrasMorcego": {
+  "nome": "Garras da Mãe Morcego",
+  "categoria": "Garras",
+  "pasta": "18-garras",
+  "estilo": "Gótico, cristal",
+  "frase": "Quem as usa ouve no escuro.",
+  "uso": "vestir",
+  "triangulos": 6154,
+  "studs": [
+   5.12,
+   3.27,
+   1.76
+  ],
+  "pecas": [
+   "GarrasMorcego_LeftHand",
+   "GarrasMorcego_LeftLowerArm",
+   "GarrasMorcego_RightHand",
+   "GarrasMorcego_RightLowerArm"
+  ],
+  "encaixes": [
+   "Corpo",
+   "EfeitoGarra",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "VinhaCarnivora": {
+  "nome": "Vinha Carnívora",
+  "categoria": "Chicotes",
+  "pasta": "19-chicotes",
+  "estilo": "Fantasia, planta",
+  "frase": "Alimente antes de usar.",
+  "uso": "segurar",
+  "triangulos": 5515,
+  "studs": [
+   2.85,
+   6.54,
+   1.12
+  ],
+  "pecas": [
+   "VinhaCarnivora",
+   "VinhaCarnivoraBoca",
+   "VinhaCarnivoraCorda1",
+   "VinhaCarnivoraCorda2",
+   "VinhaCarnivoraCorda3",
+   "VinhaCarnivoraCorda4",
+   "VinhaCarnivoraLuz"
+  ],
+  "encaixes": [
+   "EfeitoNectar",
+   "Junta",
+   "PegadaDireita",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "EspinhaWyrm": {
+  "nome": "Espinha do Wyrm",
+  "categoria": "Chicotes",
+  "pasta": "19-chicotes",
+  "estilo": "Espectral, gelo",
+  "frase": "Ainda tenta nadar.",
+  "uso": "segurar",
+  "triangulos": 6910,
+  "studs": [
+   2.76,
+   6.25,
+   1.17
+  ],
+  "pecas": [
+   "EspinhaWyrm",
+   "EspinhaWyrmCorda1",
+   "EspinhaWyrmCorda2",
+   "EspinhaWyrmCorda3",
+   "EspinhaWyrmCorda4",
+   "EspinhaWyrmPonta",
+   "EspinhaWyrmLuz",
+   "EspinhaWyrmLuz1",
+   "EspinhaWyrmLuz2",
+   "EspinhaWyrmLuz3",
+   "EspinhaWyrmLuz4"
+  ],
+  "encaixes": [
+   "EfeitoAlma",
+   "Junta",
+   "PegadaDireita",
+   "RastroBase",
+   "RastroPonta"
+  ]
+ },
+ "EscudoStonehaven": {
+  "nome": "Escudo de Stonehaven",
+  "categoria": "Escudos",
+  "pasta": "20-escudos",
+  "estilo": "Medieval nórdico",
+  "frase": "Tábuas de barco, umbo de ferro e muita teimosia.",
+  "uso": "segurar",
+  "triangulos": 4358,
+  "studs": [
+   3.47,
+   4.14,
+   1.47
+  ],
+  "pecas": [
+   "EscudoStonehaven"
+  ],
+  "encaixes": [
+   "EfeitoUmbo",
+   "PegadaEsquerda",
+   "ProntoEsquerda"
+  ]
+ },
+ "EscudoDraconico": {
+  "nome": "Escudo Dracônico",
+  "categoria": "Escudos",
+  "pasta": "20-escudos",
+  "estilo": "Fantasia, dragão",
+  "frase": "O olho no centro acompanha quem ataca primeiro.",
+  "uso": "segurar",
+  "triangulos": 5679,
+  "studs": [
+   3.3,
+   4.25,
+   1.32
+  ],
+  "pecas": [
+   "EscudoDraconico",
+   "EscudoDraconicoLuz"
+  ],
+  "encaixes": [
+   "EfeitoOlho",
+   "PegadaEsquerda",
+   "ProntoEsquerda"
+  ]
+ },
+ "ElmoGladiador": {
+  "nome": "Elmo do Gladiador",
+  "categoria": "Capacetes",
+  "pasta": "21-capacetes",
+  "estilo": "Romano, murmilo",
+  "frase": "A crista vermelha é para a última fileira também enxergar você.",
+  "uso": "vestir",
+  "triangulos": 3438,
+  "studs": [
+   1.99,
+   2.42,
+   2.64
+  ],
+  "pecas": [
+   "ElmoGladiador_Head"
+  ],
+  "encaixes": [
+   "Corpo"
+  ]
+ },
+ "KabutoOni": {
+  "nome": "Kabuto do Oni Carmesim",
+  "categoria": "Capacetes",
+  "pasta": "21-capacetes",
+  "estilo": "Oriental, samurai",
+  "frase": "O oni emprestou o rosto, desde que pudesse continuar rindo.",
+  "uso": "vestir",
+  "triangulos": 5530,
+  "studs": [
+   2.46,
+   2.52,
+   2.13
+  ],
+  "pecas": [
+   "KabutoOni_Head"
+  ],
+  "encaixes": [
+   "Corpo",
+   "EfeitoSopro"
+  ]
+ },
+ "PeitoralBronze": {
+  "nome": "Peitoral de Bronze",
+  "categoria": "Peitorais",
+  "pasta": "22-peitorais",
+  "estilo": "Romano, couraça",
+  "frase": "Músculos de bronze, para os dias em que os seus faltarem.",
+  "uso": "vestir",
+  "triangulos": 5207,
+  "studs": [
+   4.35,
+   2.83,
+   1.74
+  ],
+  "pecas": [
+   "PeitoralBronze_LeftUpperArm",
+   "PeitoralBronze_LowerTorso",
+   "PeitoralBronze_RightUpperArm",
+   "PeitoralBronze_UpperTorso"
+  ],
+  "encaixes": [
+   "Corpo"
+  ]
+ },
+ "DouOni": {
+  "nome": "Dou do Oni Carmesim",
+  "categoria": "Peitorais",
+  "pasta": "22-peitorais",
+  "estilo": "Oriental, samurai",
+  "frase": "A barriga também morde.",
+  "uso": "vestir",
+  "triangulos": 7270,
+  "studs": [
+   5.09,
+   2.54,
+   1.73
+  ],
+  "pecas": [
+   "DouOni_LeftUpperArm",
+   "DouOni_LowerTorso",
+   "DouOni_RightUpperArm",
+   "DouOni_UpperTorso"
+  ],
+  "encaixes": [
+   "Corpo"
+  ]
+ },
+ "CalcasArenario": {
+  "nome": "Calças do Arenário",
+  "categoria": "Calças",
+  "pasta": "23-calcas",
+  "estilo": "Romano, popular",
+  "frase": "Areia em todo bolso.",
+  "uso": "vestir",
+  "triangulos": 2894,
+  "studs": [
+   2.45,
+   1.54,
+   1.53
+  ],
+  "pecas": [
+   "CalcasArenario_LeftUpperLeg",
+   "CalcasArenario_LowerTorso",
+   "CalcasArenario_RightUpperLeg"
+  ],
+  "encaixes": [
+   "Corpo"
+  ]
+ },
+ "HakamaOni": {
+  "nome": "Hakama do Oni Carmesim",
+  "categoria": "Calças",
+  "pasta": "23-calcas",
+  "estilo": "Oriental, samurai",
+  "frase": "As ondas do bordado sobem quando chove.",
+  "uso": "vestir",
+  "triangulos": 4954,
+  "studs": [
+   2.54,
+   1.68,
+   1.57
+  ],
+  "pecas": [
+   "HakamaOni_LeftUpperLeg",
+   "HakamaOni_LowerTorso",
+   "HakamaOni_RightUpperLeg"
+  ],
+  "encaixes": [
+   "Corpo"
+  ]
+ },
+ "GrevasFerro": {
+  "nome": "Grevas de Ferro",
+  "categoria": "Botas",
+  "pasta": "24-botas",
+  "estilo": "Romano, touro",
+  "frase": "Pesadas na subida, ótimas para ficar de pé.",
+  "uso": "vestir",
+  "triangulos": 5068,
+  "studs": [
+   2.24,
+   1.91,
+   1.58
+  ],
+  "pecas": [
+   "GrevasFerro_LeftFoot",
+   "GrevasFerro_LeftLowerLeg",
+   "GrevasFerro_RightFoot",
+   "GrevasFerro_RightLowerLeg"
+  ],
+  "encaixes": [
+   "Corpo"
+  ]
+ },
+ "SuneateOni": {
+  "nome": "Suneate do Oni Carmesim",
+  "categoria": "Botas",
+  "pasta": "24-botas",
+  "estilo": "Oriental, samurai",
+  "frase": "Um joelho ri, o outro reclama. A cidade inteira escuta os dois.",
+  "uso": "vestir",
+  "triangulos": 6518,
+  "studs": [
+   2.33,
+   2.02,
+   1.53
+  ],
+  "pecas": [
+   "SuneateOni_LeftFoot",
+   "SuneateOni_LeftLowerLeg",
+   "SuneateOni_RightFoot",
+   "SuneateOni_RightLowerLeg"
+  ],
+  "encaixes": [
+   "Corpo"
+  ]
+ },
+ "BracadeirasCouro": {
+  "nome": "Braçadeiras de Couro",
+  "categoria": "Luvas",
+  "pasta": "25-luvas",
+  "estilo": "Romano, recruta",
+  "frase": "Três fivelas. Uma delas sempre solta.",
+  "uso": "vestir",
+  "triangulos": 3314,
+  "studs": [
+   4.37,
+   1.76,
+   1.47
+  ],
+  "pecas": [
+   "BracadeirasCouro_LeftHand",
+   "BracadeirasCouro_LeftLowerArm",
+   "BracadeirasCouro_RightHand",
+   "BracadeirasCouro_RightLowerArm"
+  ],
+  "encaixes": [
+   "Corpo"
+  ]
+ },
+ "KoteOni": {
+  "nome": "Kote do Oni Carmesim",
+  "categoria": "Luvas",
+  "pasta": "25-luvas",
+  "estilo": "Oriental, samurai",
+  "frase": "A mão que não larga.",
+  "uso": "vestir",
+  "triangulos": 5654,
+  "studs": [
+   5.09,
+   2.18,
+   1.49
+  ],
+  "pecas": [
+   "KoteOni_LeftHand",
+   "KoteOni_LeftLowerArm",
+   "KoteOni_RightHand",
+   "KoteOni_RightLowerArm"
+  ],
+  "encaixes": [
+   "Corpo"
+  ]
+ }
+}

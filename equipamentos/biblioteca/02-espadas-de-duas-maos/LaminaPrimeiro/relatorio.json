@@ -1,0 +1,38 @@
+{
+ "nome": "LaminaPrimeiro",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.83,
+  0.9,
+  6.57
+ ],
+ "malhas": [
+  {
+   "nome": "LaminaPrimeiro",
+   "triangulos": 5973,
+   "pivo": [
+    0.0,
+    0.0,
+    1.36
+   ]
+  },
+  {
+   "nome": "LaminaPrimeiroLuz",
+   "triangulos": 52,
+   "pivo": [
+    0.0,
+    0.0,
+    1.36
+   ]
+  }
+ ],
+ "triangulos": 6025,
+ "pecas": 76,
+ "tintas": 8,
+ "preenchimento_silhueta": {
+  "frente": 0.32,
+  "lado": 0.4
+ },
+ "erros": [],
+ "avisos": []
+}

@@ -1,0 +1,38 @@
+{
+ "nome": "EstrelaAlva",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  1.72,
+  1.72,
+  4.35
+ ],
+ "malhas": [
+  {
+   "nome": "EstrelaAlva",
+   "triangulos": 4814,
+   "pivo": [
+    0.0,
+    0.0,
+    0.86
+   ]
+  },
+  {
+   "nome": "EstrelaAlvaLuz",
+   "triangulos": 92,
+   "pivo": [
+    0.0,
+    0.0,
+    3.05
+   ]
+  }
+ ],
+ "triangulos": 4906,
+ "pecas": 38,
+ "tintas": 5,
+ "preenchimento_silhueta": {
+  "frente": 0.28,
+  "lado": 0.28
+ },
+ "erros": [],
+ "avisos": []
+}

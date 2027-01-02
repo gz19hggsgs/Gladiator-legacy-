@@ -1,0 +1,56 @@
+{
+ "nome": "GrevasFerro",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.24,
+  1.58,
+  1.91
+ ],
+ "malhas": [
+  {
+   "nome": "GrevasFerro_LeftFoot",
+   "triangulos": 758,
+   "pivo": [
+    0.498,
+    0.0,
+    0.156
+   ]
+  },
+  {
+   "nome": "GrevasFerro_LeftLowerLeg",
+   "triangulos": 1776,
+   "pivo": [
+    0.498,
+    0.0,
+    0.859
+   ]
+  },
+  {
+   "nome": "GrevasFerro_RightFoot",
+   "triangulos": 758,
+   "pivo": [
+    -0.498,
+    0.0,
+    0.156
+   ]
+  },
+  {
+   "nome": "GrevasFerro_RightLowerLeg",
+   "triangulos": 1776,
+   "pivo": [
+    -0.498,
+    0.0,
+    0.859
+   ]
+  }
+ ],
+ "triangulos": 5068,
+ "pecas": 68,
+ "tintas": 8,
+ "preenchimento_silhueta": {
+  "frente": 0.84,
+  "lado": 0.64
+ },
+ "erros": [],
+ "avisos": []
+}

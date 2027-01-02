@@ -8,7 +8,7 @@ LC = tinta("pintura", "#a8242c", fio="#f08a6a"); PT = tinta("pintura", "#2a2530"
 manga("bas", "UpperTorso", [(2.61, 1.0, 1.0, .56, .56), (3.0, 1.0, 1.0, .575, .575), (3.95, 1.0, 1.0, .575, .575), (4.24, .98, .98, .54, .54), (4.335, .92, .92, .49, .49)], r=.14, ri=.14, bisel=.02, tinta=PT)
 # laminas do peito e das costas, com costura creme
 for s in (-1, 1):
-    for i in range(4): z = 2.70 + .22 * i; placa(f"la{s}{i}", [(-.92, 0, 1), (.92, 0, 1), (.90, .24, 1), (-.90, .24, 1)], .10, centro=False, bisel=.025, pos=(0, s * (.60 - .012 * i), z), rot=(-s * 5 * 0, 0, 0), tinta=LC) if s > 0 or i < 1 else None
+    for i in range(4): z = 2.70 + .22 * i; placa(f"la{s}{i}", [(-.92, 0, 1), (.92, 0, 1), (.90, .24, 1), (-.90, .24, 1)], .10, centro=False, bisel=.025, pos=(0, s * (.60 - .012 * i), z), tinta=LC, grupo=T) if s > 0 or i < 1 else None
     for i in range(3 if s > 0 else 0):
         for k, x in enumerate((-.72, -.43, -.14, .14, .43, .72)): placa(f"ct{s}{i}{k}", [(-.035, -.07, 1), (.035, -.07, 1), (.035, .07, 1), (-.035, .07, 1)], .03, centro=False, bisel=.004, pos=(x, s * .655, 2.92 + .22 * i), tinta=CRE, grupo=T)
 pl = placa("pei", [(-.84, 0, 1), (.84, 0, 1), (.92, .30), (.78, .56, 1), (.40, .62), (.26, .50), (-.26, .50), (-.40, .62), (-.78, .56, 1), (-.92, .30)], .16, centro=False, suave=2, bisel=.045, pos=(0, -.60, 3.62), tinta=LC, grupo=T)

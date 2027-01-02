@@ -71,6 +71,8 @@ def _folha(pasta, modo, perto, info):
 def fecha(pasta, modo="alto", perto=(), textura=512, solto=(), clarao=.5, neons=None, escondidas=True, **dados):
     """Assa, confere, fotografa, exporta e grava ficha.json com medidas, partes do corpo e encaixes."""
     from forja.saida import _brilho, _massa, _para_roblox
+    if modo == "corpo":      # peca sem parte do corpo cairia no chao dentro do jogo
+        orfas = [o.name for o in pecas() if str(o.get("f_grupo", "")).replace("Luz", "").split("_")[-1] not in CORPO]; print("[forja] ERRO: sem parte do corpo:", orfas) if orfas else None
     for g, c in (neons or {}).items(): neon(g, c)
     os.makedirs(pasta, exist_ok=True)
     if RASC: assar(pasta, 512, pbr=False, clarao=clarao, escondidas=escondidas); erros, avisos, d = validar(solto)

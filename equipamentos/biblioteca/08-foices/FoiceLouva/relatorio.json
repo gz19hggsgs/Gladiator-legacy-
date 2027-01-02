@@ -1,0 +1,29 @@
+{
+ "nome": "FoiceLouva",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  3.51,
+  0.75,
+  7.68
+ ],
+ "malhas": [
+  {
+   "nome": "FoiceLouva",
+   "triangulos": 4505,
+   "pivo": [
+    0.0,
+    0.0,
+    3.35
+   ]
+  }
+ ],
+ "triangulos": 4505,
+ "pecas": 36,
+ "tintas": 10,
+ "preenchimento_silhueta": {
+  "frente": 0.23,
+  "lado": 0.47
+ },
+ "erros": [],
+ "avisos": []
+}

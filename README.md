@@ -2,6 +2,8 @@
 
 RPG de fantasia em mundo aberto para Roblox. Comece por [docs/etapa-01.md](docs/etapa-01.md): situação, como abrir o mapa no Roblox Studio e o que falta.
 
+**Equipamentos (Etapa 03):** 50 armas e armaduras em 25 categorias, com encaixes e efeitos de repouso, em [docs/equipamentos.md](docs/equipamentos.md).
+
 **Interface (Etapa 02):** HUD, inventário, equipamento, pets, arena, mapa e ajustes, para PC e celular, em [docs/interface.md](docs/interface.md).
 
 **Mapa mais novo:** relevo esculpido, gramado, montanhas, margens e vegetação em [docs/mapa-natural.md](docs/mapa-natural.md).

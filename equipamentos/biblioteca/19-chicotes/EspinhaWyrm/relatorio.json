@@ -1,0 +1,119 @@
+{
+ "nome": "EspinhaWyrm",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.76,
+  1.17,
+  6.25
+ ],
+ "malhas": [
+  {
+   "nome": "EspinhaWyrm",
+   "triangulos": 2457,
+   "pivo": [
+    0.015,
+    0.0,
+    0.62
+   ]
+  },
+  {
+   "nome": "EspinhaWyrmCorda1",
+   "triangulos": 991,
+   "pivo": [
+    -0.02,
+    0.0,
+    1.55
+   ]
+  },
+  {
+   "nome": "EspinhaWyrmCorda2",
+   "triangulos": 744,
+   "pivo": [
+    0.396,
+    0.001,
+    2.685
+   ]
+  },
+  {
+   "nome": "EspinhaWyrmCorda3",
+   "triangulos": 988,
+   "pivo": [
+    1.837,
+    -0.182,
+    3.303
+   ]
+  },
+  {
+   "nome": "EspinhaWyrmCorda4",
+   "triangulos": 1002,
+   "pivo": [
+    1.934,
+    0.231,
+    4.562
+   ]
+  },
+  {
+   "nome": "EspinhaWyrmLuz",
+   "triangulos": 132,
+   "pivo": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "nome": "EspinhaWyrmLuz1",
+   "triangulos": 86,
+   "pivo": [
+    -0.02,
+    0.0,
+    1.55
+   ]
+  },
+  {
+   "nome": "EspinhaWyrmLuz2",
+   "triangulos": 86,
+   "pivo": [
+    0.396,
+    0.001,
+    2.685
+   ]
+  },
+  {
+   "nome": "EspinhaWyrmLuz3",
+   "triangulos": 86,
+   "pivo": [
+    1.837,
+    -0.182,
+    3.303
+   ]
+  },
+  {
+   "nome": "EspinhaWyrmLuz4",
+   "triangulos": 86,
+   "pivo": [
+    1.934,
+    0.231,
+    4.562
+   ]
+  },
+  {
+   "nome": "EspinhaWyrmPonta",
+   "triangulos": 252,
+   "pivo": [
+    1.05,
+    0.0,
+    5.5
+   ]
+  }
+ ],
+ "triangulos": 6910,
+ "pecas": 87,
+ "tintas": 8,
+ "preenchimento_silhueta": {
+  "frente": 0.22,
+  "lado": 0.41
+ },
+ "erros": [],
+ "avisos": []
+}

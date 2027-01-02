@@ -1,0 +1,38 @@
+{
+ "nome": "MachadoCrescente",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.47,
+  0.62,
+  4.44
+ ],
+ "malhas": [
+  {
+   "nome": "MachadoCrescente",
+   "triangulos": 4518,
+   "pivo": [
+    0.0,
+    0.0,
+    0.82
+   ]
+  },
+  {
+   "nome": "MachadoCrescenteLuz",
+   "triangulos": 76,
+   "pivo": [
+    0.0,
+    0.0,
+    0.82
+   ]
+  }
+ ],
+ "triangulos": 4594,
+ "pecas": 57,
+ "tintas": 9,
+ "preenchimento_silhueta": {
+  "frente": 0.37,
+  "lado": 0.61
+ },
+ "erros": [],
+ "avisos": []
+}

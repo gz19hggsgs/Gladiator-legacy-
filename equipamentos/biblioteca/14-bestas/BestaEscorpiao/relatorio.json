@@ -1,0 +1,47 @@
+{
+ "nome": "BestaEscorpiao",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  4.17,
+  3.37,
+  3.4
+ ],
+ "malhas": [
+  {
+   "nome": "BestaEscorpiao",
+   "triangulos": 5936,
+   "pivo": [
+    -0.41,
+    0.0,
+    0.56
+   ]
+  },
+  {
+   "nome": "BestaEscorpiaoCorda",
+   "triangulos": 36,
+   "pivo": [
+    0.02,
+    0.0,
+    1.34
+   ]
+  },
+  {
+   "nome": "BestaEscorpiaoLuz",
+   "triangulos": 96,
+   "pivo": [
+    0.48,
+    0.0,
+    2.76
+   ]
+  }
+ ],
+ "triangulos": 6068,
+ "pecas": 68,
+ "tintas": 11,
+ "preenchimento_silhueta": {
+  "frente": 0.33,
+  "lado": 0.22
+ },
+ "erros": [],
+ "avisos": []
+}

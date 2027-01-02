@@ -1,0 +1,56 @@
+{
+ "nome": "PeitoralBronze",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  4.35,
+  1.74,
+  2.83
+ ],
+ "malhas": [
+  {
+   "nome": "PeitoralBronze_LeftUpperArm",
+   "triangulos": 1175,
+   "pivo": [
+    1.472,
+    0.0,
+    3.621
+   ]
+  },
+  {
+   "nome": "PeitoralBronze_LowerTorso",
+   "triangulos": 1132,
+   "pivo": [
+    0.0,
+    0.0,
+    2.393
+   ]
+  },
+  {
+   "nome": "PeitoralBronze_RightUpperArm",
+   "triangulos": 362,
+   "pivo": [
+    -1.472,
+    0.0,
+    3.621
+   ]
+  },
+  {
+   "nome": "PeitoralBronze_UpperTorso",
+   "triangulos": 2538,
+   "pivo": [
+    0.0,
+    0.0,
+    3.442
+   ]
+  }
+ ],
+ "triangulos": 5207,
+ "pecas": 93,
+ "tintas": 8,
+ "preenchimento_silhueta": {
+  "frente": 0.59,
+  "lado": 0.73
+ },
+ "erros": [],
+ "avisos": []
+}

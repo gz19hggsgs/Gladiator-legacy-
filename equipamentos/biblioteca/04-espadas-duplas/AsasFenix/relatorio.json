@@ -1,0 +1,38 @@
+{
+ "nome": "AsasFenix",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  3.99,
+  0.43,
+  4.61
+ ],
+ "malhas": [
+  {
+   "nome": "AsasFenixDireita",
+   "triangulos": 3227,
+   "pivo": [
+    -1.05,
+    0.0,
+    0.56
+   ]
+  },
+  {
+   "nome": "AsasFenixEsquerda",
+   "triangulos": 3227,
+   "pivo": [
+    1.05,
+    0.0,
+    0.56
+   ]
+  }
+ ],
+ "triangulos": 6454,
+ "pecas": 56,
+ "tintas": 14,
+ "preenchimento_silhueta": {
+  "frente": 0.35,
+  "lado": 0.5
+ },
+ "erros": [],
+ "avisos": []
+}

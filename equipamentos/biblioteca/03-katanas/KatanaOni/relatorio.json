@@ -1,0 +1,38 @@
+{
+ "nome": "KatanaOni",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  1.94,
+  0.92,
+  6.43
+ ],
+ "malhas": [
+  {
+   "nome": "KatanaOni",
+   "triangulos": 5556,
+   "pivo": [
+    0.0,
+    0.0,
+    1.12
+   ]
+  },
+  {
+   "nome": "KatanaOniLuz",
+   "triangulos": 580,
+   "pivo": [
+    0.0,
+    0.0,
+    1.12
+   ]
+  }
+ ],
+ "triangulos": 6136,
+ "pecas": 84,
+ "tintas": 14,
+ "preenchimento_silhueta": {
+  "frente": 0.28,
+  "lado": 0.38
+ },
+ "erros": [],
+ "avisos": []
+}

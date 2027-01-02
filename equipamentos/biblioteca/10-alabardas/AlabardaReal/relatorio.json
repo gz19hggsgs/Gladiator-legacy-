@@ -1,0 +1,29 @@
+{
+ "nome": "AlabardaReal",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.6,
+  0.6,
+  7.62
+ ],
+ "malhas": [
+  {
+   "nome": "AlabardaReal",
+   "triangulos": 4666,
+   "pivo": [
+    0.0,
+    0.0,
+    3.35
+   ]
+  }
+ ],
+ "triangulos": 4666,
+ "pecas": 45,
+ "tintas": 8,
+ "preenchimento_silhueta": {
+  "frente": 0.27,
+  "lado": 0.49
+ },
+ "erros": [],
+ "avisos": []
+}

@@ -1,0 +1,29 @@
+{
+ "nome": "GladioRecruta",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  1.37,
+  0.66,
+  3.93
+ ],
+ "malhas": [
+  {
+   "nome": "GladioRecruta",
+   "triangulos": 3206,
+   "pivo": [
+    0.0,
+    0.0,
+    0.55
+   ]
+  }
+ ],
+ "triangulos": 3206,
+ "pecas": 36,
+ "tintas": 11,
+ "preenchimento_silhueta": {
+  "frente": 0.38,
+  "lado": 0.46
+ },
+ "erros": [],
+ "avisos": []
+}

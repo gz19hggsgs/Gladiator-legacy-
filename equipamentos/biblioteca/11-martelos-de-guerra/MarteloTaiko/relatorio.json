@@ -1,0 +1,38 @@
+{
+ "nome": "MarteloTaiko",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.83,
+  1.82,
+  6.04
+ ],
+ "malhas": [
+  {
+   "nome": "MarteloTaiko",
+   "triangulos": 7580,
+   "pivo": [
+    0.0,
+    0.0,
+    2.0
+   ]
+  },
+  {
+   "nome": "MarteloTaikoLuz",
+   "triangulos": 104,
+   "pivo": [
+    0.0,
+    0.0,
+    2.0
+   ]
+  }
+ ],
+ "triangulos": 7684,
+ "pecas": 82,
+ "tintas": 10,
+ "preenchimento_silhueta": {
+  "frente": 0.36,
+  "lado": 0.4
+ },
+ "erros": [],
+ "avisos": []
+}

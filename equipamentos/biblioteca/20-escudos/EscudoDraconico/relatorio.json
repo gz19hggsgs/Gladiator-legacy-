@@ -1,0 +1,38 @@
+{
+ "nome": "EscudoDraconico",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  3.3,
+  1.32,
+  4.25
+ ],
+ "malhas": [
+  {
+   "nome": "EscudoDraconico",
+   "triangulos": 5555,
+   "pivo": [
+    0.0,
+    0.46,
+    2.0
+   ]
+  },
+  {
+   "nome": "EscudoDraconicoLuz",
+   "triangulos": 124,
+   "pivo": [
+    0.05,
+    -0.56,
+    2.29
+   ]
+  }
+ ],
+ "triangulos": 5679,
+ "pecas": 56,
+ "tintas": 12,
+ "preenchimento_silhueta": {
+  "frente": 0.64,
+  "lado": 0.5
+ },
+ "erros": [],
+ "avisos": []
+}

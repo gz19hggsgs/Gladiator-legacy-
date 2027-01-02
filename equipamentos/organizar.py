@@ -60,10 +60,14 @@ def item(id):
         M = np.array(e["eixos"])
         if np.abs(M @ M.T - np.eye(3)).max() > .01 or np.linalg.det(M) < .9: ruim.append(f"encaixe {e['nome']} torto")
         parte = e["peca"][len(id) + 1:].replace("Luz", "") if e["nome"] == "Corpo" else None; enc.append((e["peca"], e["nome"], e["pos"], *e["eixos"], parte)); pegas.add(e["nome"])
+        if e["nome"].startswith("Pegada") and c[0] in (14, 20):      # segundo encaixe, para o braco levantado a frente: besta mira para a frente, escudo fica em pe
+            enc.append((e["peca"], "Pronto" + e["nome"][6:], e["pos"], *(([0, 0, -1], [0, 1, 0], [1, 0, 0]) if c[0] == 14 else ([1, 0, 0], [0, 1, 0], [0, 0, 1])), None))
         if e["nome"].startswith("Pegada"):      # a mao tem de estar perto do cabo
             a = P[e["peca"]]; fora = (np.abs(np.array(e["pos"]) - a["centro"]) - np.array(a["tamanho"]) / 2).max()
             if fora > .12: ruim.append(f"{e['nome']} a {fora:.2f} studs da arma")
     if vest and "Corpo" not in pegas or not vest and not any(p.startswith("Pegada") for p in pegas): ruim.append("sem encaixe de corpo ou de mao")
+    solta = set(P) - {e[0] for e in enc if e[1] == "Corpo"} if vest else set()
+    if solta: ruim.append(f"peca de vestir sem encaixe no corpo: {solta}")
     ordem = sorted(P, key=lambda n: (n != id, "Luz" in n, n)); ppl = ordem[0]; cordas = sorted(n for n in P if re.fullmatch(id + r"Corda\d", n)); Q = {}
     for n in ordem:
         a = P[n]; br = a["brilho"]; g = lambda k, x=br: (re.search(k, x) or [None, None])[1]; luz = "Luz" in n; pai = None

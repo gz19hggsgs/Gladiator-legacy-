@@ -1,0 +1,47 @@
+{
+ "nome": "GrimorioDevorador",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.65,
+  1.71,
+  2.67
+ ],
+ "malhas": [
+  {
+   "nome": "GrimorioDevorador",
+   "triangulos": 2877,
+   "pivo": [
+    -0.775,
+    0.0,
+    1.025
+   ]
+  },
+  {
+   "nome": "GrimorioDevoradorCapa",
+   "triangulos": 1734,
+   "pivo": [
+    -0.775,
+    0.0,
+    1.025
+   ]
+  },
+  {
+   "nome": "GrimorioDevoradorLuz",
+   "triangulos": 28,
+   "pivo": [
+    -0.775,
+    0.0,
+    1.025
+   ]
+  }
+ ],
+ "triangulos": 4639,
+ "pecas": 67,
+ "tintas": 17,
+ "preenchimento_silhueta": {
+  "frente": 0.57,
+  "lado": 0.73
+ },
+ "erros": [],
+ "avisos": []
+}

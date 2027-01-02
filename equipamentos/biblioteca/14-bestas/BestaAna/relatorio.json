@@ -1,0 +1,56 @@
+{
+ "nome": "BestaAna",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  4.4,
+  3.55,
+  2.44
+ ],
+ "malhas": [
+  {
+   "nome": "BestaAna",
+   "triangulos": 5243,
+   "pivo": [
+    -0.45,
+    0.0,
+    0.77
+   ]
+  },
+  {
+   "nome": "BestaAnaCorda",
+   "triangulos": 36,
+   "pivo": [
+    0.06,
+    0.0,
+    1.65
+   ]
+  },
+  {
+   "nome": "BestaAnaLuz",
+   "triangulos": 52,
+   "pivo": [
+    1.86,
+    0.0,
+    1.15
+   ]
+  },
+  {
+   "nome": "BestaAnaManivela",
+   "triangulos": 586,
+   "pivo": [
+    -0.52,
+    -0.3,
+    1.43
+   ]
+  }
+ ],
+ "triangulos": 5917,
+ "pecas": 63,
+ "tintas": 11,
+ "preenchimento_silhueta": {
+  "frente": 0.42,
+  "lado": 0.31
+ },
+ "erros": [],
+ "avisos": []
+}

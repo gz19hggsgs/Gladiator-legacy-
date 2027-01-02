@@ -1,0 +1,38 @@
+{
+ "nome": "MarteloColosso",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.39,
+  1.58,
+  5.15
+ ],
+ "malhas": [
+  {
+   "nome": "MarteloColosso",
+   "triangulos": 4398,
+   "pivo": [
+    0.0,
+    0.0,
+    2.08
+   ]
+  },
+  {
+   "nome": "MarteloColossoLuz",
+   "triangulos": 428,
+   "pivo": [
+    0.0,
+    0.0,
+    2.08
+   ]
+  }
+ ],
+ "triangulos": 4826,
+ "pecas": 73,
+ "tintas": 10,
+ "preenchimento_silhueta": {
+  "frente": 0.38,
+  "lado": 0.47
+ },
+ "erros": [],
+ "avisos": []
+}

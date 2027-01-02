@@ -1,0 +1,47 @@
+{
+ "nome": "HakamaOni",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.54,
+  1.57,
+  1.68
+ ],
+ "malhas": [
+  {
+   "nome": "HakamaOni_LeftUpperLeg",
+   "triangulos": 1744,
+   "pivo": [
+    0.498,
+    0.0,
+    1.721
+   ]
+  },
+  {
+   "nome": "HakamaOni_LowerTorso",
+   "triangulos": 1466,
+   "pivo": [
+    0.0,
+    0.0,
+    2.393
+   ]
+  },
+  {
+   "nome": "HakamaOni_RightUpperLeg",
+   "triangulos": 1744,
+   "pivo": [
+    -0.498,
+    0.0,
+    1.721
+   ]
+  }
+ ],
+ "triangulos": 4954,
+ "pecas": 52,
+ "tintas": 7,
+ "preenchimento_silhueta": {
+  "frente": 0.88,
+  "lado": 0.86
+ },
+ "erros": [],
+ "avisos": []
+}

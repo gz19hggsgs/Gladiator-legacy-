@@ -1,0 +1,38 @@
+{
+ "nome": "MachadinhasCorvo",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  4.57,
+  0.42,
+  3.28
+ ],
+ "malhas": [
+  {
+   "nome": "MachadinhasCorvoDireita",
+   "triangulos": 2602,
+   "pivo": [
+    -1.15,
+    0.0,
+    0.58
+   ]
+  },
+  {
+   "nome": "MachadinhasCorvoEsquerda",
+   "triangulos": 2602,
+   "pivo": [
+    1.15,
+    0.0,
+    0.58
+   ]
+  }
+ ],
+ "triangulos": 5204,
+ "pecas": 50,
+ "tintas": 12,
+ "preenchimento_silhueta": {
+  "frente": 0.33,
+  "lado": 0.71
+ },
+ "erros": [],
+ "avisos": []
+}

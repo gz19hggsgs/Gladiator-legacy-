@@ -1,0 +1,38 @@
+{
+ "nome": "LabrisMinotauro",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  4.96,
+  0.92,
+  3.63
+ ],
+ "malhas": [
+  {
+   "nome": "LabrisMinotauroDireita",
+   "triangulos": 3985,
+   "pivo": [
+    -1.35,
+    0.0,
+    0.66
+   ]
+  },
+  {
+   "nome": "LabrisMinotauroEsquerda",
+   "triangulos": 3985,
+   "pivo": [
+    1.35,
+    0.0,
+    0.66
+   ]
+  }
+ ],
+ "triangulos": 7970,
+ "pecas": 68,
+ "tintas": 9,
+ "preenchimento_silhueta": {
+  "frente": 0.39,
+  "lado": 0.43
+ },
+ "erros": [],
+ "avisos": []
+}

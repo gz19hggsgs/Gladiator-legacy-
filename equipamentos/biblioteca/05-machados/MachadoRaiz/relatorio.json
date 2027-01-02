@@ -1,0 +1,38 @@
+{
+ "nome": "MachadoRaiz",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.13,
+  0.73,
+  4.29
+ ],
+ "malhas": [
+  {
+   "nome": "MachadoRaiz",
+   "triangulos": 3215,
+   "pivo": [
+    0.0,
+    0.0,
+    0.94
+   ]
+  },
+  {
+   "nome": "MachadoRaizLuz",
+   "triangulos": 512,
+   "pivo": [
+    0.0,
+    0.0,
+    0.94
+   ]
+  }
+ ],
+ "triangulos": 3727,
+ "pecas": 45,
+ "tintas": 11,
+ "preenchimento_silhueta": {
+  "frente": 0.35,
+  "lado": 0.57
+ },
+ "erros": [],
+ "avisos": []
+}

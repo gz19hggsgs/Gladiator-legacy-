@@ -1,0 +1,56 @@
+{
+ "nome": "SuneateOni",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.33,
+  1.53,
+  2.02
+ ],
+ "malhas": [
+  {
+   "nome": "SuneateOni_LeftFoot",
+   "triangulos": 1294,
+   "pivo": [
+    0.498,
+    0.0,
+    0.156
+   ]
+  },
+  {
+   "nome": "SuneateOni_LeftLowerLeg",
+   "triangulos": 1964,
+   "pivo": [
+    0.498,
+    0.0,
+    0.859
+   ]
+  },
+  {
+   "nome": "SuneateOni_RightFoot",
+   "triangulos": 1294,
+   "pivo": [
+    -0.498,
+    0.0,
+    0.156
+   ]
+  },
+  {
+   "nome": "SuneateOni_RightLowerLeg",
+   "triangulos": 1966,
+   "pivo": [
+    -0.498,
+    0.0,
+    0.859
+   ]
+  }
+ ],
+ "triangulos": 6518,
+ "pecas": 68,
+ "tintas": 11,
+ "preenchimento_silhueta": {
+  "frente": 0.8,
+  "lado": 0.63
+ },
+ "erros": [],
+ "avisos": []
+}

@@ -1,0 +1,83 @@
+{
+ "nome": "VinhaCarnivora",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.85,
+  1.12,
+  6.54
+ ],
+ "malhas": [
+  {
+   "nome": "VinhaCarnivora",
+   "triangulos": 1302,
+   "pivo": [
+    0.02,
+    0.0,
+    0.72
+   ]
+  },
+  {
+   "nome": "VinhaCarnivoraBoca",
+   "triangulos": 1348,
+   "pivo": [
+    1.2,
+    0.0,
+    5.42
+   ]
+  },
+  {
+   "nome": "VinhaCarnivoraCorda1",
+   "triangulos": 583,
+   "pivo": [
+    0.0,
+    0.0,
+    1.3
+   ]
+  },
+  {
+   "nome": "VinhaCarnivoraCorda2",
+   "triangulos": 859,
+   "pivo": [
+    0.375,
+    0.01,
+    2.541
+   ]
+  },
+  {
+   "nome": "VinhaCarnivoraCorda3",
+   "triangulos": 694,
+   "pivo": [
+    1.87,
+    0.176,
+    3.202
+   ]
+  },
+  {
+   "nome": "VinhaCarnivoraCorda4",
+   "triangulos": 597,
+   "pivo": [
+    1.957,
+    -0.219,
+    4.514
+   ]
+  },
+  {
+   "nome": "VinhaCarnivoraLuz",
+   "triangulos": 132,
+   "pivo": [
+    1.2,
+    0.0,
+    5.42
+   ]
+  }
+ ],
+ "triangulos": 5515,
+ "pecas": 72,
+ "tintas": 12,
+ "preenchimento_silhueta": {
+  "frente": 0.23,
+  "lado": 0.41
+ },
+ "erros": [],
+ "avisos": []
+}

@@ -9,11 +9,12 @@ return function(raiz, D, onde)
 	local velha = workspace:FindFirstChild("VitrineEquipamentos"); if velha then velha:Destroy() end; local V = Instance.new("Folder"); V.Name = "VitrineEquipamentos"
 	if not onde then local c = workspace.CurrentCamera.CFrame; local f = Vector3.new(c.LookVector.X, 0, c.LookVector.Z); f = if f.Magnitude < .01 then Vector3.new(0, 0, -1) else f.Unit; onde = CFrame.lookAt(c.Position + f * 30, c.Position) * CFrame.new(0, -6, 0) else onde = if typeof(onde) == "Vector3" then CFrame.new(onde) else onde end
 	local ordem = {}; for id, d in D.ITENS do local m = raiz:FindFirstChild(id, true); if m then table.insert(ordem, { d.c, id, d, m }) end end; table.sort(ordem, function(a, b) return if a[1] == b[1] then a[2] < b[2] else a[1] < b[1] end)
-	local COL, DX, DZ, n = 10, 9, 11, 0; local linhas = math.ceil(#ordem / COL); parte("Piso", Vector3.new(COL * DX + 6, 1, linhas * DZ + 6), onde * CFrame.new(0, -.5, -(linhas - 1) * DZ / 2), Color3.fromHex("#3f3b52"), V, Enum.Material.Slate)
+	local COL, DX, DZ, n = 10, 9, 11, 0; local linhas = math.ceil(#ordem / COL); local SOBE = 3.5      -- cada fileira fica um degrau acima, como arquibancada
+	for l = 0, linhas - 1 do local a = 1 + l * SOBE; parte("Degrau", Vector3.new(COL * DX + 6, a, DZ), onde * CFrame.new(0, a / 2 - 1, l * DZ), Color3.fromHex(if l % 2 == 0 then "#3f3b52" else "#4a4560"), V, Enum.Material.Slate) end
 	for i, q in ordem do
-		local col, lin = (i - 1) % COL, (i - 1) // COL; local base = onde * CFrame.new((COL - 1) * DX / 2 - col * DX, 0, -lin * DZ); local d = q[3]; local ped = parte("Pedestal", Vector3.new(4.6, .8, 4.6), base * CFrame.new(0, .4, 0), PEDRA, V, Enum.Material.Slate); parte("Filete", Vector3.new(4.9, .16, 4.9), base * CFrame.new(0, .72, 0), BRONZE, V, Enum.Material.Metal); placa(ped, d.nome, d.cat)
+		local col, lin = (i - 1) % COL, (i - 1) // COL; local base = onde * CFrame.new((COL - 1) * DX / 2 - col * DX, lin * SOBE, lin * DZ); local d = q[3]; local ped = parte("Pedestal", Vector3.new(4.6, .8, 4.6), base * CFrame.new(0, .4, 0), PEDRA, V, Enum.Material.Slate); parte("Filete", Vector3.new(4.9, .16, 4.9), base * CFrame.new(0, .72, 0), BRONZE, V, Enum.Material.Metal); placa(ped, d.nome, d.cat)
 		if d.uso == "vestir" then local b = boneco(base * CFrame.new(0, .8, 0), V); b.Name = "Boneco_" .. q[2]; local m = Encaixe.vestir(b, q[4]); for _, p in m:GetDescendants() do if p:IsA("BasePart") then p.Anchored = true end end
-		else local m = q[4]:Clone(); m.Parent = V; for _, p in m:GetDescendants() do if p:IsA("BasePart") then p.Anchored = true end end; local cf, tam = m:GetBoundingBox(); m:PivotTo(base * CFrame.new(0, 1.3 + tam.Y / 2, 0) * cf.Rotation:Inverse() * cf:Inverse() * m:GetPivot()) end; n += 1
+		else local m = q[4]:Clone(); m.Parent = V; for _, p in m:GetDescendants() do if p:IsA("BasePart") then p.Anchored = true end end; local cf, tam = m:GetBoundingBox(); m:PivotTo(base * CFrame.new(0, 1.3 + tam.Y / 2, 0) * cf.Rotation * cf:Inverse() * m:GetPivot()) end; n += 1
 	end
 	V.Parent = workspace; return n
 end

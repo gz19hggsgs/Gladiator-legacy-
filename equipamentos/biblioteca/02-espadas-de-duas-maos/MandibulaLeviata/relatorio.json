@@ -1,0 +1,38 @@
+{
+ "nome": "MandibulaLeviata",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.19,
+  0.76,
+  6.78
+ ],
+ "malhas": [
+  {
+   "nome": "MandibulaLeviata",
+   "triangulos": 5182,
+   "pivo": [
+    0.0,
+    0.0,
+    1.14
+   ]
+  },
+  {
+   "nome": "MandibulaLeviataLuz",
+   "triangulos": 256,
+   "pivo": [
+    -0.8,
+    0.0,
+    5.62
+   ]
+  }
+ ],
+ "triangulos": 5438,
+ "pecas": 60,
+ "tintas": 12,
+ "preenchimento_silhueta": {
+  "frente": 0.44,
+  "lado": 0.57
+ },
+ "erros": [],
+ "avisos": []
+}

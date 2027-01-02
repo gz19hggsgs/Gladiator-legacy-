@@ -2,6 +2,7 @@
 -- Encaixa equipamento no corpo, so a aparencia: sem dano, sem habilidade. Use no servidor ou na barra de comandos.
 --   local Encaixe = require(game.ReplicatedStorage.GladiatorEquipamentos.Encaixe)
 --   Encaixe.segurar(personagem, "KatanaLunar")     arma na mao certa (par, escudo e livro ja sabem a deles)
+--   Encaixe.segurar(personagem, "EscudoDraconico", "pronto")     besta e escudo na posicao de braco levantado (as outras armas ignoram)
 --   Encaixe.vestir(personagem, "ElmoGladiador")    armadura, manopla e garra, parte por parte do corpo
 --   Encaixe.tirar(personagem, "ElmoGladiador")     sem nome, tira tudo
 local E = {}
@@ -20,11 +21,11 @@ local function arruma(m)         -- depois de mover a peca principal, as soltas 
 	for _ = 1, 8 do for _, j in m:GetDescendants() do if j:IsA("Motor6D") or (j:IsA("Weld") and j.Name ~= "Encaixe") then if j.Part0 and j.Part1 then j.Part1.CFrame = j.Part0.CFrame * j.C0 * j.C1:Inverse() end end end end
 end
 function E.tirar(c, id) for _, m in c:GetChildren() do if m:GetAttribute("Equipamento") and (not id or m:GetAttribute("Equipamento") == id) then m:Destroy() end end end
-function E.segurar(c, id)
+function E.segurar(c, id, pose)
 	local orig = E.achar(id); E.tirar(c, orig.Name); local m = orig:Clone(); m:SetAttribute("Equipamento", orig.Name); solta(m); local postas = 0; local escala = 1
 	for _, lado in { "Right", "Left" } do local h, _, e = mao(c, lado); if h then escala = e; break end end; if math.abs(escala - 1) > .02 then m:ScaleTo(escala) end
 	local usadas = {}; m.Parent = c
-	for _, par in { { "PegadaDireita", "Right" }, { "PegadaEsquerda", "Left" } } do for _, a in m:GetDescendants() do if a:IsA("Attachment") and a.Name == par[1] and not usadas[a.Parent] then local h, g = mao(c, par[2]); if h then usadas[a.Parent] = true; solda(h, a.Parent, g, a.CFrame); postas += 1 end end end end
+	for _, par in { { "PegadaDireita", "Right" }, { "PegadaEsquerda", "Left" } } do for _, a in m:GetDescendants() do if a:IsA("Attachment") and a.Name == par[1] and not usadas[a.Parent] then local h, g = mao(c, par[2]); if h then usadas[a.Parent] = true; local outra = pose == "pronto" and a.Parent:FindFirstChild((a.Name:gsub("Pegada", "Pronto"))); solda(h, a.Parent, g, if outra then outra.CFrame else a.CFrame); postas += 1 end end end end
 	assert(postas > 0, orig.Name .. ": sem mao para segurar"); arruma(m); return m
 end
 function E.vestir(c, id)

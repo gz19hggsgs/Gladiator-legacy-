@@ -7,7 +7,11 @@ local function partes(m) local r = {}; for _, d in m:GetDescendants() do if d:Is
 for _, c in { "Part", "MeshPart" } do rbx.implementProperty(c, "Position", function(p) return p.CFrame.Position end, function(p, v) p.CFrame = CF.new(v) * p.CFrame.Rotation end) end
 rbx.implementMethod("Model", "GetPivot", function(m) local p = m.PrimaryPart or partes(m)[1]; return p.CFrame * (if p:IsA("MeshPart") then p.PivotOffset else CF.new()) end)
 rbx.implementMethod("Model", "PivotTo", function(m, cf) local d = cf * m:GetPivot():Inverse(); for _, p in partes(m) do p.CFrame = d * p.CFrame end end)
-rbx.implementMethod("Model", "GetBoundingBox", function(m) local a, b = V(1e9, 1e9, 1e9), V(-1e9, -1e9, -1e9); for _, p in partes(m) do a = a:Min(p.CFrame.Position - p.Size / 2); b = b:Max(p.CFrame.Position + p.Size / 2) end; return CF.new((a + b) / 2), b - a end)
+rbx.implementMethod("Model", "GetBoundingBox", function(m)      -- como no Roblox: a caixa sai virada igual a peca principal
+	local R = m.PrimaryPart.CFrame.Rotation; local a, b = V(1e9, 1e9, 1e9), V(-1e9, -1e9, -1e9)
+	for _, p in partes(m) do for i = 0, 7 do local q = R:PointToObjectSpace(p.CFrame * V(p.Size.X * (i % 2 - .5), p.Size.Y * (i // 2 % 2 - .5), p.Size.Z * (i // 4 - .5))); a = a:Min(q); b = b:Max(q) end end
+	return CF.new(R * ((a + b) / 2)) * R, b - a
+end)
 local erros = {}; local function erra(f, ...) if #erros < 40 then table.insert(erros, string.format(f, ...)) end end; local function confere(b, f, ...) if not b then erra(f, ...) end; return b end
 local function v3(t) return V(t[1], t[2], t[3]) end; local function perto(a, b, e) return (a - b).Magnitude < (e or .01) end
 local BASE = { Head = { 1.2, 1.2, 1.2 }, UpperTorso = { 1.943, 1.698, 1.004 }, LowerTorso = { 1.991, .401, 1.004 }, UpperArm = { 1.001, 1.242, 1.002 }, LowerArm = { 1.001, 1.118, 1.002 }, Hand = { .984, .316, 1.028 }, UpperLeg = { .993, 1.363, .973 }, LowerLeg = { .993, 1.301, .973 }, Foot = { 1.009, .312, 1.001 } }
@@ -68,6 +72,9 @@ for _, volta in if proc.args[1] then { tonumber(proc.args[1]) } else { 0, 1, 2, 
 			if k ~= 1 and d.uso == "segurar" then continue end      -- ScaleTo so existe no Roblox
 			local ok, m = pcall(E.usar, c, id); if not confere(ok, "%s no corpo: %s", id, tostring(m)) then continue end
 			for _, n in d.p do local p = m:FindFirstChild(n); confere(not p.Anchored and p.Massless, "%s: preso no ar", n) end
+			for _, n in d.p do -- seguindo as juntas, toda peca tem de chegar ao corpo: a que nao chega cairia no chao
+				local p = m:FindFirstChild(n); for _ = 1, 10 do if not p or p.Parent == c then break end; local j; for _, x in p:GetChildren() do if x:IsA("JointInstance") and x.Part1 == p then j = x end end; p = j and j.Part0 end; confere(p and p.Parent == c, "%s: solta do corpo", n)
+			end
 			if d.uso == "segurar" then
 				for _, e in d.e do if e[2]:match("^Pegada") then
 					local lado = e[2] == "PegadaDireita" and "Right" or "Left"; local p = m[e[1]]; if not p:FindFirstChild("Encaixe") then continue end; if p.Encaixe.Part0.Name:sub(1, #lado) ~= lado then continue end
@@ -85,6 +92,13 @@ for _, volta in if proc.args[1] then { tonumber(proc.args[1]) } else { 0, 1, 2, 
 		c:Destroy()
 	end
 	-- roteiro do jogador: perto, longe, celular, particulas desligadas, menos movimento, renascer
+	do      -- braco levantado a frente: a besta mira para a frente e o escudo fica em pe, de frente
+		local c = personagem(1, CF.new(), false); c.Parent = J.ws; for _, l in { "Left", "Right" } do local h = c[l .. "Hand"]; h.CFrame = CF.new(1.472 * (l == "Left" and -1 or 1), 4, -1.67) * CF.Angles(math.rad(90), 0, 0) end
+		for id, d in D.ITENS do for _, e in d.e do if e[2]:match("^Pronto") then
+			local m = E.segurar(c, id, "pronto"); local p = m[e[1]]; local o = raiz[d.c][id][e[1]]; local R = p.CFrame * o.CFrame:Inverse(); confere(perto(R:VectorToWorldSpace(V(0, 1, 0)), V(0, 1, 0)), "%s: pronto deitado", id)
+			confere(perto(R:VectorToWorldSpace(if d.cat == "Bestas" then V(-1, 0, 0) else V(0, 0, -1)), V(0, 0, -1)), "%s: pronto nao olha para a frente", id)
+		end end end; c:Destroy()
+	end
 	do
 		local amb = table.clone(J.amb); J.cam = CF.new(0, 5, 0); local ws = J.ws; amb.workspace = setmetatable({}, { __index = function(_, k) if k == "CurrentCamera" then return { CFrame = J.cam } end; return ws[k] end })
 		local src = ARQ.Vivos:gsub("IsDescendantOf%(workspace%)", "IsDescendantOf(RAIZ)"); amb.RAIZ = ws; local mods = {}; for _, id in { "LancaTempestade", "CajadoAstrolabio", "MarteloColosso" } do local m = raiz:FindFirstChild(id, true):Clone(); m.Parent = ws; table.insert(mods, m) end
@@ -99,7 +113,11 @@ for _, volta in if proc.args[1] then { tonumber(proc.args[1]) } else { 0, 1, 2, 
 	end
 	-- de novo, com vitrine e limpeza
 	local antes = #raiz:GetDescendants(); local r2 = f({ vitrine = true, limpar = true, posicao = CF.new(0, 50, 0) }); confere(r2.feitos == total and #raiz:GetDescendants() == antes, "segunda vez diferente"); confere(intruso.Parent ~= nil, "apagou o que nao era dele"); local resto = 0; for _, o in J.ws:GetChildren() do if o.Name:match("^Pacote") or o.Name == "EfeitosImagens" then resto += 1 end end; confere(resto == 0, "limpar deixou %d pacotes", resto)
-	local vit = J.ws:FindFirstChild("VitrineEquipamentos"); if confere(vit, "sem vitrine") then local b = 0; for _, o in vit:GetChildren() do if o.Name:match("^Boneco_") then b += 1 end end; confere(b == 14, "%d bonecos", b); for _, p in vit:GetDescendants() do if p:IsA("BasePart") and not p.Anchored then erra("vitrine: %s solta", p.Name) end end end
+	local vit = J.ws:FindFirstChild("VitrineEquipamentos"); if confere(vit, "sem vitrine") then local b = 0; for _, o in vit:GetChildren() do if o.Name:match("^Boneco_") then b += 1 end end; confere(b == 14, "%d bonecos", b);
+		for id, d in D.ITENS do if d.uso == "segurar" then
+			local m, o = vit:FindFirstChild(id), raiz[d.c][id]; local n = d.p[1]; if not confere(m, "vitrine sem %s", id) then continue end
+			local X = m[n].CFrame * o[n].CFrame:Inverse(); confere(perto(X:VectorToWorldSpace(V(0, 0, -1)), V(0, 0, -1)) and perto(X:VectorToWorldSpace(V(0, 1, 0)), V(0, 1, 0)), "vitrine: %s de costas", id); confere(m[n].CFrame.Position.Y > 50 and m[n].CFrame.Position.Z > -3, "vitrine: %s fora do lugar", id)
+		end end; for _, p in vit:GetDescendants() do if p:IsA("BasePart") and not p.Anchored then erra("vitrine: %s solta", p.Name) end end end
 	confere(#J.sp:FindFirstChildOfClass("StarterPlayerScripts"):GetChildren() == 1 and #J.rs:GetChildren() == 1, "roteiros repetidos")
 	-- pacote pela metade: monta o que da e avisa o resto
 	local J2 = novoJogo(); local f2 = carrega(J2); importa(J2, D, volta, { KatanaLunar = true, KatanaOni = true }); local r3 = f2(); confere(r3.feitos == 2 and #r3.faltam == total - 2, "parcial: %d", r3.feitos)

@@ -1,0 +1,29 @@
+{
+ "nome": "LancaBambu",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  1.41,
+  1.02,
+  7.62
+ ],
+ "malhas": [
+  {
+   "nome": "LancaBambu",
+   "triangulos": 5728,
+   "pivo": [
+    0.0,
+    0.0,
+    3.45
+   ]
+  }
+ ],
+ "triangulos": 5728,
+ "pecas": 57,
+ "tintas": 14,
+ "preenchimento_silhueta": {
+  "frente": 0.33,
+  "lado": 0.35
+ },
+ "erros": [],
+ "avisos": []
+}

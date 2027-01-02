@@ -1,0 +1,38 @@
+{
+ "nome": "FoiceBarqueiro",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  3.94,
+  0.66,
+  7.0
+ ],
+ "malhas": [
+  {
+   "nome": "FoiceBarqueiro",
+   "triangulos": 4688,
+   "pivo": [
+    0.0,
+    0.0,
+    3.55
+   ]
+  },
+  {
+   "nome": "FoiceBarqueiroLuz",
+   "triangulos": 537,
+   "pivo": [
+    -0.84,
+    0.0,
+    6.15
+   ]
+  }
+ ],
+ "triangulos": 5225,
+ "pecas": 51,
+ "tintas": 8,
+ "preenchimento_silhueta": {
+  "frente": 0.2,
+  "lado": 0.5
+ },
+ "erros": [],
+ "avisos": []
+}

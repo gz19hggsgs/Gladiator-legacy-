@@ -1,0 +1,38 @@
+{
+ "nome": "IrmasJade",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  3.79,
+  0.42,
+  4.84
+ ],
+ "malhas": [
+  {
+   "nome": "IrmasJadeDireita",
+   "triangulos": 3156,
+   "pivo": [
+    -1.0,
+    0.0,
+    0.58
+   ]
+  },
+  {
+   "nome": "IrmasJadeEsquerda",
+   "triangulos": 3156,
+   "pivo": [
+    1.0,
+    0.0,
+    0.58
+   ]
+  }
+ ],
+ "triangulos": 6312,
+ "pecas": 46,
+ "tintas": 13,
+ "preenchimento_silhueta": {
+  "frente": 0.31,
+  "lado": 0.57
+ },
+ "erros": [],
+ "avisos": []
+}

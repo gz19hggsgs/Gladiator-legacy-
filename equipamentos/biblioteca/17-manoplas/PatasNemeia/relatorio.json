@@ -1,0 +1,56 @@
+{
+ "nome": "PatasNemeia",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  5.75,
+  1.52,
+  2.34
+ ],
+ "malhas": [
+  {
+   "nome": "PatasNemeia_LeftHand",
+   "triangulos": 972,
+   "pivo": [
+    1.472,
+    0.0,
+    2.327
+   ]
+  },
+  {
+   "nome": "PatasNemeia_LeftLowerArm",
+   "triangulos": 2281,
+   "pivo": [
+    1.472,
+    0.0,
+    2.991
+   ]
+  },
+  {
+   "nome": "PatasNemeia_RightHand",
+   "triangulos": 972,
+   "pivo": [
+    -1.472,
+    0.0,
+    2.327
+   ]
+  },
+  {
+   "nome": "PatasNemeia_RightLowerArm",
+   "triangulos": 2281,
+   "pivo": [
+    -1.472,
+    0.0,
+    2.991
+   ]
+  }
+ ],
+ "triangulos": 6506,
+ "pecas": 118,
+ "tintas": 9,
+ "preenchimento_silhueta": {
+  "frente": 0.43,
+  "lado": 0.72
+ },
+ "erros": [],
+ "avisos": []
+}

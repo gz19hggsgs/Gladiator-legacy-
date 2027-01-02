@@ -1,0 +1,56 @@
+{
+ "nome": "BracadeirasCouro",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  4.37,
+  1.47,
+  1.76
+ ],
+ "malhas": [
+  {
+   "nome": "BracadeirasCouro_LeftHand",
+   "triangulos": 644,
+   "pivo": [
+    1.472,
+    0.0,
+    2.327
+   ]
+  },
+  {
+   "nome": "BracadeirasCouro_LeftLowerArm",
+   "triangulos": 1006,
+   "pivo": [
+    1.472,
+    0.0,
+    2.991
+   ]
+  },
+  {
+   "nome": "BracadeirasCouro_RightHand",
+   "triangulos": 568,
+   "pivo": [
+    -1.472,
+    0.0,
+    2.327
+   ]
+  },
+  {
+   "nome": "BracadeirasCouro_RightLowerArm",
+   "triangulos": 1096,
+   "pivo": [
+    -1.472,
+    0.0,
+    2.991
+   ]
+  }
+ ],
+ "triangulos": 3314,
+ "pecas": 50,
+ "tintas": 7,
+ "preenchimento_silhueta": {
+  "frente": 0.44,
+  "lado": 0.67
+ },
+ "erros": [],
+ "avisos": []
+}

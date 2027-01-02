@@ -1,0 +1,29 @@
+{
+ "nome": "ElmoGladiador",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  1.99,
+  2.64,
+  2.42
+ ],
+ "malhas": [
+  {
+   "nome": "ElmoGladiador_Head",
+   "triangulos": 3438,
+   "pivo": [
+    0.0,
+    0.0,
+    4.867
+   ]
+  }
+ ],
+ "triangulos": 3438,
+ "pecas": 46,
+ "tintas": 8,
+ "preenchimento_silhueta": {
+  "frente": 0.59,
+  "lado": 0.73
+ },
+ "erros": [],
+ "avisos": []
+}

@@ -1,0 +1,38 @@
+{
+ "nome": "KatanaLunar",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  1.6,
+  0.8,
+  6.53
+ ],
+ "malhas": [
+  {
+   "nome": "KatanaLunar",
+   "triangulos": 5227,
+   "pivo": [
+    0.0,
+    0.0,
+    1.08
+   ]
+  },
+  {
+   "nome": "KatanaLunarLuz",
+   "triangulos": 524,
+   "pivo": [
+    0.0,
+    0.0,
+    1.08
+   ]
+  }
+ ],
+ "triangulos": 5751,
+ "pecas": 36,
+ "tintas": 11,
+ "preenchimento_silhueta": {
+  "frente": 0.3,
+  "lado": 0.32
+ },
+ "erros": [],
+ "avisos": []
+}

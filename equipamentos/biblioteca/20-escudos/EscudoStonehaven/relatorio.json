@@ -1,0 +1,29 @@
+{
+ "nome": "EscudoStonehaven",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  3.47,
+  1.47,
+  4.14
+ ],
+ "malhas": [
+  {
+   "nome": "EscudoStonehaven",
+   "triangulos": 4358,
+   "pivo": [
+    0.0,
+    0.4,
+    1.85
+   ]
+  }
+ ],
+ "triangulos": 4358,
+ "pecas": 75,
+ "tintas": 14,
+ "preenchimento_silhueta": {
+  "frente": 0.66,
+  "lado": 0.38
+ },
+ "erros": [],
+ "avisos": []
+}

@@ -1,0 +1,47 @@
+{
+ "nome": "CalcasArenario",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.45,
+  1.53,
+  1.54
+ ],
+ "malhas": [
+  {
+   "nome": "CalcasArenario_LeftUpperLeg",
+   "triangulos": 890,
+   "pivo": [
+    0.498,
+    0.0,
+    1.721
+   ]
+  },
+  {
+   "nome": "CalcasArenario_LowerTorso",
+   "triangulos": 1050,
+   "pivo": [
+    0.0,
+    0.0,
+    2.393
+   ]
+  },
+  {
+   "nome": "CalcasArenario_RightUpperLeg",
+   "triangulos": 954,
+   "pivo": [
+    -0.498,
+    0.0,
+    1.721
+   ]
+  }
+ ],
+ "triangulos": 2894,
+ "pecas": 32,
+ "tintas": 8,
+ "preenchimento_silhueta": {
+  "frente": 0.93,
+  "lado": 0.85
+ },
+ "erros": [],
+ "avisos": []
+}

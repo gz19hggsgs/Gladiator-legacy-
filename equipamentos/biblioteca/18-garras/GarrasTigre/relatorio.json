@@ -1,0 +1,56 @@
+{
+ "nome": "GarrasTigre",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  4.88,
+  1.62,
+  3.44
+ ],
+ "malhas": [
+  {
+   "nome": "GarrasTigre_LeftHand",
+   "triangulos": 2650,
+   "pivo": [
+    1.472,
+    0.0,
+    2.327
+   ]
+  },
+  {
+   "nome": "GarrasTigre_LeftLowerArm",
+   "triangulos": 1413,
+   "pivo": [
+    1.472,
+    0.0,
+    2.991
+   ]
+  },
+  {
+   "nome": "GarrasTigre_RightHand",
+   "triangulos": 2650,
+   "pivo": [
+    -1.472,
+    0.0,
+    2.327
+   ]
+  },
+  {
+   "nome": "GarrasTigre_RightLowerArm",
+   "triangulos": 1413,
+   "pivo": [
+    -1.472,
+    0.0,
+    2.991
+   ]
+  }
+ ],
+ "triangulos": 8126,
+ "pecas": 100,
+ "tintas": 10,
+ "preenchimento_silhueta": {
+  "frente": 0.31,
+  "lado": 0.56
+ },
+ "erros": [],
+ "avisos": []
+}

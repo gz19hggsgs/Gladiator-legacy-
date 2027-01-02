@@ -1,0 +1,47 @@
+{
+ "nome": "CajadoAstrolabio",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  2.12,
+  1.66,
+  7.37
+ ],
+ "malhas": [
+  {
+   "nome": "CajadoAstrolabio",
+   "triangulos": 2956,
+   "pivo": [
+    -0.03,
+    0.0,
+    2.7
+   ]
+  },
+  {
+   "nome": "CajadoAstrolabioAneis",
+   "triangulos": 1754,
+   "pivo": [
+    0.0,
+    0.0,
+    5.97
+   ]
+  },
+  {
+   "nome": "CajadoAstrolabioLuz",
+   "triangulos": 224,
+   "pivo": [
+    0.0,
+    0.0,
+    5.97
+   ]
+  }
+ ],
+ "triangulos": 4934,
+ "pecas": 57,
+ "tintas": 11,
+ "preenchimento_silhueta": {
+  "frente": 0.3,
+  "lado": 0.26
+ },
+ "erros": [],
+ "avisos": []
+}
