@@ -1,7 +1,7 @@
 --!nocheck
 -- Liga o servidor e o cliente de verdade dentro do simulador e oferece atalhos para testar e fotografar.
 local fs, serde, process, rbx = require("@lune/fs"), require("@lune/serde"), require("@lune/process"), require("@lune/roblox"); local S = require("./simulador"); local L = require("./leiaute"); local D, Enum = S.D, rbx.Enum
-local P = { S = S, L = L }; local FOLHAS = { "molduras", "pedra", "pergaminho", "arsenal", "reliquias", "espiritos", "categorias", "mapa", "logo" }
+local P = { S = S, L = L }; local FOLHAS = { "molduras", "pedra", "pergaminho", "arsenal", "reliquias", "espiritos", "categorias", "mapa", "logo", "couro", "realeza", "arsenal2", "arsenal3", "arsenal4" }
 -- aparelhos: tela em pontos, borda segura (esquerda, alto, direita, baixo)
 P.telas = { pc = { tela = { 1920, 1080 }, borda = { 0, 58, 0, 0 } }, note = { tela = { 1366, 768 }, borda = { 0, 58, 0, 0 } }, tablet = { toque = true, tela = { 1180, 820 }, borda = { 0, 58, 0, 20 } }, deitado = { toque = true, tela = { 844, 390 }, borda = { 47, 58, 47, 21 } }, pequeno = { toque = true, tela = { 667, 375 }, borda = { 0, 58, 0, 0 } }, emPe = { toque = true, tela = { 360, 640 }, borda = { 0, 58, 0, 0 } }, emPeAlto = { toque = true, tela = { 390, 844 }, borda = { 0, 103, 0, 34 } }, controle = { controle = true, tela = { 1920, 1080 }, borda = { 0, 58, 0, 0 } } }
 local function modulo(pai, nome, arq, classe) local o = S.nova(classe or "ModuleScript"); o.Name = nome; D[o].p.Source = fs.readFile(arq); o.Parent = pai; return o end

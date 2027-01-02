@@ -2,13 +2,14 @@
 -- Calcula posicao e tamanho de cada elemento como o Roblox: UDim2, ancora, escala, margem, lista, grade, proporcao, limites, rolagem e texto que se ajusta.
 local fs, serde, rbx = require("@lune/fs"), require("@lune/serde"), require("@lune/roblox"); local S = require("./simulador"); local D, Enum = S.D, rbx.Enum
 local F = serde.decode("json", fs.readFile("letras.json")); local L = {}; L.fonte = F; local FORA = {}; L.fora = FORA
-local function larg(txt, tam) local w = 0; for _, c in utf8.codes(txt) do local a = F.l[tostring(c)]; if not a then FORA[utf8.char(c)] = true; a = .5 end; w += a end; return w * tam / F.altura end
+local function fonte(o) local f = D[o].p.FontFace; return f and F.outras[f.Family:match("(%w+)%.json$")] or F end      -- DenkOne quando nao for uma das outras
+local function larg(txt, tam, F) F = F or L.fonte; local w = 0; for _, c in utf8.codes(txt) do local a = F.l[tostring(c)]; if not a then FORA[utf8.char(c)] = true; a = .5 end; w += a end; return w * tam / F.altura end
 L.larg = larg
-local function linhas(txt, tam, max, quebra)
+local function linhas(txt, tam, max, quebra, F)
 	local r, cabe = {}, true
 	for _, par in txt:split("\n") do
-		if not quebra then table.insert(r, par); if larg(par, tam) > max + .5 then cabe = false end; continue end
-		local at = ""; for _, p in par:split(" ") do local t = if at == "" then p else at .. " " .. p; if larg(t, tam) <= max + .5 then at = t else if at ~= "" then table.insert(r, at) end; at = p; if larg(p, tam) > max + .5 then cabe = false end end end; table.insert(r, at)
+		if not quebra then table.insert(r, par); if larg(par, tam, F) > max + .5 then cabe = false end; continue end
+		local at = ""; for _, p in par:split(" ") do local t = if at == "" then p else at .. " " .. p; if larg(t, tam, F) <= max + .5 then at = t else if at ~= "" then table.insert(r, at) end; at = p; if larg(p, tam, F) > max + .5 then cabe = false end end end; table.insert(r, at)
 	end
 	return r, cabe
 end
@@ -26,7 +27,7 @@ end
 local poe
 local function autoTexto(o, d, w, h, e, m)      -- AutomaticSize
 	local a = vale(o, "AutomaticSize"); if a == Enum.AutomaticSize.None then return w, h end; local X, Y = a == Enum.AutomaticSize.X or a == Enum.AutomaticSize.XY, a == Enum.AutomaticSize.Y or a == Enum.AutomaticSize.XY; local pad = m.UIPadding; local pe = pad and (px(vale(pad, "PaddingLeft"), 0, e) + px(vale(pad, "PaddingRight"), 0, e)) or 0; local pa = pad and (px(vale(pad, "PaddingTop"), 0, e) + px(vale(pad, "PaddingBottom"), 0, e)) or 0
-	if S.METODO.IsA(o, "TextLabel") or S.METODO.IsA(o, "TextButton") then local t = vale(o, "TextSize") * e; local tx = vale(o, "Text"); local li = linhas(tx, t, if X then 1e9 else w - pe, vale(o, "TextWrapped")); local mw = 0; for _, l in li do mw = math.max(mw, larg(l, t)) end; if X then w = math.max(w, mw + pe) end; if Y then h = math.max(h, #li * t + pa) end
+	if S.METODO.IsA(o, "TextLabel") or S.METODO.IsA(o, "TextButton") then local t = vale(o, "TextSize") * e; local tx = vale(o, "Text"); local li = linhas(tx, t, if X then 1e9 else w - pe, vale(o, "TextWrapped"), fonte(o)); local mw = 0; for _, l in li do mw = math.max(mw, larg(l, t, fonte(o))) end; if X then w = math.max(w, mw + pe) end; if Y then h = math.max(h, #li * t + pa) end
 	else local _, g = filhos(o); local q = D[o].cont; if q then if X then w = math.max(w, q[1] + pe) end; if Y then h = math.max(h, q[2] + pa) end end end
 	return w, h
 end
@@ -52,7 +53,7 @@ function poe(o, x, y, w, h, e, clip, rot)
 	if rola and d.cont and vale(o, "AutomaticCanvasSize") ~= Enum.AutomaticSize.None then local pv = pad and (px(vale(pad, "PaddingTop"), 0, e) + px(vale(pad, "PaddingBottom"), 0, e)) or 0; local ph = pad and (px(vale(pad, "PaddingLeft"), 0, e) + px(vale(pad, "PaddingRight"), 0, e)) or 0; local a = vale(o, "AutomaticCanvasSize"); if a ~= Enum.AutomaticSize.X then d.canv[2] = math.max(d.canv[2], d.cont[2] + pv) end; if a ~= Enum.AutomaticSize.Y then d.canv[1] = math.max(d.canv[1], d.cont[1] + ph) end; local p = vale(o, "CanvasPosition"); local nx, ny = math.clamp(p.X, 0, math.max(0, d.canv[1] - d.jan[1])), math.clamp(p.Y, 0, math.max(0, d.canv[2] - h)); local dx, dy = d.desl[1] - nx, d.desl[2] - ny; if dx ~= 0 or dy ~= 0 then d.desl = { nx, ny }; local function mexe(q) for _, f in D[q].f do local r = D[f].r; if r then r.x += dx; r.y += dy; mexe(f) end end end; mexe(o) end end
 	if D[o].p.Text ~= nil and (S.METODO.IsA(o, "TextLabel") or S.METODO.IsA(o, "TextButton") or S.METODO.IsA(o, "TextBox")) then
 		local tx = vale(o, "Text"); if d.c == "TextBox" and tx == "" then tx = vale(o, "PlaceholderText"); d.vazio = true else d.vazio = false end; local mx = vale(o, "MaxVisibleGraphemes"); local qb = vale(o, "TextWrapped"); local t, l, ok
-		if vale(o, "TextScaled") then local c = m.UITextSizeConstraint; local hi, lo = math.min(if c then vale(c, "MaxTextSize") * e else 100, 100), (if c then vale(c, "MinTextSize") else 1) * e; t = hi; while true do l, ok = linhas(tx, t, cw, true); if (ok and #l * t <= ch + .5) or t <= lo then break end; t = math.max(lo, t - 1) end; d.aperta = { t, hi }; ok = ok and #l * t <= ch + 1 else t = vale(o, "TextSize") * e * (S.textoMaior or 1); l, ok = linhas(tx, t, cw, qb); ok = ok and #l * t <= ch + 2 end
+		if vale(o, "TextScaled") then local c = m.UITextSizeConstraint; local hi, lo = math.min(if c then vale(c, "MaxTextSize") * e else 100, 100), (if c then vale(c, "MinTextSize") else 1) * e; t = hi; while true do l, ok = linhas(tx, t, cw, true, fonte(o)); if (ok and #l * t <= ch + .5) or t <= lo then break end; t = math.max(lo, t - 1) end; d.aperta = { t, hi }; ok = ok and #l * t <= ch + 1 else t = vale(o, "TextSize") * e * (S.textoMaior or 1); l, ok = linhas(tx, t, cw, qb, fonte(o)); ok = ok and #l * t <= ch + 2 end
 		d.txt = { l = l, t = t, ok = ok, x = cx, y = cy, w = cw, h = ch }
 	end
 end
@@ -68,7 +69,7 @@ S.lido.AbsolutePosition = function(o, d) L.calcula(); local r = d.r; return if r
 S.lido.AbsoluteCanvasSize = function(o, d) L.calcula(); return if d.canv then rbx.Vector2.new(d.canv[1], d.canv[2]) else rbx.Vector2.zero end
 S.lido.AbsoluteWindowSize = function(o, d) L.calcula(); return if d.jan then rbx.Vector2.new(d.jan[1], d.jan[2]) else rbx.Vector2.zero end
 S.lido.AbsoluteContentSize = function(o, d) L.calcula(); local c = d.pai and D[d.pai].cont; return if c then rbx.Vector2.new(c[1], c[2]) else rbx.Vector2.zero end
-S.lido.TextBounds = function(o, d) L.calcula(); local t = d.txt; if not t then return rbx.Vector2.zero end; local w = 0; for _, l in t.l do w = math.max(w, larg(l, t.t)) end; return rbx.Vector2.new(w, #t.l * t.t) end
+S.lido.TextBounds = function(o, d) L.calcula(); local t = d.txt; if not t then return rbx.Vector2.zero end; local w = 0; for _, l in t.l do w = math.max(w, larg(l, t.t, fonte(o))) end; return rbx.Vector2.new(w, #t.l * t.t) end
 S.lido.TextFits = function(o, d) L.calcula(); return not d.txt or d.txt.ok end
 
 -- ---------------------------------------------------------------- lista de desenho para o navegador
@@ -86,7 +87,7 @@ function L.desenha(nomeImagem)
 			for _, s in d.f do if D[s].c == "UIStroke" and vale(s, "Enabled") then local q = { cor(vale(s, "Color")), (1 - vale(s, "Transparency")) * alfa, vale(s, "Thickness") }; if vale(s, "ApplyStrokeMode") == Enum.ApplyStrokeMode.Border or d.p.Text == nil then n.borda = q else n.tborda = q end end end
 			if S.METODO.IsA(o, "ImageLabel") or S.METODO.IsA(o, "ImageButton") then local im = vale(o, "Image"); if im ~= "" then n.img = nomeImagem(im); local a, b = vale(o, "ImageRectOffset"), vale(o, "ImageRectSize"); n.rec = { a.X, a.Y, b.X, b.Y }; n.tom = cor(vale(o, "ImageColor3")); n.ia = (1 - vale(o, "ImageTransparency")) * alfa; local st = vale(o, "ScaleType"); n.tipo = st.Name; if st == Enum.ScaleType.Slice then local s = vale(o, "SliceCenter"); n.corte = { s.Min.X, s.Min.Y, s.Max.X, s.Max.Y }; n.ce = vale(o, "SliceScale") * r.e elseif st == Enum.ScaleType.Tile then local t = vale(o, "TileSize"); n.lad = { px(t.X, r.w, r.e), px(t.Y, r.h, r.e) } end end end
 			if d.c == "ViewportFrame" then n.visor = (1 - vale(o, "ImageTransparency")) * alfa end
-			if d.txt and d.p.Text ~= nil and (d.p.Text ~= "" or d.vazio) then local t = d.txt; n.txt = { l = t.l, t = t.t, x = t.x, y = t.y, w = t.w, h = t.h, c = cor(if d.vazio then vale(o, "PlaceholderColor3") else vale(o, "TextColor3")), a = (1 - vale(o, "TextTransparency")) * alfa, ax = vale(o, "TextXAlignment").Name, ay = vale(o, "TextYAlignment").Name, em = t.t / F.altura, ok = t.ok, cortado = vale(o, "TextTruncate") ~= Enum.TextTruncate.None } end
+			if d.txt and d.p.Text ~= nil and (d.p.Text ~= "" or d.vazio) then local t = d.txt; n.txt = { l = t.l, t = t.t, x = t.x, y = t.y, w = t.w, h = t.h, c = cor(if d.vazio then vale(o, "PlaceholderColor3") else vale(o, "TextColor3")), a = (1 - vale(o, "TextTransparency")) * alfa, ax = vale(o, "TextXAlignment").Name, ay = vale(o, "TextYAlignment").Name, em = t.t / fonte(o).altura, f = (d.p.FontFace and d.p.FontFace.Family:match("(%w+)%.json$")) or "DenkOne", ok = t.ok, cortado = vale(o, "TextTruncate") ~= Enum.TextTruncate.None } end
 			if d.c == "ScrollingFrame" and d.canv and d.canv[2] > r.h + 1 and vale(o, "ScrollBarThickness") > 0 and vale(o, "ScrollBarImageTransparency") < 1 then n.rola = { d.desl[2], d.canv[2], vale(o, "ScrollBarThickness"), cor(vale(o, "ScrollBarImageColor3")), 1 - vale(o, "ScrollBarImageTransparency") } end
 			if n.bg or n.img or n.txt or n.borda or n.rola or n.visor then table.insert(out, n) end
 		end

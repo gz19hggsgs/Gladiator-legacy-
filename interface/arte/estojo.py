@@ -17,22 +17,22 @@ def gem(cor, a=.55): return tinta("gema", cor, aceso=a)
 
 class icone:
     """tomba = giro em graus no plano da foto (arma na diagonal); olhar = de onde a camera ve."""
-    def __init__(s, nome, tomba=0, olhar=(.42, -1, .30), zoom=.97): s.n, s.t, s.o, s.z = nome, tomba, olhar, zoom
+    def __init__(s, nome, tomba=0, olhar=(.42, -1, .30), zoom=.97, maior=1, lente=90): s.n, s.t, s.o, s.z, s.m, s.l = nome, tomba, olhar, zoom, maior, lente
     def __enter__(s): s.antes = {o.name for o in pecas()}; return s.n + "_"
     def __exit__(s, t, v, tb):
         if t: return False
         L = [o for o in pecas() if o.name not in s.antes]
         for o in L:
             g = str(o.get("f_grupo") or ""); o["f_grupo"] = s.n + "Luz" if "luz" in g.lower() else s.n
-        mover(L, rot=(0, s.t, 0), pos=(len(LISTA) * 16, 0, 0)); LISTA.append((s.n, s.o, s.z))
+        mover(L, rot=(0, s.t, 0), pos=(len(LISTA) * 16, 0, 0)); LISTA.append((s.n, s.o, s.z, s.m, s.l))
 
 def revela(pasta, textura=2048):
     r = os.environ.get("FORJA_RASCUNHO") == "1"; pasta = os.path.abspath(pasta); os.makedirs(pasta, exist_ok=True)
     for g in {str(o["f_grupo"]) for o in pecas()}:
         if g.endswith("Luz"): neon(g)
     tri = sum(len(p.vertices) - 2 for o in pecas() for p in o.data.polygons); assar(pasta, 1024 if r else textura, clarao=.22)
-    for n, olhar, z in LISTA:
+    for n, olhar, z, maior, lente in LISTA:
         objs = [o for o in C.finais if o.name.split(".")[0] in (n, n + "Luz")]; e = Estudio(objs); e._sol((-.5, .9, .5), 1.3, (.80, .86, 1))
         bg = next(q for q in e.w.node_tree.nodes if q.type == "BACKGROUND"); bg.inputs[1].default_value = .80
-        L = (320 if r else 560) * (2 if n == "Logo" else 1); np.save(f"{pasta}/{n}.npy", (np.clip(e.foto(olhar, L, L, zoom=z, lente=90), 0, 1) * 255).astype(np.uint8)); e.fechar()
+        L = (320 if r else 560) * (2 if n == "Logo" else maior); np.save(f"{pasta}/{n}.npy", (np.clip(e.foto(olhar, L, L, zoom=z, lente=lente), 0, 1) * 255).astype(np.uint8)); e.fechar()
     print(f"[forja] {len(LISTA)} icones, {tri} triangulos")

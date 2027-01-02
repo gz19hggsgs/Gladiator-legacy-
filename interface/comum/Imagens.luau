@@ -2,7 +2,7 @@
 -- Onde cada folha de imagem mora na Roblox. Enquanto um ID esta vazio, a interface funciona com cor lisa e o nome escrito.
 -- Jeito facil: importar InterfaceImagens.glb e rodar instalar.luau (veja docs/interface.md). Jeito manual: colar os IDs aqui, no formato "rbxassetid://123".
 local Recortes = require(script.Parent.Recortes)
-local IDS = { molduras = "", pedra = "", pergaminho = "", arsenal = "", reliquias = "", espiritos = "", categorias = "", mapa = "", logo = "" }
+local IDS = { molduras = "", pedra = "", pergaminho = "", arsenal = "", reliquias = "", espiritos = "", categorias = "", mapa = "", logo = "", couro = "", realeza = "", arsenal2 = "", arsenal3 = "", arsenal4 = "" }
 local Imagens = { ids = IDS, recortes = Recortes }
 function Imagens.id(folha: string): string return script:GetAttribute(folha) or IDS[folha] or "" end
 function Imagens.tem(folha: string): boolean return Imagens.id(folha) ~= "" end

@@ -1,7 +1,7 @@
-"""Junta as 9 folhas de imagem em interface/InterfaceImagens.glb (uma placa por folha), para importar tudo de uma vez no Studio. Uso: python pacote_ui.py"""
+"""Junta as 14 folhas de imagem em interface/InterfaceImagens.glb (uma placa por folha), para importar tudo de uma vez no Studio. Uso: python pacote_ui.py"""
 import json, os, struct, numpy as np
 from PIL import Image
-A = os.path.dirname(os.path.abspath(__file__)); I = f"{A}/../imagens"; NOMES = ["molduras", "pedra", "pergaminho", "arsenal", "reliquias", "espiritos", "categorias", "mapa", "logo"]
+A = os.path.dirname(os.path.abspath(__file__)); I = f"{A}/../imagens"; NOMES = ["molduras", "pedra", "pergaminho", "arsenal", "reliquias", "espiritos", "categorias", "mapa", "logo", "couro", "realeza", "arsenal2", "arsenal3", "arsenal4"]
 b, bv, im, mt, ms, no = bytearray(), [], [], [], [], []
 def poe(d, **k):
     while len(b) % 4: b.append(0)

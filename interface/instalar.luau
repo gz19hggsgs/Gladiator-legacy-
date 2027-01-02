@@ -2,7 +2,7 @@
 -- Instala a interface e liga as imagens. Na barra de comandos do Studio:   require(game.ServerStorage.InterfaceInstalar:Clone())()
 -- 1) Se houver um pacote (GladiatorInterface.rbxm) no lugar, move cada parte para o servico certo, trocando a versao antiga.
 -- 2) Procura as placas UI_... importadas de InterfaceImagens.glb, guarda o ID de cada imagem na interface e apaga as placas.
-local FOLHAS = { "molduras", "pedra", "pergaminho", "arsenal", "reliquias", "espiritos", "categorias", "mapa", "logo" }
+local FOLHAS = { "molduras", "pedra", "pergaminho", "arsenal", "reliquias", "espiritos", "categorias", "mapa", "logo", "couro", "realeza", "arsenal2", "arsenal3", "arsenal4" }
 local function servico(nome) if nome == "StarterPlayerScripts" then return game:GetService("StarterPlayer"):FindFirstChildOfClass("StarterPlayerScripts") end; return game:GetService(nome) end
 local function imagem(p)      -- o importador guarda a imagem na malha ou em um SurfaceAppearance
 	local function le(f) local ok, v = pcall(f); return if ok and v ~= nil then tostring(v) else "" end; local s = p:FindFirstChildOfClass("SurfaceAppearance"); local id = ""
@@ -10,7 +10,7 @@ local function imagem(p)      -- o importador guarda a imagem na malha ou em um 
 	if id == "" and p:IsA("MeshPart") then id = le(function() return p.TextureID end) end; return id
 end
 local function placas()
-	local achadas = {}; for _, pai in { workspace, game:GetService("ServerStorage"), game:GetService("ReplicatedStorage") } do for _, p in pai:GetDescendants() do local n = p:IsA("BasePart") and (p.Name:match("^UI_(%l+)") or (p.Parent and p.Parent.Name:match("^UI_(%l+)"))); if n then local id = imagem(p); if id ~= "" then achadas[n] = { id = id, p = p } end end end end; return achadas
+	local achadas = {}; for _, pai in { workspace, game:GetService("ServerStorage"), game:GetService("ReplicatedStorage") } do for _, p in pai:GetDescendants() do local n = p:IsA("BasePart") and (p.Name:match("^UI_(%l+%d*)") or (p.Parent and p.Parent.Name:match("^UI_(%l+%d*)"))); if n then local id = imagem(p); if id ~= "" then achadas[n] = { id = id, p = p } end end end end; return achadas
 end
 return function(opcoes)
 	opcoes = opcoes or {}; local RS, SS = game:GetService("ReplicatedStorage"), game:GetService("ServerStorage"); local pacote = SS:FindFirstChild("GladiatorInterface_Pacote") or workspace:FindFirstChild("GladiatorInterface_Pacote") or RS:FindFirstChild("GladiatorInterface_Pacote")
