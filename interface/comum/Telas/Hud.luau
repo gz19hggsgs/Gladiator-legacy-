@@ -1,6 +1,6 @@
 --!nonstrict
 -- Vida, estamina, moedas, patente, pet ativo e a coluna de botoes das telas.
-local Raiz = script.Parent.Parent; local Tema, Estado, Catalogo, Imagens = require(Raiz.Tema), require(Raiz.Estado), require(Raiz.Catalogo), require(Raiz.Imagens); local Base, Painel, Barra, Botao, Cartao = require(Raiz.Componentes.Base), require(Raiz.Componentes.Painel), require(Raiz.Componentes.Barra), require(Raiz.Componentes.Botao), require(Raiz.Componentes.Cartao); local cor = Tema.cor
+local Raiz = script.Parent.Parent; local Tema, Estado, Catalogo, Imagens = require(Raiz.Tema), require(Raiz.Estado), require(Raiz.Catalogo), require(Raiz.Imagens); local Base, Painel, Barra, Botao, Cartao = require(Raiz.Componentes.Base), require(Raiz.Componentes.Painel), require(Raiz.Componentes.Barra), require(Raiz.Componentes.Botao), require(Raiz.Componentes.Cartao); local Polegar = require(Raiz.Componentes.Polegar); local cor = Tema.cor
 local V2, U2, off = Vector2.new, UDim2.new, UDim2.fromOffset; local H = {}
 local function milhar(n) local s = tostring(math.floor(n)); while true do local t, k = s:gsub("^(%d+)(%d%d%d)", "%1.%2"); s = t; if k == 0 then return s end end end; H.milhar = milhar
 function H.criar(ctx)
@@ -21,14 +21,14 @@ function H.criar(ctx)
 	local corre = Botao.novo("Correr", "Pedra", { Size = off(112, 58), Parent = pai }, function() ctx.correr() end, { tam = Tema.letra.pequeno + 2 }); function hud.correndo(v) corre.pinta(if v then "Verde" else "Pedra") end
 	local ms = Base.desenho("molduras", "tecla", { Name = "Tecla", Size = off(76, 44), Position = U2(0, -82, .5, 0), AnchorPoint = V2(0, .5), Parent = menu.raiz }, .5); if not Imagens.tem("molduras") then ms.BackgroundTransparency = 0; ms.BackgroundColor3 = cor.pergaminho end; Base.texto("Select", Tema.letra.pequeno, cor.tinta, { Name = "Letra", Size = U2(1, -8, 1, -12), Position = off(4, 3), min = 9, Parent = ms }, "c")
 	function hud.arranja(L)
-		corre.raiz.Visible = L.toque; if L.toque then local k = Estado.ajuste("tamanhoBotoes") / 100; if L.retrato then corre.raiz.AnchorPoint = V2(1, 1); corre.raiz.Position = U2(1, -76 * k, 1, -(if math.min(L.telaW, L.telaH) <= 500 then 234 else 330) * (.5 + k / 2)) else corre.raiz.AnchorPoint = V2(1, 1); corre.raiz.Position = U2(1, -(if math.min(L.telaW, L.telaH) <= 500 then 238 else 330) * (.45 + k * .55), 1, -2) end end
+		corre.raiz.Visible = L.toque; if L.toque then corre.raiz.Position = off(unpack(Polegar.de(L).correr)) end
 		local t = L.toque; for a, r in dicas do r.Text = ctx.dica(a); r.Parent.Visible = r.Text ~= "" end; col.Visible = not t and not L.controle; menu.raiz.Visible = t or L.controle; ms.Visible = L.controle and not t; if not t then menu.raiz.Position = U2(1, -66, 0, L.mini + 62) end; nome.Visible = not t; pat.Visible = not t
 		if t then
 			local r = L.retrato; local larg = if r then 250 else 286; bl.AnchorPoint = V2(0, 0); bl.Position = off(4, 2); bl.Size = off(larg, 84); fundo.Position = off(34, 4); fundo.Size = U2(1, -34, 1, -10); medal.Size = off(84, 84); medal.Position = off(0, 0); vida.raiz.Size = off(larg - 98, 38); vida.raiz.Position = off(84, 9); vida.altura(38); folego.raiz.Size = off(larg - 112, 28); folego.raiz.Position = off(84, 44); folego.altura(28)
-			moeda.AnchorPoint = V2(0, 0); moeda.Position = off(6, 88); moeda.Size = off(122, 42); pet.AnchorPoint = V2(0, 0); pet.Position = off(132, 88); pet.Size = off(64, 64); pn.Visible = false; menu.raiz.Position = U2(1, if r then -4 else -L.mini - 12, 0, if r then L.mini + 44 else 4)
+			moeda.AnchorPoint = V2(0, 0); moeda.Position = off(6, 88); moeda.Size = off(122, 42); pet.AnchorPoint = V2(0, 0); pet.Position = off(132, 88); pet.Size = off(68, 68); pc.raiz.Size = off(58, 58); pc.raiz.Position = U2(0, 5, .5, 0); pn.Visible = false; menu.raiz.Position = U2(1, if r then -4 else -L.mini - 12, 0, if r then L.mini + 44 else 4)
 		else
 			local base = if L.estreito then 150 else 14; bl.AnchorPoint = V2(0, 1); bl.Position = U2(0, 14, 1, -base); bl.Size = off(430, 128); fundo.Position = off(54, 0); fundo.Size = U2(1, -54, 1, 0); medal.Size = off(128, 128); medal.Position = off(0, 0); nome.Position = off(134, 9); nome.Size = off(140, 28); pat.Position = off(272, 9); pat.Size = off(142, 28); vida.raiz.Size = off(292, 46); vida.raiz.Position = off(128, 38); vida.altura(46); folego.raiz.Size = off(262, 34); folego.raiz.Position = off(128, 84); folego.altura(34)
-			moeda.AnchorPoint = V2(0, 1); moeda.Position = U2(0, 20, 1, -base - 138); moeda.Size = off(150, 46); pet.AnchorPoint = V2(0, 1); pet.Position = U2(0, 178, 1, -base - 138); pet.Size = off(212, 64); pn.Visible = true; col.AnchorPoint = V2(1, 0); col.Position = U2(1, -14, 0, L.mini + 58); col.Size = off(214, 270)
+			moeda.AnchorPoint = V2(0, 1); moeda.Position = U2(0, 20, 1, -base - 138); moeda.Size = off(150, 46); pet.AnchorPoint = V2(0, 1); pet.Position = U2(0, 178, 1, -base - 138); pet.Size = off(212, 64); pc.raiz.Size = off(52, 52); pc.raiz.Position = U2(0, 6, .5, 0); pn.Visible = true; col.AnchorPoint = V2(1, 0); col.Position = U2(1, -14, 0, L.mini + 58); col.Size = off(214, 270)
 		end
 	end
 	local baixo = false

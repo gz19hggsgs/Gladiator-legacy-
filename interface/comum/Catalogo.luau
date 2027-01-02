@@ -22,7 +22,7 @@ C.categoria = {}; for i, c in C.categorias do c.ordem = i; C.categoria[c.id] = c
 C.atributos = { { "dano", "Dano" }, { "defesa", "Defesa" }, { "vida", "Vida" }, { "estamina", "Estamina" }, { "velocidade", "Velocidade" }, { "critico", "Crítico", "%" }, { "alcance", "Alcance" } }
 -- espacos do personagem. aceita = tipo de item que entra ali
 C.espacos = {
-	{ id = "capacete", nome = "Capacete", aceita = "capacete" }, { id = "peitoral", nome = "Peitoral", aceita = "peitoral" }, { id = "luvas", nome = "Braçadeiras", aceita = "luvas" }, { id = "pernas", nome = "Grevas", aceita = "pernas" }, { id = "capa", nome = "Manto", aceita = "capa" },
+	{ id = "capacete", nome = "Capacete", aceita = "capacete" }, { id = "peitoral", nome = "Peitoral", aceita = "peitoral" }, { id = "luvas", nome = "Braços", aceita = "luvas" }, { id = "pernas", nome = "Grevas", aceita = "pernas" }, { id = "capa", nome = "Manto", aceita = "capa" },
 	{ id = "arma", nome = "Arma", aceita = "arma" }, { id = "escudo", nome = "Escudo", aceita = "escudo" }, { id = "anel", nome = "Anel", aceita = "anel" }, { id = "amuleto", nome = "Amuleto", aceita = "amuleto" },
 	{ id = "artefato1", nome = "Artefato 1", aceita = "artefato" }, { id = "artefato2", nome = "Artefato 2", aceita = "artefato" }, { id = "artefato3", nome = "Artefato 3", aceita = "artefato" }, { id = "perk1", nome = "Perk 1", aceita = "perk" }, { id = "perk2", nome = "Perk 2", aceita = "perk" },
 }

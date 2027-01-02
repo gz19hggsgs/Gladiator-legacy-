@@ -1,0 +1,19 @@
+--!nocheck
+-- Monta interface/GladiatorInterface.rbxm e mapas/gladiator-legacy-etapa-02.rbxl (mapa natural com a interface dentro). O mapa da Etapa 01 nao e alterado.
+-- uso, dentro de interface/: lune run montar.luau
+local fs, rbx, luau = require("@lune/fs"), require("@lune/roblox"), require("@lune/luau"); local Instance = rbx.Instance; local VELHO, NOVO = "../mapas/gladiator-legacy-etapa-01-natural.rbxl", "../mapas/gladiator-legacy-etapa-02.rbxl"
+local total = 0
+local function roteiro(classe, nome, arq, pai) local s = Instance.new(classe); s.Name = nome; local f = fs.readFile(arq); luau.compile(f); s.Source = f; s.Parent = pai; total += 1; return s end
+local function pasta(nome, pai) local f = Instance.new("Folder"); f.Name = nome; f.Parent = pai; return f end
+local function comum(pai) local r = pasta("GladiatorInterface", pai); for _, a in fs.readDir("comum") do if a:match("%.luau$") then roteiro("ModuleScript", a:gsub("%.luau$", ""), "comum/" .. a, r) else local p = pasta(a, r); for _, b in fs.readDir("comum/" .. a) do roteiro("ModuleScript", b:gsub("%.luau$", ""), `comum/{a}/{b}`, p) end end end; local rede = pasta("Rede", r); for _, q in { { "RemoteFunction", "Pedir" }, { "RemoteEvent", "Estado" }, { "RemoteEvent", "Aviso" }, { "RemoteEvent", "Correr" }, { "RemoteEvent", "Pronto" } } do local o = Instance.new(q[1]); o.Name = q[2]; o.Parent = rede end end
+local function servidor(pai) local r = pasta("GladiatorServidor", pai); for _, a in fs.readDir("servidor") do local s = a:match("%.server%.luau$"); roteiro(if s then "Script" else "ModuleScript", a:gsub("%.server%.luau$", ""):gsub("%.luau$", ""), "servidor/" .. a, r) end end
+local function cliente(pai) for _, n in { "GramadoVivo", "AguaViva" } do local v = pai:FindFirstChild(n); if v then v:Destroy() end; roteiro("LocalScript", n, `../mundo/natureza/studio/{n}.client.luau`, pai) end; roteiro("LocalScript", "InterfaceInicio", "cliente/Inicio.client.luau", pai) end
+-- pacote solto
+local p = pasta("GladiatorInterface_Pacote"); comum(pasta("ReplicatedStorage", p)); servidor(pasta("ServerScriptService", p)); cliente(pasta("StarterPlayerScripts", p)); roteiro("ModuleScript", "InterfaceInstalar", "instalar.luau", pasta("ServerStorage", p)); roteiro("ModuleScript", "Instalar", "instalar.luau", p); fs.writeFile("GladiatorInterface.rbxm", rbx.serializeModel({ p }))
+print("GladiatorInterface.rbxm:", total, "roteiros"); total = 0
+-- mapa completo
+local jogo = rbx.deserializePlace(fs.readFile(VELHO)); local SP = jogo:GetService("StarterPlayer"):FindFirstChildOfClass("StarterPlayerScripts"); comum(jogo:GetService("ReplicatedStorage")); servidor(jogo:GetService("ServerScriptService")); cliente(SP); roteiro("ModuleScript", "InterfaceInstalar", "instalar.luau", jogo:GetService("ServerStorage")); jogo:GetService("StarterGui").ScreenOrientation = rbx.Enum.ScreenOrientation.Sensor      -- celular pode jogar deitado ou em pe
+fs.writeFile(NOVO, rbx.serializePlace(jogo))
+-- confere o que foi gravado
+local a, b = rbx.deserializePlace(fs.readFile(VELHO)), rbx.deserializePlace(fs.readFile(NOVO)); local ta, tb = a:GetService("Workspace"):FindFirstChildOfClass("Terrain"), b:GetService("Workspace"):FindFirstChildOfClass("Terrain"); local na, nb = #a:GetService("Workspace"):GetDescendants(), #b:GetService("Workspace"):GetDescendants(); assert(ta.SmoothGrid == tb.SmoothGrid and ta.PhysicsGrid == tb.PhysicsGrid and na == nb, "o mapa mudou"); print("mapa etapa 02:", total, "roteiros; terreno igual ao da Etapa 01; objetos do mundo:", nb)
+for _, s in { "ReplicatedStorage", "ServerScriptService", "ServerStorage", "StarterPlayer", "StarterGui" } do print(s .. ":"); for _, o in b:GetService(s):GetChildren() do print("   " .. o.ClassName, o.Name, #o:GetDescendants()) end end; for _, o in b:GetService("StarterPlayer"):FindFirstChildOfClass("StarterPlayerScripts"):GetChildren() do print("   script", o.ClassName, o.Name) end

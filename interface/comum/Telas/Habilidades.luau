@@ -30,8 +30,7 @@ function T.criar(ctx)
 	function hab.arranja(L)
 		painel.Visible = not L.toque
 		if L.toque then      -- arco em volta do botao de pular
-			local esc = Estado.ajuste("tamanhoBotoes") / 100; local lado = math.floor(68 * esc); local px = if math.min(L.telaW, L.telaH) <= 500 then 70 else 120; local cx, cy = (px * 1.5 - 10 - px / 2) / L.e, (20 + px / 2) / L.e; if px == 120 then cx, cy = (170 - 60) / L.e, (210 - 60) / L.e end; local R = px / 2 / L.e + lado * .62 + 12; R = math.max(R, lado * 1.72)
-			for i, s in S do local a = math.rad(({ 184, 149, 114, 79 })[i]); s.o.Size = off(lado, lado); s.o.AnchorPoint = V2(.5, .5); s.o.Position = U2(1, -cx + math.cos(a) * R, 1, -cy - math.sin(a) * R); s.tc.Visible = false end
+			local p = (require(Raiz.Componentes.Polegar) :: any).de(L); for i, s in S do s.o.Size = off(p.lado, p.lado); s.o.AnchorPoint = V2(.5, .5); s.o.Position = off(p.hab[i][1], p.hab[i][2]); s.tc.Visible = false end
 		else
 			painel.AnchorPoint = V2(0, 1); painel.Position = U2(.5, 8, 1, -14); painel.Size = off(432, 124); for i, s in S do s.o.Size = off(98, 98); s.o.AnchorPoint = V2(0, 1); s.o.Position = U2(.5, 24 + (i - 1) * 100, 1, -30); s.tc.Visible = true; s.tl(ctx.dica("hab" .. i)) end
 		end

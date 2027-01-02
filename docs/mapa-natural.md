@@ -48,7 +48,7 @@ Importar cria arquivos privados (malhas e texturas) na conta Roblox de quem impo
 | Terreno muito claro, escuro ou com cor estranha | mude `COR_DO_TERRENO` no começo do script `Montar` e rode de novo |
 | Aviso "ligue o material GL_..." | no Material Manager, escolha esse material como padrão do tipo indicado |
 | Textura do terreno grande ou pequena demais | `STUDS_MACIO` e `STUDS_PEDRA`, no mesmo lugar |
-| Jogo lento | `VEGETACAO = 0.5` tira metade das plantas pequenas; em `GramadoVivo`, diminua `RAIO` |
+| Jogo lento | `VEGETACAO = 0.5` tira metade das plantas pequenas; em `GramadoVivo`, diminua `RAIO` (no mapa da Etapa 02, `PADRAO`, ou use Ajustes > Gráficos no jogo) |
 
 ## Conferido aqui
 - Montagem simulada com o modelo girado em 0, 90, 180 e 270 graus: 593 de 593 malhas no lugar, com textura e sem colisão. Rodar duas vezes não duplica nada.

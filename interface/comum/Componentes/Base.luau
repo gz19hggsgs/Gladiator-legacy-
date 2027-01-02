@@ -22,6 +22,7 @@ function B.cabe(o: any, max: number, min: number)
 	local function pede() if not pendente then pendente = true; task.defer(mede) end end
 	o:GetPropertyChangedSignal("Text"):Connect(pede); o:GetPropertyChangedSignal("AbsoluteSize"):Connect(pede); pede()
 end
+function B.letraGrande() return game:GetService("GuiService").PreferredTextSize.Value > 1 end      -- jogador pediu letra maior no menu do Roblox
 local LADO = { e = Enum.TextXAlignment.Left, c = Enum.TextXAlignment.Center, d = Enum.TextXAlignment.Right }; local ALTO = { t = Enum.TextYAlignment.Top, c = Enum.TextYAlignment.Center, b = Enum.TextYAlignment.Bottom }
 function B.texto(txt: string, tam: number, cor: any, p: any, lado: string?, alto: string?, classe: string?)
 	local o = B.novo(classe or "TextLabel", { Text = txt, FontFace = Tema.fonte, TextSize = tam, TextColor3 = cor, TextXAlignment = LADO[lado or "e"], TextYAlignment = ALTO[alto or "c"], TextTruncate = Enum.TextTruncate.AtEnd })

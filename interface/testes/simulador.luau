@@ -88,6 +88,7 @@ function METODO.GetDescendants(o) local r = {}; local function d(x) for _, f in 
 function METODO.FindFirstChild(o, n, fundo) for _, f in D[o].f do if D[f].p.Name == n then return f end end; if fundo then for _, f in D[o].f do local r = METODO.FindFirstChild(f, n, true); if r then return r end end end; return nil end
 function METODO.FindFirstChildOfClass(o, c) for _, f in D[o].f do if D[f].c == c then return f end end; return nil end
 function METODO.FindFirstChildWhichIsA(o, c) for _, f in D[o].f do if ehUm(D[f].c, c) then return f end end; return nil end
+function METODO.FindFirstAncestor(o, n) local p = D[o].pai; while p do if p.Name == n then return p end; p = D[p].pai end; return nil end
 function METODO.FindFirstAncestorOfClass(o, c) local p = D[o].pai; while p do if D[p].c == c then return p end; p = D[p].pai end; return nil end
 function METODO.WaitForChild(o, n, t) local r = METODO.FindFirstChild(o, n); local i = agora; while not r and agora - i < (t or 5) do task.wait(.1); r = METODO.FindFirstChild(o, n) end; if not r and not t then error(`WaitForChild nunca achou {n} em {D[o].p.Name}`, 2) end; return r end
 function METODO.IsDescendantOf(o, a) local p = D[o].pai; while p do if p == a then return true end; p = D[p].pai end; return false end
@@ -122,7 +123,7 @@ end
 
 -- ---------------------------------------------------------------- jogo
 function M.jogo(op)
-	op = op or {}; local game = cria("DataModel"); local serv = {}; M.game = game; table.clear(M.erros); table.clear(M.avisos); table.clear(fila); table.clear(TW); agora = 0
+	op = op or {}; local game = cria("DataModel"); local serv = {}; M.game = game; table.clear(M.erros); table.clear(M.avisos); M.pedidosMapa = {}; table.clear(fila); table.clear(TW); agora = 0
 	local function servico(n) if not serv[n] then assert(API[n], "servico desconhecido " .. n); local s = cria(n); D[s].p.Name = n; D[s].pai = game; table.insert(D[game].f, s); serv[n] = s end; return serv[n] end; M.servico = servico
 	METODO.GetService = function(_, n) return servico(n) end
 	local function novaInst(c, pai) if not API[c] then error("classe fora da lista: " .. tostring(c), 2) end; if API[c].ab == 1 then error("nao da para criar " .. c, 2) end; M.usados[c] = true; local o = cria(c); if pai then o.Parent = pai end; return o end
@@ -141,7 +142,7 @@ function M.jogo(op)
 	METODO.GetStringForKeyCode = function(_, k) return if #k.Name == 1 then k.Name else "" end; METODO.AddItem = function(_, o, t) task.delay(t, function() METODO.Destroy(o) end) end
 	METODO.PlayLocalSound = function(_, s) D[s].toques = (D[s].toques or 0) + 1 end; METODO.JSONEncode = function(_, v) return serde.encode("json", v) end; METODO.JSONDecode = function(_, v) return serde.decode("json", v) end
 	METODO.GetPlayers = function() local r = {}; for _, f in D[P].f do if D[f].c == "Player" then table.insert(r, f) end end; return r end; METODO.GetPlayerByUserId = function(_, u) for _, f in D[P].f do if D[f].p.UserId == u then return f end end; return nil end
-	METODO.GetNameFromUserIdAsync = function(_, u) return "Jogador" .. u end; METODO.GetUserInfosByUserIdsAsync = function(_, L) local r = {}; for _, u in L do table.insert(r, { Id = u, DisplayName = "Jogador" .. u, Username = "jogador" .. u, HasVerifiedBadge = false }) end; return r end
+	METODO.RequestStreamAroundAsync = function(_, p) table.insert(M.pedidosMapa, p) end; METODO.GetNameFromUserIdAsync = function(_, u) return "Jogador" .. u end; METODO.GetUserInfosByUserIdsAsync = function(_, L) local r = {}; for _, u in L do table.insert(r, { Id = u, DisplayName = "Jogador" .. u, Username = "jogador" .. u, HasVerifiedBadge = false }) end; return r end
 	METODO.InputHoldBegin = function(o) sinal(o, "PromptButtonHoldBegan"):_dispara(M.eu); if o.HoldDuration <= 0 then sinal(o, "Triggered"):_dispara(M.eu) else D[o].seg = task.delay(o.HoldDuration, function() D[o].seg = nil; sinal(o, "PromptButtonHoldEnded"):_dispara(M.eu); sinal(o, "Triggered"):_dispara(M.eu) end) end end
 	METODO.InputHoldEnd = function(o) if D[o].seg then task.cancel(D[o].seg); D[o].seg = nil; sinal(o, "PromptButtonHoldEnded"):_dispara(M.eu) end end
 	METODO.PivotTo = function(o, cf) D[o].piv = cf end; METODO.GetPivot = function(o) return D[o].piv or (D[o].p.CFrame or rbx.CFrame.new()) end; METODO.GetExtentsSize = function() return rbx.Vector3.new(4, 5.4, 1.4) end; METODO.GetBoundingBox = function(o) return D[o].piv or rbx.CFrame.new(), rbx.Vector3.new(4, 5.4, 1.4) end

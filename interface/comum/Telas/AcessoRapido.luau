@@ -10,10 +10,9 @@ function T.criar(ctx)
 		if (a.fim[i] or 0) > ctx.tempo() then return end; local ok, msg, fim = ctx.pedir("atalho", i); if ok then if fim then for k = 1, 4 do local q = Estado.item(Estado.dados.atalhos[k]); if q and q.tipo == "consumivel" then a.fim[k] = fim; a.dura[k] = d.recarga end end; Tema.toca("pronto") else Tema.toca("equipar") end elseif msg then ctx.avisa(d.nome, msg, "erro") end
 	end
 	function a.arranja(L)
-		painel.Visible = not L.toque; local lado = if L.toque then math.floor(60 * Estado.ajuste("tamanhoBotoes") / 100) else 92; local onde = Estado.ajuste("ladoAtalhos")
+		painel.Visible = not L.toque; local lado = 92
 		if L.toque then
-			local d = L.retrato or onde ~= "Centro"; if L.retrato and onde == "Centro" then onde = "Direita" end
-			for i, s in S do s.tc.Visible = false; s.c.raiz.Size = off(lado, lado); if d then local y = if L.retrato then L.mini + 112 else L.mini + 40; local cols = if L.retrato then 1 else 2; if onde == "Direita" and not L.retrato then s.c.raiz.AnchorPoint = V2(1, 1); s.c.raiz.Position = U2(1, -(280 * Estado.ajuste("tamanhoBotoes") / 100 + 10 + ((i - 1) % 2) * (lado + 4)), 1, -((i - 1) // 2) * (lado + 4) - 4) elseif onde == "Direita" then s.c.raiz.AnchorPoint = V2(1, 0); s.c.raiz.Position = U2(1, -4 - ((i - 1) % cols) * (lado + 4), 0, y + ((i - 1) // cols) * (lado + 4)) else s.c.raiz.AnchorPoint = V2(0, 0); s.c.raiz.Position = off(6 + ((i - 1) % cols) * (lado + 4), 158 + ((i - 1) // cols) * (lado + 4)) end else s.c.raiz.AnchorPoint = V2(.5, 1); s.c.raiz.Position = U2(.5, (i - 2.5) * (lado + 5), 1, -2) end end
+			local p = (require(Raiz.Componentes.Polegar) :: any).de(L); for i, s in S do s.tc.Visible = false; s.c.raiz.Size = off(p.la, p.la); s.c.raiz.AnchorPoint = V2(0, 0); s.c.raiz.Position = off(p.ata[i][1], p.ata[i][2]) end
 		else painel.AnchorPoint = V2(1, 1); painel.Position = U2(.5, -8, 1, -14); painel.Size = off(414, 124); for i, s in S do s.c.raiz.Size = off(lado, lado); s.c.raiz.AnchorPoint = V2(1, 1); s.c.raiz.Position = U2(.5, -24 - (4 - i) * 96, 1, -32); s.tc.Visible = true; s.tl(ctx.dica("ata" .. i)) end end
 	end
 	function a.quadro() local agora = ctx.tempo(); for i, s in S do local f = math.max(0, (a.fim[i] or 0) - agora); s.relogio(if f > 0 and s.c.def then f / math.max(.1, a.dura[i] or 1) else 0); local t = if s.c.def then Hab.segundos(f) else ""; if s.seg.Text ~= t then s.seg.Text = t end end end

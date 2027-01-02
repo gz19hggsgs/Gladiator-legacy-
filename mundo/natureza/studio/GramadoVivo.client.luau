@@ -2,11 +2,13 @@
 -- Planta tapetes de gramado em volta da camera, so no aparelho de cada jogador. Mesmo lugar = mesmo tapete, entao o campo nao muda ao voltar.
 local RS, Run, UIS = game:GetService("ReplicatedStorage"), game:GetService("RunService"), game:GetService("UserInputService")
 local LEVE = UIS.TouchEnabled and not UIS.KeyboardEnabled
-local CELULA, RAIO, POR_QUADRO = 8, if LEVE then 52 else 96, if LEVE then 8 else 20      -- celular: menos alcance e menos trabalho por quadro
+local CELULA, PADRAO, POR_QUADRO = 8, if LEVE then 52 else 96, if LEVE then 8 else 20      -- celular: menos alcance e menos trabalho por quadro
+local eu = game:GetService("Players").LocalPlayer; local RAIO = eu:GetAttribute("RaioGramado") or PADRAO      -- a tela de Ajustes muda o alcance (docs/interface.md)
 local moldes = RS:WaitForChild("Gramados", 20); if not moldes or #moldes:GetChildren() == 0 then return end
 local terreno, pasta = workspace.Terrain, Instance.new("Folder"); pasta.Name = "GramadoLocal"; pasta.Parent = workspace
 local raio = RaycastParams.new(); raio.FilterType = Enum.RaycastFilterType.Include; raio.FilterDescendantsInstances = { terreno }; raio.IgnoreWater = false
 local vivos, reserva, fila, centro = {}, {}, {}, nil
+eu:GetAttributeChangedSignal("RaioGramado"):Connect(function() RAIO = eu:GetAttribute("RaioGramado") or PADRAO; centro = nil end)
 local M = Enum.Material
 local function escolhe(mat, x, y, z, r)
 	local u = r:NextNumber()
