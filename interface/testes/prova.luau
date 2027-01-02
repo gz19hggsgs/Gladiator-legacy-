@@ -1,0 +1,2 @@
+local P = require("./palco"); local proc = require("@lune/process"); local ap, tela = proc.args[1] or "pc", proc.args[2] or "HUD"
+local I = P.monta({ aparelho = ap }); if tela == "Inicio" then P.foto(ap .. "-inicio", "mirante") else I.menu.fecha(); P.S.passa(.5); if tela ~= "HUD" then I.abre(tela); P.S.passa(.8) end; P.foto(ap .. "-" .. tela, "campo-norte") end; for g in P.L.fora do print("fora da letra:", g) end; for a in P.S.avisos do print(a) end; for _, d in P.S.ditos do print("warn", d) end; print("ok")

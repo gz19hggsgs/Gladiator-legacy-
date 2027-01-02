@@ -1,0 +1,34 @@
+--!nonstrict
+-- Tudo que o cliente pode pedir. Cada pedido e conferido aqui; numero de pedidos por segundo e limitado.
+local RS, Players = game:GetService("ReplicatedStorage"), game:GetService("Players"); local Raiz = RS:WaitForChild("GladiatorInterface"); local Catalogo = require(Raiz.Catalogo); local Perfil, Corrida, Arena = require(script.Parent.Perfil), require(script.Parent.Corrida), require(script.Parent.Arena)
+local Pd = {}; local A = {}; local function espaco(i) return type(i) == "number" and i % 1 == 0 and i >= 1 and i <= 4 end; local function agora() return workspace:GetServerTimeNow() end
+local function item(d, uid) if type(uid) ~= "string" then return nil end; local v = d.itens[uid]; if not v then return nil end; return Catalogo.item[v.id], v end; local NAO = "Você não tem este item."
+local function humano(p) local c = p.Character; local h = c and c:FindFirstChildOfClass("Humanoid"); return if h and h.Health > 0 then h else nil end
+function A.favoritar(p, d, uid) local t, v = item(d, uid); if not t then return false, NAO end; v.favorito = not v.favorito; Perfil.envia(p, "itens"); return true end
+function A.bloquear(p, d, uid) local t, v = item(d, uid); if not t then return false, NAO end; v.bloqueado = not v.bloqueado; Perfil.envia(p, "itens"); return true end
+function A.equipar(p, d, uid, onde)
+	local t = item(d, uid); if not t then return false, NAO end; local e; if onde ~= nil then e = type(onde) == "string" and Catalogo.espaco[onde]; if not e then return false, "Espaço desconhecido." end; if e.aceita ~= t.tipo then return false, `{t.nome} não entra em {e.nome}.` end else for _, q in Catalogo.espacos do if q.aceita == t.tipo and not d.equipado[q.id] then e = q; break end end; if not e then for _, q in Catalogo.espacos do if q.aceita == t.tipo then e = q; break end end end; if not e then return false, "Este item não é de equipar." end end
+	for k, u in d.equipado do if u == uid then d.equipado[k] = nil end end; d.equipado[e.id] = uid; Perfil.envia(p, "equipado"); return true
+end
+function A.tirar(p, d, e) if type(e) ~= "string" or not Catalogo.espaco[e] then return false, "Espaço desconhecido." end; if not d.equipado[e] then return false, "Este espaço já está livre." end; d.equipado[e] = nil; Perfil.envia(p, "equipado"); return true end
+function A.colocarAtalho(p, d, i, uid) if not espaco(i) then return false, "Espaço desconhecido." end; if uid ~= "" then local t = item(d, uid); if not t then return false, NAO end; if t.tipo ~= "consumivel" and t.tipo ~= "arma" and t.tipo ~= "escudo" then return false, "Só armas, escudos e consumíveis entram no acesso rápido." end; for k = 1, 4 do if d.atalhos[k] == uid then d.atalhos[k] = d.atalhos[i] end end end; d.atalhos[i] = uid; Perfil.suja(p); Perfil.envia(p, "atalhos"); return true end
+function A.colocarHabilidade(p, d, i, uid) if not espaco(i) then return false, "Espaço desconhecido." end; local id = ""; if uid ~= "" then local t = item(d, uid); if not t then return false, NAO end; if t.tipo ~= "poder" then return false, "Só poderes entram na barra de habilidades." end; id = t.id end; local E = Perfil.de[p].espera; for k = 1, 4 do if (E["hab" .. k] or 0) > agora() and (k == i or d.habilidades[k] == id) then return false, "Espere a recarga terminar para trocar." end end; if id ~= "" then for k = 1, 4 do if d.habilidades[k] == id then d.habilidades[k] = d.habilidades[i] end end end; d.habilidades[i] = id; Perfil.suja(p); Perfil.envia(p, "habilidades"); return true end
+function A.usar(p, d, uid)
+	local t, v = item(d, uid); if not t then return false, NAO end; if t.tipo ~= "consumivel" then return false, "Este item não é de usar." end; if v.bloqueado then return false, "Item bloqueado. Desbloqueie para usar." end; local h = humano(p); if not h then return false, "Espere voltar para a arena." end; local E = Perfil.de[p].espera; if (E.pocao or 0) > agora() then return false, "Ainda está na recarga." end
+	if t.usa.vida and h.Health >= h.MaxHealth then return false, "Sua vida já está cheia." end; if t.usa.estamina and Corrida.de[p].v >= Corrida.MAX - .5 then return false, "Sua estamina já está cheia." end; if t.usa.vida then h.Health = math.min(h.MaxHealth, h.Health + t.usa.vida) end; if t.usa.estamina then Corrida.ganha(p, t.usa.estamina) end
+	v.n -= 1; E.pocao = agora() + t.recarga; if v.n <= 0 then d.itens[uid] = nil; for k = 1, 4 do if d.atalhos[k] == uid then d.atalhos[k] = "" end end; Perfil.envia(p, "itens", "atalhos") else Perfil.envia(p, "itens") end; return true, nil, E.pocao
+end
+function A.atalho(p, d, i) if not espaco(i) then return false, "Espaço desconhecido." end; local uid = d.atalhos[i]; local t = item(d, uid); if not t then return false, "Espaço vazio." end; if t.tipo == "consumivel" then return A.usar(p, d, uid) end; for e, u in d.equipado do if u == uid then return A.tirar(p, d, e) end end; return A.equipar(p, d, uid) end
+function A.habilidade(p, d, i) if not espaco(i) then return false, "Espaço desconhecido." end; local t = Catalogo.item[d.habilidades[i]]; if not t then return false, "Espaço vazio." end; if not humano(p) then return false, "Espere voltar para a arena." end; local E = Perfil.de[p].espera; if (E["hab" .. i] or 0) > agora() then return false, "Ainda está na recarga." end; if not Corrida.gasta(p, t.custo) then return false, "Falta estamina." end; E["hab" .. i] = agora() + t.recarga; return true, nil, E["hab" .. i] end
+function A.invocarPet(p, d, id) if type(id) ~= "string" or not d.pets[id] then return false, "Você ainda não encontrou este pet." end; d.petAtivo = id; Perfil.envia(p, "petAtivo"); return true end
+function A.guardarPet(p, d) if d.petAtivo == "" then return false, "Nenhum pet está ativo." end; d.petAtivo = ""; Perfil.envia(p, "petAtivo"); return true end
+function A.favoritarPet(p, d, id) if type(id) ~= "string" or not d.pets[id] then return false, "Você ainda não encontrou este pet." end; d.pets[id].favorito = not d.pets[id].favorito; Perfil.envia(p, "pets"); return true end
+function A.ajustes(p, d, a, t) d.ajustes = Perfil.limpaAjustes(a); d.teclas = Perfil.limpaTeclas(t); Perfil.suja(p); return true end
+function A.ranking(p, _, k) return Arena.ranking(p, k) end
+local LIMITE, VOLTA = 20, 10; local balde = {}      -- 20 pedidos de folga, 10 por segundo
+function Pd.sai(p) balde[p] = nil end
+function Pd.atende(p, acao, ...)
+	local b = balde[p]; local t = os.clock(); if not b then b = { n = LIMITE, t = t }; balde[p] = b end; b.n = math.min(LIMITE, b.n + (t - b.t) * VOLTA); b.t = t; if b.n < 1 then return false, "Devagar, gladiador. Tente de novo." end; b.n -= 1
+	local f = type(acao) == "string" and A[acao]; local d = Perfil.de[p]; if not f then return false, "Pedido desconhecido." end; if not d then return false, "Seus dados ainda estão chegando." end; return f(p, d.dados, ...)
+end
+return Pd
