@@ -7,7 +7,7 @@ local chao = CF.new(0, P.ALTO, 0); local ruins, provas, piorC, piorP = 0, 0, 0, 
 for _, id in ids do
 	local A = serde.decode("json", fs.readFile(proc.args[1] .. "/" .. id .. ".json")); local item = P.item(id)
 	for _, direto in { true, false } do
-		local c = P.boneco(1); local m = E.usar(c, id); local t = T.novo(c, { direto = direto, origem = chao }); if item.clipe.guarda then t:arma(item, m) else t:veste(item, m) end; t.estado.sacada = true; t.peso = 1; local piores = {}
+		local c = P.boneco(1); local m = E.usar(c, id); local t = T.novo(c, { direto = direto, origem = chao }); if item.clipe.guarda then t:arma(item, m) else t:veste(item, m) end; t.estado.sacada = true; t.peso = 1; t.porta = 1; local piores = {}
 		for n, a in A do
 			if not direto and n % 4 ~= 1 then continue end
 			t.acao = {}; t.postura = {}; t.base = {}; t.mov = 0; local v = t:toca(a.n, { entra = 0 }); v.t = a.t; v.w = 1; local cp = v.clipe; v.ritmo = 0; if v.t >= cp.d then v.t = cp.d - 1e-4 end; t:passo(0); if not direto then P.assenta(c) end; provas += 1

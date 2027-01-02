@@ -54,6 +54,8 @@ def pronto(r):
             if n == 0: break
         if melhor[0] > 0: i = melhor[1]; c.op = dict(op0, **(TENTA[i] if i is not None else {})); c.ch = {k: list(x) for k, x in ch0.items()}; c.ev = list(ev0); faz(c)
         if melhor[1] != v: guarda[c.nome] = melhor[1]; mudou = True
+    for c in r:
+        if c.a.un: c.amacia()
     if mudou: json.dump({k: v for k, v in guarda.items() if v is not None}, open(arq, "w"))
     return r
 if __name__ == "__main__":

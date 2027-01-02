@@ -57,7 +57,8 @@ def exporta(x):
         t = [x for x in t if x]; ev = "{" + ",".join(f'{{"{n}",{num(x)}}}' for n, x in sorted(c.ev, key=lambda e: e[1])) + "}"; su = ",".join(f'{{"{p}",{num(max(0, x))},{num(min(99, y))}}}' for p, x, y in c.sumiu if y > 0)
         corpo.append(f'{{n="{c.nome}",d={num(c.dur)}' + (",c=true" if c.ciclo else "") + (f",a={num(c.avanca)}" if hasattr(c, "avanca") else "") + (f',m="{c.magia}"' if isinstance(getattr(c, "magia", None), str) else "") + f",e={ev}" + (f",s={{{su}}}" if su else "") + f",b={len(dados)}}}"); dados += struct.pack("<B", len(t)) + b"".join(t)
         if provas:
-            for i in sorted({0, c.N // 3, c.N // 2, int(c.N * .8), c.N - 1}):
+            rapido = sum(np.linalg.norm(np.diff(c.CF[n][1], axis=0), axis=(1, 2)) for n in ("RightHand", "LeftHand")); pior = np.argsort(-rapido)[:3]      # os quadros mais rapidos sao onde a conversao mais erra
+            for i in sorted({0, c.N // 3, c.N // 2, int(c.N * .8), c.N - 1} | {int(x) for x in pior} | {min(c.N - 1, int(x) + 1) for x in pior}):
                 M = PV.mundo(c, i); amostras.append(dict(n=c.nome, t=round(float(ts[i]), 5), corpo=[np.round(np.concatenate([c.CF[n][0][i], c.CF[n][1][i].ravel()]), 4).tolist() for n in NJ], pecas={n: np.round(np.concatenate([p, R.ravel()]), 4).tolist() for n, (p, R) in M.items()}, some=[n for n, x, y in c.sumiu if x <= ts[i] < y]))
     mao = []
     for m in a.un:
@@ -67,14 +68,17 @@ def exporta(x):
     uma = a.uso == "segurar" and list(a.un) == ["D"] and a.cat in (1, 7, 12) and not any(c.w2["E"].max() > .3 for c in r)      # da para usar escudo na outra mao
     fio = ""
     if a.cat in (13, 14): u = next(iter(a.un.values())); w = lambda x: lista(u.p + u.R @ x); p, q, n0 = PV.corda3(a, 0.); _, _, n1 = PV.corda3(a, 1.); fio = f',fio={{peca="{id}Corda",a={w(p)},b={w(q)},m0={w(n0)},m1={w(n1)},pv={lista(PECAS[u.peca]["pv"])},arco={"true" if a.cat == 13 else "false"}}}'
+    for c in r:
+        f = falhas(c) if a.un else []
+        if f: print("  LIMITE", id, c.nome, [(x[0], round(float(x[1]), 2), x[3], x[4]) for x in f], flush=True)
     comb = sum(c.nome.startswith("leve") for c in r); b64 = base64.b64encode(dados).decode()
     open(f"{DEST}/{id}.luau", "w").write(f'--!nocheck\n-- Gerado por animacoes/fonte/exporta.py. Nao edite a mao.\nreturn {{ id = "{id}", cat = {a.cat}, uso = "{a.uso}"{", uma = true" if uma else ""}, peso = {num(F["peso"])}, combo = {comb}, mao = {{{",".join(mao)}}}{fio}, pecas = {{{",".join(chr(34) + n + chr(34) for n in pecas)}}},\nclipes = {{\n\t' + ",\n\t".join(corpo) + f'\n}},\nb = "{b64}" }}\n')
     if provas: json.dump(amostras, open(f"{provas}/{id}.json", "w"))
-    return id, a.cat, a.uso, F["peso"], comb, [(c.nome, c.dur, c.ciclo) for c in r], len(b64)
+    return id, a.cat, a.uso + ("+" if uma else ""), F["peso"], comb, [(c.nome, c.dur, c.ciclo) for c in r], len(b64)
 if __name__ == "__main__":
     ids = list(FICHAS) if sys.argv[1] == "todas" else sys.argv[1].split(); pr = sys.argv[2] if len(sys.argv) > 2 else None; os.makedirs(DEST, exist_ok=True); pr and os.makedirs(pr, exist_ok=True)
     with mp.Pool(4) as p: R = p.map(exporta, [(i, pr) for i in ids], chunksize=1)
     if sys.argv[1] == "todas":
-        L = [f'\t{i} = {{ cat = {cat}, uso = "{uso}", peso = {num(peso)}, combo = {comb}, clipes = {{ ' + ", ".join(f'{{ "{n}", {num(d)}{", true" if c else ""} }}' for n, d, c in cl) + " } }," for i, cat, uso, peso, comb, cl, _ in R]
-        open(os.path.join(RAIZ, "animacoes/studio/Indice.luau"), "w").write("--!nocheck\n-- Gerado por animacoes/fonte/exporta.py: quais animacoes cada equipamento tem { nome, segundos, repete }.\nreturn {\n" + "\n".join(L) + "\n}\n")
+        L = [f'\t{i} = {{ cat = {cat}, uso = "{uso.strip("+")}"{", uma = true" if "+" in uso else ""}, peso = {num(peso)}, combo = {comb}, clipes = {{ ' + ", ".join(f'{{ "{n}", {num(d)}{", true" if c else ""} }}' for n, d, c in cl) + " } }," for i, cat, uso, peso, comb, cl, _ in R]
+        open(os.path.join(RAIZ, "animacoes/studio/Indice.luau"), "w").write("--!nocheck\n-- Gerado por animacoes/fonte/exporta.py: quais animacoes cada equipamento tem { nome, segundos, repete }. uma = aceita escudo na outra mao.\nreturn {\n" + "\n".join(L) + "\n}\n")
     s = [x[-1] for x in R]; print(len(R), "itens", sum(len(x[5]) for x in R), "clipes", f"total {sum(s) / 1e6:.2f} MB, maior {max(s) / 1e3:.0f} KB ({R[int(np.argmax(s))][0]})")

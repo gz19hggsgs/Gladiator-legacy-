@@ -34,7 +34,7 @@ end
 -- jogo de mentira com o instalador dos equipamentos
 local serv = {}; local function pasta(n) local f = I.new("Folder"); f.Name = n; return f end; P.ws, P.ss, P.rs, P.sp = pasta("Workspace"), pasta("ServerStorage"), pasta("ReplicatedStorage"), pasta("StarterPlayer"); I.new("StarterPlayerScripts").Parent = P.sp
 local CS = {}; function CS:AddTag(o, t) o:AddTag(t) end; function CS:HasTag(o, t) return o:HasTag(t) end; serv.ServerStorage, serv.ReplicatedStorage, serv.StarterPlayer, serv.CollectionService = P.ss, P.rs, P.sp, CS
-P.amb = { game = { GetService = function(_, n) return assert(serv[n], n) end }, print = function() end, warn = function() end, workspace = P.ws, typeof = typeof }; for _, k in { "Instance", "Vector3", "Vector2", "CFrame", "Color3", "Enum", "NumberRange", "NumberSequence", "NumberSequenceKeypoint", "ColorSequence", "ColorSequenceKeypoint", "UDim2" } do P.amb[k] = rbx[k] end; P.serv = serv
+P.amb = { game = { GetService = function(_, n) return assert(serv[n], n) end }, print = function() end, warn = function() end, workspace = P.ws, typeof = typeof }; for _, k in { "Instance", "Vector3", "Vector2", "CFrame", "Color3", "Enum", "NumberRange", "NumberSequence", "NumberSequenceKeypoint", "ColorSequence", "ColorSequenceKeypoint", "UDim2" } do P.amb[k] = rbx[k] end; P.amb.Random = { new = function(s) local r = s or 1; return { NextNumber = function() r = (r * 16807 + 11) % 2147483647; return r / 2147483647 end } end }; P.amb.RaycastParams = { new = function() return {} end }; P.serv = serv
 local cache = {}; function P.modulo(arq, filhos, extras)      -- carrega um .luau do projeto; filhos = o que "script" enxerga
 	if cache[arq] and not extras then return cache[arq] end; local amb = table.clone(P.amb); for k, v in extras or {} do amb[k] = v end; amb.script = filhos; amb.require = function(x) if type(x) == "table" and x.__arq then return P.modulo(x.__arq, x.__filhos) end; return x end; local r = luau.load(P.troca(fs.readFile(arq)), { debugName = arq:match("[^/]+$"), environment = amb, injectGlobals = true, codegenEnabled = true })(); if not extras then cache[arq] = r end; return r
 end
@@ -52,5 +52,6 @@ end
 function P.encaixe() return P.modulo(EQ .. "Encaixe.luau", {}) end
 function P.leitor() return P.modulo(AN .. "Leitor.luau", {}) end
 function P.tocador() return P.modulo(AN .. "Tocador.luau", { Parent = { Leitor = { __arq = AN .. "Leitor.luau", __filhos = {} } } }) end
+function P.efeitos() return P.modulo(AN .. "EfeitosGolpe.luau", {}) end
 function P.item(id) return P.leitor().abrir(P.modulo(AN .. "Dados/" .. id .. ".luau", {})) end
 return P

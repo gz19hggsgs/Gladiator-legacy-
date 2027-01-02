@@ -189,6 +189,18 @@ class Clipe:
                 if v.max() > r["atravessa"]: i = v.max(1).argmax(); r.update(atravessa=float(v.max()), quem=f"{u.peca}x{n}", t=float(s.ts[i]))
             r["chao"] = max(r["chao"], float(-(X[ok][..., 1]).min()) if ok.any() else 0.)
         return r
+    def amacia(s, lim=.5):
+        """Tira trancos dos bracos: onde a mao muda de velocidade de um quadro para o outro, alisa as tres juntas em volta."""
+        for m, L in (("D", "Right"), ("E", "Left")):
+            ns = [L + x for x in ("UpperArm", "LowerArm", "Hand")]
+            for sig in (1.3, 2., 2.8):
+                p = s.CF[ns[2]][0]; a = np.linalg.norm(np.diff(p, 2, axis=0), axis=1); pior = np.where(a > lim)[0] + 1
+                if not len(pior) or s.ciclo: break
+                n = np.arange(len(p)); d = np.abs(n[:, None] - pior[None]).min(1); w = 1 - macio((d - 1.5) / (3.2 * sig)); J = [T(s.CF[PAI[x]][1]) @ s.CF[x][1] for x in ns]; hp, hr = s.CF[ns[2]]; W = np.exp(-.5 * ((n[:, None] - n[None]) / np.maximum(sig * w, 1e-3)[:, None]) ** 2); W /= W.sum(1, keepdims=True)
+                for x, M in zip(ns, J):
+                    M = np.einsum("ij,jkl->ikl", W, M); u, _, v = np.linalg.svd(M); M = np.where((w > 0)[:, None, None], u @ v, J[ns.index(x)]); P0, R0 = s.CF[PAI[x]]; R = R0 @ M; s.CF[x] = (P0 + vz(R0, C0[x]) - vz(R, C1[x]), R)
+                np_, nr = s.CF[ns[2]]; g = s.posse[m][:, None] if m in s.a.un else None
+                if g is not None: q, A = s.arma[m]; D = nr @ T(hr); nq = np_ + vz(D, q - hp); nA = D @ A; f = g > .5; s.arma[m] = (np.where(f, nq, q), np.where(f[..., None], nA, A))
     def relativo(s):
         """Giros das juntas (Transform do Motor6D) e a subida do quadril."""
         J = {}

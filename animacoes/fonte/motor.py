@@ -86,7 +86,9 @@ def braco(S, W, Rp, lado, sobe):
     k = norma(P); z = np.broadcast_to(np.array([0., 0, 1]), k.shape); e = norma(z - (z * k).sum(-1, keepdims=True) * k); A = np.stack([k, e, np.cross(k, e)], -1); B = np.stack([u, p, np.cross(u, p)], -1); Ru = B @ T(A); return Ru, Ru @ rx(np.degrees(b))
 def torce(Rl, Rh, parte=.55):
     """Reparte a torcao da mao com o antebraco, como no corpo de verdade. Devolve o antebraco torcido e o angulo que sobra no punho."""
-    q = quat(T(Rl) @ Rh); q = np.where(q[..., :1] < 0, -q, q); a = 2 * np.arctan2(q[..., 2], q[..., 0]); a = (a + np.pi) % (2 * np.pi) - np.pi; R2 = Rl @ ry(np.degrees(a * parte)); r = vr(T(R2) @ Rh); return R2, np.degrees(np.linalg.norm(r, axis=-1))
+    q = quat(T(Rl) @ Rh); q = np.where(q[..., :1] < 0, -q, q); a = 2 * np.arctan2(q[..., 2], q[..., 0]); a = (a + np.pi) % (2 * np.pi) - np.pi
+    if a.ndim == 1 and len(a) > 2: a = np.unwrap(a); a -= 2 * np.pi * np.round(a.mean() / (2 * np.pi))      # sem dar a volta inteira de um quadro para o outro
+    R2 = Rl @ ry(np.degrees(a * parte)); r = vr(T(R2) @ Rh); return R2, np.degrees(np.linalg.norm(r, axis=-1))
 def caixa(P, M, c, t, folga=0.):
     """Quanto cada ponto entrou na caixa (N,K,3): vetor que tira ele dali."""
     l = (P - c[:, None]) @ M; h = t / 2 + folga; v = np.zeros_like(l); n, k = np.nonzero((np.abs(l) < h).all(-1))

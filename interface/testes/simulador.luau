@@ -6,7 +6,7 @@ local API = serde.decode("json", fs.readFile("api.json")); local DB = rbx.getRef
 local M = { usados = {}, erros = {}, avisos = {} }; local typeofR = typeof; local function typeof(v) if type(v) == "table" then local m = getmetatable(v); return m and m.__type or "table" end; return typeofR(v) end
 local function membro(classe, nome) local c = API[classe]; while c do local m = c.m[nome]; if m then return m end; c = API[c.s] end; return nil end
 local function ehUm(classe, alvo) local c = classe; while c and API[c] do if c == alvo then return true end; c = API[c].s end; return false end
-M.membro = membro
+M.membro = membro; M.API = API
 local PADRAO = {}
 local function padrao(classe, nome)
 	local k = classe .. "." .. nome; if PADRAO[k] ~= nil then return PADRAO[k] end
@@ -163,14 +163,14 @@ function M.jogo(op)
 	-- texto
 	local env = { game = game, workspace = W, Instance = { new = novaInst }, Enum = Enum, task = task, TweenInfo = TweenInfo, typeof = typeof, tick = function() return agora end, time = function() return agora end, os = setmetatable({ clock = function() return agora end, time = os.time, date = os.date }, { __index = os }), warn = function(...) local t = {}; for _, v in { ... } do table.insert(t, tostring(v)) end; table.insert(M.ditos, table.concat(t, " ")) end, shared = {} }; M.ditos = {}
 	for _, n in { "UDim2", "UDim", "Vector2", "Vector3", "CFrame", "Color3", "ColorSequence", "ColorSequenceKeypoint", "NumberSequence", "NumberSequenceKeypoint", "NumberRange", "Rect", "Font", "Region3", "BrickColor", "PhysicalProperties" } do env[n] = rbx[n] end
-	env.RaycastParams = { new = function() return {} end }; env.Random = Random or { new = function() return { NextNumber = function(_, a, b) return (a or 0) + math.random() * ((b or 1) - (a or 0)) end, NextInteger = function(_, a, b) return math.random(a, b) end } end }
+	env.RaycastParams = { new = function() return setmetatable({}, { __type = "RaycastParams" }) end }; env.Random = { new = function() return { NextNumber = function(_, a, b) return (a or 0) + math.random() * ((b or 1) - (a or 0)) end, NextInteger = function(_, a, b) return math.random(a, b) end } end }
 	local feito = {}; function env.require(m) assert(typeof(m) == "Instance" and D[m].c == "ModuleScript", "require precisa de ModuleScript, veio " .. tostring(m)); if feito[m] then assert(feito[m] ~= "x", "require em circulo: " .. m.Name); return feito[m][1] end; feito[m] = "x"; local v = M.roda(m); feito[m] = { v }; return v end
 	function M.roda(s) local e = table.clone(env); e.script = s; return luau.load(luau.compile(D[s].p.Source, { debugLevel = 2 }), { debugName = METODO.GetFullName(s), environment = e })() end
 	M.env, M.feito = env, feito
 	function M.jogador(nome, id) local p = cria("Player"); D[p].p.Name = nome; D[p].p.DisplayName = nome; D[p].p.UserId = id; local g = cria("PlayerGui"); D[g].p.Name = "PlayerGui"; g.Parent = p; local s = cria("PlayerScripts"); D[s].p.Name = "PlayerScripts"; s.Parent = p; return p end
 	function M.nasce(p) local c = cria("Model"); D[c].p.Name = p.Name; for _, n in { "HumanoidRootPart", "Head", "UpperTorso", "LowerTorso" } do local q = cria("Part"); D[q].p.Name = n; q.Parent = c end; local h = cria("Humanoid"); D[h].p.Health = 100; D[h].p.MaxHealth = 100; D[h].p.WalkSpeed = 16; h.Parent = c; local a = cria("Animator"); a.Parent = h; c.PrimaryPart = c.HumanoidRootPart; c.Parent = W; D[p].p.Character = c; sinal(p, "CharacterAdded"):_dispara(c); return c end
 	LIDO.Position = function(o, d) if ehUm(d.c, "BasePart") then return (d.p.CFrame or rbx.CFrame.new()).Position end; if ehUm(d.c, "InputObject") then return d.p.Position end; return if d.p.Position ~= nil then d.p.Position else padrao(d.c, "Position") end
-	function M.passa(t, quadro) quadro = quadro or 1 / 30; local fim = agora + t; while agora < fim - 1e-6 do local dt = math.min(quadro, fim - agora); agora += dt; table.sort(fila, function(a, b) return a.t < b.t or (a.t == b.t and a.o < b.o) end); local n = 0; while fila[1] and fila[1].t <= agora do n += 1; if n > 20000 then error("tarefa sem fim") end; local f = table.remove(fila, 1); retoma(f.co, table.unpack(f.a, 1, f.a.n)) end; anda(); for _, f in M.passos do f(dt) end; for _, e in { "RenderStepped", "Heartbeat" } do local s = D[RUN].s[e]; if s then s:_dispara(dt) end end; if M.medidas then M.medidas() end end end
+	function M.passa(t, quadro) quadro = quadro or 1 / 30; local fim = agora + t; while agora < fim - 1e-6 do local dt = math.min(quadro, fim - agora); agora += dt; table.sort(fila, function(a, b) return a.t < b.t or (a.t == b.t and a.o < b.o) end); local n = 0; while fila[1] and fila[1].t <= agora do n += 1; if n > 20000 then error("tarefa sem fim") end; local f = table.remove(fila, 1); retoma(f.co, table.unpack(f.a, 1, f.a.n)) end; anda(); for _, f in M.passos do f(dt) end; for _, e in { "RenderStepped", "PreSimulation", "Heartbeat" } do local s = D[RUN].s[e]; if s then s:_dispara(dt) end; if e == "PreSimulation" and M.fisica then M.fisica(dt) end end; if M.medidas then M.medidas() end end end
 	function M.agora() return agora end
 	return game
 end
