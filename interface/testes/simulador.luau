@@ -79,7 +79,7 @@ I.__newindex = function(o, k, v)
 		d.pai = v; if v then table.insert(D[v].f, o); local s = D[v].s.ChildAdded; if s then s:_dispara(o) end; local p = v; while p do local q = D[p].s.DescendantAdded; if q then q:_dispara(o) end; p = D[p].pai end end; muda(o, k); return
 	end
 	confere(d.c, k, m, v); if k == "Text" and ehUm(d.c, "GuiObject") and not utf8.len(v) then error("texto com acento quebrado: " .. v, 2) end
-	if d.p[k] == v then return end; d.p[k] = v; muda(o, k)
+	if d.c == "Humanoid" and k == "Health" then v = math.clamp(v, 0, d.p.MaxHealth or 100) end; if d.p[k] == v then return end; d.p[k] = v; muda(o, k); if d.c == "Humanoid" and k == "Health" then sinal(o, "HealthChanged"):_dispara(v); if v <= 0 then sinal(o, "Died"):_dispara() end end
 end
 I.__type = "Instance"; I.__tostring = function(o) return D[o].p.Name end; I.__eq = function(a, b) return rawequal(a, b) end
 function METODO.IsA(o, c) return ehUm(D[o].c, c) end

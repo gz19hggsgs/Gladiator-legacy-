@@ -14,7 +14,7 @@ local veu = Base.novo("TextButton", { Name = "Veu", Text = "", BackgroundColor3 
 local perigo = Base.caixa({ Name = "Perigo", Size = Base.tudo, Visible = false, Parent = efeitos }); for i, q in { { UDim2.fromScale(1, .22), UDim2.new(), 90 }, { UDim2.fromScale(1, .22), UDim2.fromScale(0, .78), 270 }, { UDim2.fromScale(.12, 1), UDim2.new(), 0 }, { UDim2.fromScale(.12, 1), UDim2.fromScale(.88, 0), 180 } } do Base.novo("Frame", { Name = "Beira" .. i, Size = q[1], Position = q[2], BackgroundColor3 = Color3.fromHex("#8f1620"), Parent = perigo }, { Base.novo("UIGradient", { Rotation = q[3], Transparency = NumberSequence.new(.45, 1) }) }) end; function ctx.perigo(v) perigo.Visible = v end
 
 -- ---------------------------------------------------------------- medidas
-local function medidas() local cam = workspace.CurrentCamera; local v = cam and cam.ViewportSize or Vector2.new(1280, 720); if v.X < 2 then v = Vector2.new(1280, 720) end; local e = math.clamp(math.min(v.X, v.Y) / 1080, .78, 1.9) * Estado.ajuste("tamanho") / 100; local a = guiJan.AbsoluteSize; if a.X < 2 then a = v end; local w, h = a.X / e, a.Y / e; local toque = UIS.PreferredInput == Enum.PreferredInput.Touch; local ret = w < h; return { telaW = v.X, telaH = v.Y, e = e, w = w, h = h, toque = toque, retrato = ret, curto = not ret and h < 600, estreito = not toque and w < 1740, mini = if toque then (if ret then 118 else 128) else 216, controle = UIS.PreferredInput == Enum.PreferredInput.Gamepad } end
+local function medidas() local cam = workspace.CurrentCamera; local v = cam and cam.ViewportSize or Vector2.new(1280, 720); if v.X < 2 then v = Vector2.new(1280, 720) end; local toque = UIS.PreferredInput == Enum.PreferredInput.Touch; local curta = math.min(v.X, v.Y); local e = math.clamp(curta / (if toque and curta > 500 then 860 else 1080), .78, 1.9) * Estado.ajuste("tamanho") / 100; local a = guiJan.AbsoluteSize; if a.X < 2 then a = v end; local w, h = a.X / e, a.Y / e; local ret = w < h; return { telaW = v.X, telaH = v.Y, e = e, w = w, h = h, toque = toque, retrato = ret, curto = not ret and h < 600, estreito = not toque and w < 1740, mini = if toque then (if ret then 118 else 128) else 216, controle = UIS.PreferredInput == Enum.PreferredInput.Gamepad } end
 ctx.L = medidas()
 local NOME = { LeftShift = "Shift", RightShift = "Shift D", LeftControl = "Ctrl", RightControl = "Ctrl D", LeftAlt = "Alt", RightAlt = "Alt D", Tab = "Tab", CapsLock = "Caps", One = "1", Two = "2", Three = "3", Four = "4", Five = "5", Six = "6", Seven = "7", Eight = "8", Nine = "9", Zero = "0", ButtonSelect = "Select", ButtonL1 = "LB", ButtonR1 = "RB", ButtonL2 = "LT", ButtonR2 = "RT", ButtonL3 = "L3", ButtonR3 = "R3", ButtonX = "X", ButtonY = "Y", ButtonA = "A", ButtonB = "B", DPadUp = "Cima", DPadDown = "Baixo", DPadLeft = "Esq", DPadRight = "Dir", Backquote = "'", Comma = ",", Period = ".", Semicolon = ";", LeftBracket = "[", RightBracket = "]", Minus = "-", Equals = "=" }
 function ctx.nomeTecla(k: string) return NOME[k] or k end
@@ -45,7 +45,7 @@ function ctx.abre(n, arg) if aberta == n then if arg == nil then ctx.fecha() els
 veu.Activated:Connect(function() if not ctx.L.toque then ctx.fecha() end end)
 local function arranja() ctx.L = medidas(); local L = ctx.L; for _, r in raizes do r[2].Scale = L.e; r[1].Size = UDim2.fromScale(1 / L.e, 1 / L.e) end; hud.arranja(L); hab.arranja(L); ata.arranja(L); mini.arranja(L); notif.arranja(L); if menu then menu.arranja(L) end; for _, j in janelas do j.arruma(L) end; visivel() end
 function ctx.ajusta(k, v) if k == nil then Estado.dados.ajustes = {}; Estado.dados.teclas = {}; aplica(); arranja() else Estado.dados.ajustes[k] = v; aplica(k); if k == "tamanho" or k == "tamanhoBotoes" or k == "ladoAtalhos" then arranja() end end; guarda() end
-function ctx.troca(acao, tecla) Estado.dados.teclas[acao] = tecla; hud.arranja(ctx.L); hab.arranja(ctx.L); ata.arranja(ctx.L); guarda() end
+function ctx.troca(acao, tecla) Estado.dados.teclas[acao] = tecla; hud.arranja(ctx.L); hab.arranja(ctx.L); ata.arranja(ctx.L); mini.dica(); guarda() end
 
 -- ---------------------------------------------------------------- personagem, corrida e entrada
 local correndo = false; local function corre(v) if correndo == v then return end; correndo = v; Rede.Correr:FireServer(v); hud.correndo(v) end; function ctx.correr() corre(not correndo) end
@@ -59,13 +59,13 @@ menu = require(Telas.MenuPrincipal).criar(ctx)
 local ACAO = {}; for i = 1, 4 do ACAO["hab" .. i] = function() hab.usa(i) end; ACAO["ata" .. i] = function() ata.usa(i) end end
 local function qualAcao(k) local n = k.Name; for a, c in Catalogo.controle do if c == n then return a end end; for _, t in Catalogo.teclas do if Estado.tecla(t[1]) == n then return t[1] end end; return nil end
 UIS.InputBegan:Connect(function(i, usado)
-	local k = i.KeyCode; if k == Enum.KeyCode.Unknown then return end; local aj = janelas.Ajustes; if aj and aberta == "Ajustes" and i.UserInputType == Enum.UserInputType.Keyboard and aj.tecla(k) then return end
+	local k = i.KeyCode; if k.Value == 0 then return end; local aj = janelas.Ajustes; if aj and aberta == "Ajustes" and i.UserInputType == Enum.UserInputType.Keyboard and aj.tecla(k) then return end
 	if k == Enum.KeyCode.ButtonB then if notif.cancela() then return end; if aberta then ctx.fecha(); return end; if menu.aberto then if menu.creditos.Visible then menu.creditos.Visible = false; menu.botoes[1].raiz.Parent.Visible = true; ctx.foca(menu.botoes[1].raiz) end; return end end
 	if usado or UIS:GetFocusedTextBox() then return end; local a = qualAcao(k); if not a or menu.aberto then return end
 	if a == "Menu" or MODULO[a] then ctx.abre(a); return end; if aberta then return end
 	if a == "correr" then if Estado.ajuste("correr") == "Alternar" or k == Enum.KeyCode.ButtonL3 then corre(not correndo) else corre(true) end elseif ACAO[a] then ACAO[a]() end
 end)
-UIS.InputEnded:Connect(function(i) if i.KeyCode ~= Enum.KeyCode.Unknown and i.KeyCode ~= Enum.KeyCode.ButtonL3 and Estado.ajuste("correr") == "Segurar" and Estado.tecla("correr") == i.KeyCode.Name then corre(false) end end)
+UIS.InputEnded:Connect(function(i) if i.KeyCode.Value ~= 0 and i.KeyCode ~= Enum.KeyCode.ButtonL3 and Estado.ajuste("correr") == "Segurar" and Estado.tecla("correr") == i.KeyCode.Name then corre(false) end end)
 
 -- ---------------------------------------------------------------- estado e avisos do servidor
 Estado.mudou:liga(function(k) if k == "ajustes" then aplica(); arranja() elseif k == "teclas" then arranja() end; hud.atualiza(k); if k == "habilidades" then hab.atualiza() end; if k == "atalhos" or k == "itens" or k == "equipado" then ata.atualiza() end; for n, j in janelas do if aberta == n and j.atualiza then j.atualiza(k) end end end)
