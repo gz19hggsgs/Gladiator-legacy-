@@ -13,3 +13,7 @@ interface/arte/saida/
 interface/testes/fotos/
 # equipamentos: trabalho de cada peca; a versao pronta fica em equipamentos/biblioteca
 equipamentos/fonte/saida/
+
+# animacoes: arquivos gerados
+__pycache__/
+animacoes/fonte/.dados.json
