@@ -1,0 +1,3 @@
+#!/bin/bash
+# rascunho de um lote e folha de critica: lote.sh saida.jpg colunas lado nome nome ...
+o=$1; c=$2; l=$3; shift 3; cd "$(dirname "$0")"; ./gerar.sh "$@"; PY=python3; $PY -c "import PIL" 2>/dev/null || PY=/opt/ferramentas/geo/bin/python; $PY junta.py $o $c $l "$@"

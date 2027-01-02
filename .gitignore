@@ -11,3 +11,5 @@ modelos/saida/*
 mundo/natureza/saida/
 interface/arte/saida/
 interface/testes/fotos/
+# equipamentos: trabalho de cada peca; a versao pronta fica em equipamentos/biblioteca
+equipamentos/fonte/saida/
