@@ -16,7 +16,7 @@ caixa("olh", (.46, .46, .74), (0, 0, Z - .37), bisel=.08, afinar=(.92, .92), tin
 garra("presa", (-.16, 0, Z + .06), (-.92, 0, Z - .34), .20, (-.08, 0, .24), n=8, lados=8, tinta=F_); aro("pan", .185, .10, .05, lados=10, pos=(-.30, 0, Z + .13), rot=(0, 78, 0), tinta=BRONZE); torno("top", [(.19, 0), (.24, .07), (.17, .15), (.13, .20), (.15, .26), (.02, .46)], 8, pos=(0, 0, Z + .35), tinta=F_)
 # gola de pelo, tiras e dentes de lobo
 g = aro("gola", .17, .26, .07, lados=12, pos=(0, 0, Z - .54), tinta=PELO); pelagem("pel", g, 20, para=(0, 0, -1), comp=.34, larg=.18, levantar=.20, tinta=PELO)
-for i, (a, l) in enumerate(((200, .30), (235, .44), (160, .36))): p = graus(a, .17, Z - .66); q = graus(a, .30, Z - .66 - l); corda(f"ti{i}", [p[:], ((p + q) / 2 + graus(a, .05))[:], q[:]], .02, tinta=COURO2); garra(f"de{i}", q + Vector((0, 0, .03)), q + graus(a + 30, .05, -.24), .05, graus(a, .035), lados=6, tinta=OSSO)
+for i, (a, l) in enumerate(((200, .30), (235, .44), (160, .36))): p = graus(a, .13, Z - .64); q = graus(a, .30, Z - .66 - l); corda(f"ti{i}", [p[:], ((p + q) / 2 + graus(a, .05))[:], q[:]], .02, tinta=COURO2); garra(f"de{i}", q + Vector((0, 0, .07)), q + graus(a + 30, .05, -.24), .05, graus(a, .035), lados=6, tinta=OSSO)
 # punho
 enrolar("cou", [.14, .155, .14], .36, 1.28, 6, .15, .045, lados=8, tinta=COURO); aro("an1", .145, .10, .05, lados=10, pos=(.03, 0, 1.38), tinta=BRONZE); aro("an2", .145, .09, .05, lados=10, pos=(0, 0, .29), tinta=BRONZE)
 torno("pm", [(.04, 0), (.18, .06), (.22, .18), (.15, .30)], 8, pos=(0, 0, -.08), facetado=True, tinta=F_); argola("al", .09, .028, pos=(0, 0, -.13), lados=10, sec=5, tinta=BRONZE)

@@ -21,5 +21,5 @@ def machadinha():
 E_, D_ = dupla(N, machadinha, 1.15)
 for o in D_:
     if o.name.startswith(("ol1", "ol-1")): repintar(o, tinta("gema", "#dfe6f2", aceso=.2))          # o corvo que esquece tem o olho branco
-pares(N, 1.15, .58, (.9, 0, Z - .9), (.85, 0, Z + .55), (("Olho", (-.24, 0, Z + .15)),))
+pares(N, 1.15, .58, (.9, 0, Z - .9), (.85, 0, Z + .55), (("Olho", (-.24, 0, Z + .15)), ("Pena", (.62, 0, Z - .45))))
 fecha(PASTA, "largo", [(1.3, 0, Z - .1, 2.3), (1.1, 0, .4, 1.4)], clarao=.3, solto=[o.name for o in D_])

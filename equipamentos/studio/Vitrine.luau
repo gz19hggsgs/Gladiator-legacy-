@@ -1,0 +1,19 @@
+--!nocheck
+-- Sala de conferencia: cada arma em um pedestal e as armaduras em bonecos de blocos. Tudo ancorado dentro de Workspace.VitrineEquipamentos; apagar a pasta desfaz.
+local Encaixe = require(script.Parent.Comum.Encaixe); local PEDRA, BRONZE, PANO = Color3.fromHex("#5a5570"), Color3.fromHex("#b07a45"), Color3.fromHex("#8f8ba3")
+local CORPO = { Head = { 0, 4.867, 0 }, UpperTorso = { 0, 3.442, 0 }, LowerTorso = { 0, 2.393, 0 } }; for l, s in { Left = -1, Right = 1 } do CORPO[l .. "UpperArm"] = { 1.472 * s, 3.621, 0 }; CORPO[l .. "LowerArm"] = { 1.472 * s, 2.991, 0 }; CORPO[l .. "Hand"] = { 1.472 * s, 2.327, 0 }; CORPO[l .. "UpperLeg"] = { .498 * s, 1.721, 0 }; CORPO[l .. "LowerLeg"] = { .498 * s, .859, 0 }; CORPO[l .. "Foot"] = { .498 * s, .156, 0 } end
+local function parte(nome, tam, cf, cor, pai, mat) local p = Instance.new("Part"); p.Name = nome; p.Size = tam; p.CFrame = cf; p.Color = cor; p.Material = mat or Enum.Material.SmoothPlastic; p.Anchored = true; p.TopSurface = Enum.SurfaceType.Smooth; p.BottomSurface = Enum.SurfaceType.Smooth; p.Parent = pai; return p end
+local function boneco(base, pai) local m = Instance.new("Model"); m.Name = "Boneco"; for n, c in CORPO do local b = Encaixe.BASE[n] or Encaixe.BASE[n:gsub("^Left", ""):gsub("^Right", "")]; parte(n, Vector3.new(b[1], b[2], b[3]), base * CFrame.new(c[1], c[2], c[3]), PANO, m) end; m.PrimaryPart = m.UpperTorso; m.Parent = pai; return m end
+local function placa(p, nome, cat) local g = Instance.new("BillboardGui"); g.Name = "Nome"; g.Size = UDim2.fromScale(5, 1); g.StudsOffsetWorldSpace = Vector3.new(0, -1.2, 0); g.MaxDistance = 60; local t = Instance.new("TextLabel"); t.Size = UDim2.fromScale(1, 1); t.BackgroundTransparency = 1; t.Font = Enum.Font.DenkOne; t.TextScaled = true; t.TextColor3 = Color3.fromHex("#f6ead0"); t.TextStrokeTransparency = .3; t.Text = nome .. "\n" .. cat; t.Parent = g; g.Parent = p end
+return function(raiz, D, onde)
+	local velha = workspace:FindFirstChild("VitrineEquipamentos"); if velha then velha:Destroy() end; local V = Instance.new("Folder"); V.Name = "VitrineEquipamentos"
+	if not onde then local c = workspace.CurrentCamera.CFrame; local f = Vector3.new(c.LookVector.X, 0, c.LookVector.Z); f = if f.Magnitude < .01 then Vector3.new(0, 0, -1) else f.Unit; onde = CFrame.lookAt(c.Position + f * 30, c.Position) * CFrame.new(0, -6, 0) else onde = if typeof(onde) == "Vector3" then CFrame.new(onde) else onde end
+	local ordem = {}; for id, d in D.ITENS do local m = raiz:FindFirstChild(id, true); if m then table.insert(ordem, { d.c, id, d, m }) end end; table.sort(ordem, function(a, b) return if a[1] == b[1] then a[2] < b[2] else a[1] < b[1] end)
+	local COL, DX, DZ, n = 10, 9, 11, 0; local linhas = math.ceil(#ordem / COL); parte("Piso", Vector3.new(COL * DX + 6, 1, linhas * DZ + 6), onde * CFrame.new(0, -.5, -(linhas - 1) * DZ / 2), Color3.fromHex("#3f3b52"), V, Enum.Material.Slate)
+	for i, q in ordem do
+		local col, lin = (i - 1) % COL, (i - 1) // COL; local base = onde * CFrame.new((COL - 1) * DX / 2 - col * DX, 0, -lin * DZ); local d = q[3]; local ped = parte("Pedestal", Vector3.new(4.6, .8, 4.6), base * CFrame.new(0, .4, 0), PEDRA, V, Enum.Material.Slate); parte("Filete", Vector3.new(4.9, .16, 4.9), base * CFrame.new(0, .72, 0), BRONZE, V, Enum.Material.Metal); placa(ped, d.nome, d.cat)
+		if d.uso == "vestir" then local b = boneco(base * CFrame.new(0, .8, 0), V); b.Name = "Boneco_" .. q[2]; local m = Encaixe.vestir(b, q[4]); for _, p in m:GetDescendants() do if p:IsA("BasePart") then p.Anchored = true end end
+		else local m = q[4]:Clone(); m.Parent = V; for _, p in m:GetDescendants() do if p:IsA("BasePart") then p.Anchored = true end end; local cf, tam = m:GetBoundingBox(); m:PivotTo(base * CFrame.new(0, 1.3 + tam.Y / 2, 0) * cf.Rotation:Inverse() * cf:Inverse() * m:GetPivot()) end; n += 1
+	end
+	V.Parent = workspace; return n
+end

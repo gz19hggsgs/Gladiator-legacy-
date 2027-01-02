@@ -23,7 +23,7 @@ for s in (1, -1): verso(garra(f"pata{s}", (s * .12, -.20, Z + .12), (s * .15, -.
 torno("sol", [(.02, 0), (.20, 0), (.225, .17), (.20, .34), (.02, .34)], 16, pos=(0, .17, Z + .42), rot=(90, 0, 0), bisel=.03, tinta=tinta("gema", "#ffc94a", aceso=.75)); argola("halo", .235, .045, pos=(0, 0, Z + .42), lados=16, sec=6, tinta=OURO)
 # cabo de lapis com aneis e pomo de lotus
 torno("cab", [(.15, .30), (.175, .55), (.17, .85), (.14, 1.16)], 12, suave=2, tinta=LAPIS)
-for i, z in enumerate((.36, .56, .76, .96, 1.13)): aro(f"an{i}", .168 if i in (1, 2) else .158, .07, .04, lados=12, pos=(0, 0, z), tinta=OURO if i % 2 == 0 else TURQ)
+for i, z in enumerate((.36, .56, .76, .96, 1.13)): aro(f"an{i}", .160, .07, .06, lados=12, pos=(0, 0, z), tinta=OURO if i % 2 == 0 else TURQ)
 for k in range(6): a = 60 * k; q = placa(f"pet{k}", [(-.07, 0, 1), (.07, 0, 1), (.10, .18), (0, .36, 1), (-.10, .18)], .05, centro=False, suave=2, bisel=.012, tinta=OURO if k % 2 else TURQ); mover(q, rot=(158, 0, a), pos=graus(a + 90, .10, .34))
 torno("pom", [(.02, 0), (.13, .05), (.16, .18), (.12, .32)], 10, suave=3, pos=(0, 0, 0), tinta=OURO)
 pegada(N, .76); rastro(N, (.2, 0, Z + 1.0), (.1, 0, Z + 2.9)); efeito(N, "Sol", (0, -.2, Z + .42)); pivo(N, (0, 0, .76))

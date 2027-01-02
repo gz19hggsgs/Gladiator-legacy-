@@ -6,8 +6,9 @@ import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); 
 novo("EspinhoRosa", "fantasia", 41); N = "EspinhoRosa"; Z = .98
 PRATA = metal("#dde3f0", "#ffffff", "#8f98b0"); CARM = tinta("petala", "#b3203c", cor2="#ff7d8c"); VD = tinta("pintura", "#2c5e48"); FO = tinta("folha", "#3f7d57", cor2="#a8d6a0", nervura=3)
 # estilete de quatro quinas que torce ate a metade
-a = [[(r * math.cos(math.radians(90 * k + g)), r * .8 * math.sin(math.radians(90 * k + g)), z) for k in range(4)] for r, z, g in ((.13, Z + .05, 0), (.12, Z + .30, 25), (.135, Z + .55, 50), (.115, Z + .80, 75), (.10, Z + 1.0, 90), (.085, Z + 1.35, 90), (.055, Z + 1.70, 90), (.02, Z + 2.0, 90))]
-loft("lam", a, bisel=.012, tinta=metal("#c9d1e2", "#ffffff"))
+a = [[(r * math.cos(math.radians(90 * k + g)), r * .8 * math.sin(math.radians(90 * k + g)), z) for k in range(4)] for r, z, g in ((.07, Z - .32, 0), (.12, Z + .05, 0), (.12, Z + .175, 12), (.12, Z + .30, 25), (.128, Z + .425, 37), (.135, Z + .55, 50), (.126, Z + .675, 62), (.115, Z + .80, 75), (.108, Z + .90, 83), (.10, Z + 1.0, 90), (.085, Z + 1.35, 90), (.055, Z + 1.70, 90), (.03, Z + 2.0, 90))]
+loft("lam", a, bisel=.007, tinta=metal("#c9d1e2", "#ffffff"))
+torno("cal", [(.11, Z - .26), (.165, Z - .02), (.175, Z + .20), (.15, Z + .27), (.10, Z + .31)], 8, bisel=.012, tinta=PRATA)      # colarinho que segura a lamina dentro da rosa
 # espinhos de prata na parte torcida
 for i, (g, z) in enumerate(((20, .32), (150, .44), (265, .58), (60, .72), (190, .86))): p = graus(g, .08, Z + z); garra(f"es{i}", p, p + graus(g, .17, .10), .04, lados=5, tinta=PRATA)
 # a rosa: tres camadas de petalas, frente e costas
