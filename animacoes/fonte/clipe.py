@@ -75,11 +75,15 @@ class Clipe:
         hm = {"D": num("hD"), "E": num("hE")}; livre = {m: num("f" + m)[:, 0] for m in "DE"}; w2 = {"D": num("wD")[:, 0], "E": num("wE")[:, 0]}; ap = num("ap"); cot = {"D": num("cD")[:, 0], "E": num("cE")[:, 0]}; posse = {"D": num("posse")[:, 0], "E": num("posseE")[:, 0] if "posseE" in ch else num("posse")[:, 0]}; L_ = {"D": ("Right", 1), "E": ("Left", -1)}
         s.puxa = num("puxa")[:, 0]; cold = s.a.coldre if s.a and getattr(s.a, "coldre", None) else {}
         corr = {m: [np.zeros((N, 3)), np.zeros((N, 3))] for m in un}; cm = {m: np.zeros((N, 3)) for m in "DE"}; parado = cic and not s.op.get("anda"); W2_ = np.ones((N, N)) if parado else nucleo(N, 2.5, cic); Ef = {m: None for m in "DE"}; arma = {}; folga = s.op.get("folga", .05); voltas = s.op.get("voltas", 32)
+        pega = [(m, parte, canal(pk, ts), canal([(t, (w,)) for t, w in wk], ts)) for m, parte, pk, wk in getattr(s, "agarra", [])]      # mao presa a um ponto de outra parte do corpo
         def maos():
             r = {}
             for m in "DE":
                 L, l = L_[m]; S = Pc + vz(Rp, np.array([l * .9716, .5975, 0])); u = un.get(m)
-                h = hm[m]; alvo = Pc + vz(Rp, V3(h[:, :3]) + cm[m]); fb = norma(alvo - (CF[L + "LowerArm"][0] + vz(CF[L + "LowerArm"][1], C1[L + "LowerArm"]) if L + "LowerArm" in CF else S)); solto = None
+                h = hm[m]; alvo = Pc + vz(Rp, V3(h[:, :3]) + cm[m])
+                for m_, parte, pk, wk in pega:
+                    if m_ == m and parte in CF: alvo = alvo * (1 - wk) + (CF[parte][0] + vz(CF[parte][1], pk)) * wk
+                fb = norma(alvo - (CF[L + "LowerArm"][0] + vz(CF[L + "LowerArm"][1], C1[L + "LowerArm"]) if L + "LowerArm" in CF else S)); solto = None
                 def livre_():      # mao sem arma: segue o antebraco com um giro proprio
                     Rl = CF[L + "LowerArm"][1] if L + "LowerArm" in CF else Rp; return alvo, Rl @ rx(h[:, 3]) @ ry(h[:, 4]) @ rz(h[:, 5])
                 if u is not None:
@@ -137,7 +141,10 @@ class Clipe:
             return nota, AB
         def poe(y):
             for m in un: z = B @ y[m]; corr[m][0], corr[m][1] = z[:, :3].copy(), z[:, 3:].copy()
-        melhor = (1e18, None, None); freio = .25
+        melhor = (1e18, None, None); freio = .25; ar = s.op.get("arranca")
+        if ar is not None:      # outro ponto de partida, para achar outra saida
+            for m in un: x[m][:, :3] = vz(Rp, V3(np.array(ar[:3], float) * (1 if m == "D" else np.array([-1, 1, 1])))).mean(0) if parado else np.linalg.lstsq(B, vz(Rp, np.repeat(V3(np.array(ar[:3], float) * (1 if m == "D" else np.array([-1, 1, 1])))[None], N, 0)), rcond=None)[0]
+            poe(x)
         for volta in range(voltas):
             if volta % 3 == 0: duas()
             nota, AB = contatos()

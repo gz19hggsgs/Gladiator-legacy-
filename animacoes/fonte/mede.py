@@ -1,17 +1,8 @@
 """Mede todos os clipes de varias armas em paralelo, sem fotos. python3 mede.py "Id1 Id2|todas" [clipes|-] [tudo]"""
 import sys, time, multiprocessing as mp
 from conjunto import *
-LIM = dict(atravessa=.13, chao=.06, mao=.05, pe=.03); GOLPE = dict(atravessa=.22, chao=.1, mao=.1, pe=.05)      # num golpe o quadro dura 1/60 s; parado, o defeito fica a vista
 def avisos(c):
-    m = c.medir(); av = []; LIM = globals()["LIM"] if c.ciclo or c.nome == "inspecionar" else GOLPE
-    lim = LIM["atravessa"] + (.18 if "UpperArm" in m["quem"] and LIM is GOLPE else 0)      # no golpe o cabo passa debaixo do braco
-    if m["atravessa"] > lim: av.append(f"ATRAV {m['atravessa']:.2f} {m['quem'].split('x')[-1]}@{m['t']:.2f}")
-    if m["chao"] > LIM["chao"]: av.append(f"CHAO {m['chao']:.2f}")
-    v = {k: round(x, 2) for k, x in c.erro.items() if x > LIM["mao"]}
-    if v: av.append(f"MAO {v}")
-    v = {k: round(x, 2) for k, x in c.rel.items() if x > LIM["pe"]}
-    if v: av.append(f"PE {v}")
-    return av, m
+    return [f"{t} {v:.2f} {q}" + (f"@{s:.2f}" if t == "ATRAV" else "") for t, v, _, q, s in falhas(c)], None
 def um(a):
     id, so = a; t = time.time()
     try: arma, r = clipes(id, so)

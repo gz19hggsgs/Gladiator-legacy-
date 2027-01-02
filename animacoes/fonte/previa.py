@@ -46,8 +46,20 @@ def tempos(c, n):      # os momentos que contam (chaves da arma e do peito) e ma
     while len(r) > n: j = int(np.argmin(np.diff(r)[:-1])) + 1; r.pop(j)
     while len(r) < n: j = int(np.argmax(np.diff(r + [c.dur] if r[-1] < c.dur - .01 else r))); r.insert(j + 1, (r[j] + (r[j + 1] if j + 1 < len(r) else c.dur)) / 2)
     return r
+def enquadra(c, giro_=-38, sobe=10, asp=1.05, fov=32., passo=4, folga=1.06, corpo=True, lim=.985):
+    """Distancia e alvo da camera para caber corpo e equipamento no clipe todo."""
+    P = []; cant = np.array([[x, y, z] for x in (0, 1) for y in (0, 1) for z in (0, 1)], float)
+    for i in range(0, c.N, passo):
+        if corpo: P += [(c.CF[n][0][i] + (cant - .5) * TAM[n] @ c.CF[n][1][i].T) for n in NOMES_JS]
+        for n, (p, R) in mundo(c, i).items():
+            if n in c.a.malha and not any(x == n and a <= c.ts[i] < b for x, a, b in c.sumiu): v = c.a.malha[n]; lo, hi = np.quantile(v, [1 - lim, lim], axis=0) if lim < 1 else (v.min(0), v.max(0)); P.append(p + (lo + cant * (hi - lo)) @ R.T)
+    P = np.concatenate(P); g, s = np.radians(giro_), np.radians(sobe); d = np.array([np.sin(g) * np.cos(s), np.sin(s), -np.cos(g) * np.cos(s)]); r = np.cross([0, 1, 0], d); r /= np.linalg.norm(r); u = np.cross(d, r); k = np.tan(np.radians(fov / 2)); X, Y, Z = P @ r, P @ u, P @ d; lo, hi = 2., 80.; al = None
+    a, b = (X.min() + X.max()) / 2, (Y.min() + Y.max()) / 2
+    for _ in range(6):      # centro e distancia juntos
+        D = max((np.abs(X - a) / (k * asp) + Z).max(), (np.abs(Y - b) / k + Z).max()); x, y = (X - a) / (D - Z), (Y - b) / (D - Z); a += (x.min() + x.max()) / 2 * D * .9; b += (y.min() + y.max()) / 2 * D * .9
+    al = r * a + u * b; return (giro_, sobe, round(float(D * folga), 3), [round(float(v), 3) for v in al])
 def folha(id, clipes, arq, n=8, vistas=((-38, 10, 12.5, (0, 2.5, 0)),), w=230, h=250):
     """Uma linha por clipe."""
     qs = []
-    for c in clipes: qs += [quadro(c, round(t * FPS), f"{c.nome} {t:.2f}" if j == 0 else f"{t:.2f}") for j, t in enumerate(tempos(c, n))]
+    for c in clipes: qs += [quadro(c, round(t * FPS), f"{c.nome} {t:.2f}" if j == 0 else f"{t:.2f}") for j, t in enumerate(tempos(c, n))]; v0 = enquadra(c, vistas[0][0], vistas[0][1], w / h); [q.__setitem__("v", list(v0)) for q in qs[-n:]]
     return dict(id=id, glb=glb(id), neon=neon(id), arq=arq, quadros=qs, vistas=[list(v) for v in vistas], cols=n)
