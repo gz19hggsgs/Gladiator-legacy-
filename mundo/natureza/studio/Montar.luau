@@ -104,13 +104,13 @@ return function()
 			local d = (P[math.min(i + 1, #P)].p - P[math.max(i - 1, 1)].p).Unit; local lado = d:Cross(Vector3.yAxis).Unit; local t = Instance.new("Attachment"); t.Name = "P" .. i; t.CFrame = a.CFrame:ToObjectSpace(CFrame.fromMatrix(q.p + Vector3.new(0, alt, 0) + lado * (op.desvio or 0), d, lado:Cross(d), lado)); t.Parent = a
 			if ant then
 				local c = (q.p - P[i - 1].p).Magnitude; local b = Instance.new("Beam"); b.Name = "Fita" .. i; b.Attachment0 = ant; b.Attachment1 = t; b.FaceCamera = false; b.Segments = 6; b.CurveSize0 = c / 3; b.CurveSize1 = c / 3; b.Width0 = P[i - 1].w * op.larg; b.Width1 = q.w * op.larg; b.Texture = tex; b.TextureMode = Enum.TextureMode.Wrap; b.TextureLength = op.comp; b.TextureSpeed = op.vel
-				b.Transparency = op.transp; b.LightInfluence = 1; b.LightEmission = 0; b.ZOffset = op.z or 0; b.Color = ColorSequence.new(Color3.fromRGB(226, 242, 240)); b.Parent = a; conta.fitas += 1
+				b.Transparency = if op.some and i == 2 then curva({ 0, 1 }, { 1, .25 }) elseif op.some and i == #P then curva({ 0, .25 }, { 1, 1 }) else op.transp; b.LightInfluence = 1; b.LightEmission = 0; b.ZOffset = op.z or 0; b.Color = ColorSequence.new(Color3.fromRGB(226, 242, 240)); b.Parent = a; conta.fitas += 1
 			end
 			ant = t
 		end
 	end
 	local cor = imagem("correnteza")
-	if cor ~= "" then for i, s in RIOS.correntes do fitas(("Corrente%02d"):format(i), pontos(s), cor, .30, { larg = 1.24, comp = 44, vel = .22, transp = curva({ 0, .25 }, { 1, .25 }) }) end end
+	if cor ~= "" then for i, s in RIOS.correntes do fitas(("Corrente%02d"):format(i), pontos(s), cor, .30, { larg = 1.24, comp = 44, vel = .22, some = true, transp = curva({ 0, .25 }, { 1, .25 }) }) end end
 	local C = pontos(RIOS.corredeira); for i, o in { { 2.3, 0, .5, .9 }, { 1.0, 4, .9, 1.3 }, { .85, -5, 1.3, 1.1 } } do fitas("Corredeira" .. i, C, QUEDA, o[3], { larg = o[1], desvio = o[2], comp = 34, vel = o[4], z = i * .1, transp = curva({ 0, .12 + .12 * i }, { 1, .12 + .12 * i }) }) end
 	local aneis = nova(mundo.Agua, "Aneis"); local placa = pele.redemoinho and pele.redemoinho.placa
 	if placa then for _, a in pontos(RIOS.aneis) do local p = placa:Clone(); p.Name = "Anel"; p.Size = Vector3.new(a.w, a.w, .05); p.CFrame = CFrame.new(a.p) * CFrame.Angles(-math.pi / 2, 0, 0); p.Anchored = true; p.CanCollide = false; p.CanTouch = false; p.CanQuery = false; p.CastShadow = false; p.Parent = aneis end end

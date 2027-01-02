@@ -1,5 +1,5 @@
 """Mede a distancia entre a malha que se ve e o terreno em que se pisa. uso: python medir.py"""
-import numpy as np
+import os, numpy as np; os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from scipy.ndimage import map_coordinates
 Z = np.load("saida/malhas.npz"); W = np.load("saida/voxel.npz"); R = np.load("saida/relevo.npz"); D, B = [], []
 for q in Z["nomes"]:

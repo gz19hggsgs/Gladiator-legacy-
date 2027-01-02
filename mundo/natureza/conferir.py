@@ -1,5 +1,5 @@
 """Confere o mapa novo por conta: areas reservadas, rios e lagos no lugar, nada flutuando. uso: python conferir.py"""
-import json, numpy as np
+import json, os, numpy as np; os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from scipy.ndimage import map_coordinates
 V = np.load("saida/voxel.npz"); M0 = np.load("../dados/mundo.npz"); J = json.load(open("../dados/mundo.json")); P = np.load("saida/plantas.npz"); R = np.load("saida/relevo.npz"); e = np.arange(1024) * 4 - 2046.; X, Z = np.meshgrid(e, e); h, a = V["h"], V["agua"]; r1 = []
 for k, q in J["reservas"].items(): m = np.hypot(X - q["x"], Z - q["z"]) < q["raio"] - 4; r1.append((np.ptp(h[m]), np.abs(h[m] - M0["h"][m]).max(), int(np.isfinite(a[m]).sum() and (a[m] > h[m]).sum())))

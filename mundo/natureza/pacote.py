@@ -21,17 +21,10 @@ j = json.dumps(dict(asset=dict(version="2.0", generator="Gladiator Legacy"), sce
 open(f"{A}/modelos/materiais.glb", "wb").write(struct.pack("<4sII", b"glTF", 2, 28 + len(j) + len(b)) + struct.pack("<I4s", len(j), b"JSON") + j + struct.pack("<I4s", len(b), b"BIN\0") + bytes(b)); print("materiais.glb", len(NOMES), "materiais,", round(len(b) / 1e6, 1), "MB")
 D = json.load(open(f"{A}/modelos/malhas.json")); f = lambda v: ",".join(f"{x:.2f}".rstrip("0").rstrip(".") for x in v)
 open(f"{A}/studio/Malhas.luau", "w").write("--!nocheck\n-- Gerado por pacote.py: lugar, tamanho e material de cada malha do relevo\nreturn {\n" + "".join(f'\t["{n}"] = {{ "{d["a"]}", "{d["m"]}", {{{f(d["c"])}}}, {{{f(d["t"])}}} }},\n' for n, d in sorted(D.items())) + "}\n")
+import sys; sys.path.insert(0, A)
 d = np.load(f"{A}/../dados/mundo.npz"); R = d["rios"]; J = json.load(open(f"{A}/../dados/mundo.json")); L = []
 def linha(p): return '"' + ";".join(f"{x:.1f},{y:.1f},{z:.1f},{w:.1f}" for x, z, y, w in p[:, :4]) + '"'
-for k in range(7):                                    # fitas de correnteza: trechos sem queda, um ponto a cada 30 studs
-    p = R[R[:, 5] == k]; ok = np.r_[np.abs(np.diff(p[:, 2])) < .6, True]; ini = 0
-    for i in range(1, len(p) + 1):
-        if i == len(p) or not ok[i]:
-            q = p[ini:i]
-            if len(q) > 20:
-                s = np.r_[0, np.cumsum(np.hypot(*np.diff(q[:, :2], axis=0).T))]; t = np.arange(0, s[-1], 30.)
-                if len(t) > 1: L.append(np.stack([np.interp(t, s, q[:, c]) for c in range(4)], 1))
-            ini = i + 1
+from correntes import correntes; L = correntes()      # fitas de correnteza: um ponto a cada 30 studs
 c = R[(R[:, 5] == 0) & (R[:, 2] < 268) & (R[:, 2] > 191.9)][::12]; rg = np.random.default_rng(3); AN = []; V = np.load(f"{A}/saida/relevo.npz"); s, w = V["s"], V["w"]; niveis = [round(v, 1) for v in J["lagos"].values()]; iz, ix = np.nonzero((s < -16) & np.isin(np.round(w, 1), niveis)); o = rg.permutation(len(iz))
 for i in o:
     x, z = ix[i] * 2 - 2048, iz[i] * 2 - 2048

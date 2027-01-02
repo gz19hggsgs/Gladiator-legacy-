@@ -70,7 +70,7 @@ Importar cria arquivos privados (malhas e texturas) na conta Roblox de quem impo
 | `mundo/natureza/modelos/` | malhas prontas para importar |
 | `mundo/natureza/texturas/` | cor, relevo e aspereza de cada material |
 | `mundo/natureza/studio/` | scripts do Studio e teste simulado |
-| `mundo/natureza/*.py` | geradores |
+| `mundo/natureza/*.py` | geradores (`cena.py` faz as imagens, com as vistas de `vistas.json`) |
 | `modelos/gramado.py` | modelagem dos tapetes de gramado |
 
 Para refazer, em `mundo/natureza/`: `pintar.py`, `esculpir.py`, `malhas.py`, `distribuir.py`, `pacote.py`, `mapa.sh`. Depois `conferir.py`, `medir.py` e `studio/testar.luau`.
