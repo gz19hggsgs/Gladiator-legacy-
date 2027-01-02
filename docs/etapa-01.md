@@ -1,5 +1,7 @@
 # Etapa 01: mundo aberto. Situação e como continuar
 
+> **Atualização:** existe um mapa mais novo, com relevo esculpido, gramado, margens, serra ao longe e vegetação distribuída. Use o guia [mapa-natural.md](mapa-natural.md). O texto abaixo descreve o mapa anterior, que continua guardado.
+
 Trabalho interrompido a pedido, para continuar no **Roblox Studio** do notebook. A etapa **não está concluída**: falta a vegetação.
 
 ## Abrir o mapa no notebook

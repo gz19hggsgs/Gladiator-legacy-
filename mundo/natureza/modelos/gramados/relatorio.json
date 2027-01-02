@@ -1,0 +1,74 @@
+{
+ "nome": "Gramados",
+ "estilo": "fantasia",
+ "tamanho_studs": [
+  80.56,
+  12.44,
+  5.12
+ ],
+ "malhas": [
+  {
+   "nome": "GramadoA",
+   "triangulos": 720,
+   "pivo": [
+    -35.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "GramadoB",
+   "triangulos": 1002,
+   "pivo": [
+    -21.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "GramadoC",
+   "triangulos": 1146,
+   "pivo": [
+    -7.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "GramadoD",
+   "triangulos": 688,
+   "pivo": [
+    7.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "GramadoE",
+   "triangulos": 672,
+   "pivo": [
+    21.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "nome": "GramadoF",
+   "triangulos": 581,
+   "pivo": [
+    35.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "triangulos": 4809,
+ "pecas": 98,
+ "tintas": 20,
+ "preenchimento_silhueta": {
+  "frente": 0.29,
+  "lado": 0.42
+ },
+ "erros": [],
+ "avisos": []
+}

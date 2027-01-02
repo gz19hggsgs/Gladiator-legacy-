@@ -1,0 +1,12 @@
+"""Confere o mapa novo por conta: areas reservadas, rios e lagos no lugar, nada flutuando. uso: python conferir.py"""
+import json, numpy as np
+from scipy.ndimage import map_coordinates
+V = np.load("saida/voxel.npz"); M0 = np.load("../dados/mundo.npz"); J = json.load(open("../dados/mundo.json")); P = np.load("saida/plantas.npz"); R = np.load("saida/relevo.npz"); e = np.arange(1024) * 4 - 2046.; X, Z = np.meshgrid(e, e); h, a = V["h"], V["agua"]; r1 = []
+for k, q in J["reservas"].items(): m = np.hypot(X - q["x"], Z - q["z"]) < q["raio"] - 4; r1.append((np.ptp(h[m]), np.abs(h[m] - M0["h"][m]).max(), int(np.isfinite(a[m]).sum() and (a[m] > h[m]).sum())))
+r1 = np.array(r1); print(f"17 reservas: desnivel maximo {r1[:, 0].max():.1f} studs, mudanca maxima {r1[:, 1].max():.2f}, celulas com agua {int(r1[:, 2].sum())}")
+p = M0["rios"]; i, j = ((p[:, 1] + 2048) / 4).astype(int).clip(0, 1023), ((p[:, 0] + 2048) / 4).astype(int).clip(0, 1023); seco = ~(a[i, j] > h[i, j]); cor = (p[:, 5] == 0) & (p[:, 2] < 264) & (p[:, 2] > 193); q = np.zeros(len(p), bool)
+for c in J["quedas"]: q |= np.hypot(p[:, 0] - c["x"], p[:, 1] - c["z"]) < 14
+print(f"eixo dos rios: {len(p)} pontos, secos fora de quedas e da corredeira: {int((seco & ~cor & ~q).sum())}; antes da mudanca: {int((~(M0['agua'][i, j] > M0['h'][i, j]) & ~cor & ~q).sum())}"); lag = [int(((np.abs(a - v) < .05) & (a > h)).sum()) * 16 for v in J["lagos"].values()]; an = [int(((np.abs(M0["agua"] - v) < .05) & (M0["agua"] > M0["h"])).sum()) * 16 for v in J["lagos"].values()]; print("area dos lagos agora/antes:", [f"{b / c:.0%}" for b, c in zip(lag, an)])
+D, N = P["D"], [str(n) for n in P["nomes"]]; cat = json.load(open("../../modelos/biblioteca/catalogo.json")); nome = np.array(N)[D[:, 0].astype(int)]; cv = np.array([cat[n]["categoria"] in ("08-cavernas", "07-agua-e-margem", "09-cachoeiras") for n in nome]); x, y, z = D[:, 1], D[:, 2], D[:, 3]; ch = map_coordinates(h, [(z + 2046) / 4, (x + 2046) / 4], order=1, mode="nearest"); ml = map_coordinates(R["H"], [(z + 2048) / 2, (x + 2048) / 2], order=1, mode="nearest"); alto = y - np.maximum(ch, ml); dentro = np.zeros(len(x), bool)
+for c in J["cavernas"]: S = np.array(c["esferas"]); dentro |= (np.hypot(x[:, None] - S[:, 0], z[:, None] - S[:, 2]) < S[:, 3]).any(1) & (y < ch - 3)
+ok = ~cv & ~dentro & (map_coordinates(R["s"], [(z + 2048) / 2, (x + 2048) / 2], order=1) > 9); print(f"plantas e rochas em terra: {ok.sum()}; acima do chao mais de 0,5 stud: {int((alto[ok] > .5).sum())} (pior {alto[ok].max():.2f}); em cavernas: {int(dentro.sum())}")

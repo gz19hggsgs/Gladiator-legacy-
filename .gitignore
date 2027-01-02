@@ -7,3 +7,5 @@ modelos/saida/*
 !modelos/saida/arvore_ancia/
 !modelos/saida/rocha_lavanda/
 !modelos/saida/sino_lume/
+# relevo: arquivos de trabalho, refeitos por mundo/natureza/*.py
+mundo/natureza/saida/
